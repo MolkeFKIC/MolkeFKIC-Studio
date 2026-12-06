@@ -1,0 +1,4 @@
+{
+  "_note": "How long the MolkeFKIC loading window stays up before the app opens, in seconds.",
+  "splashSeconds": 5
+}

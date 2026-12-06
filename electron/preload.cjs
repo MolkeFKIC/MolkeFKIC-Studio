@@ -1,0 +1,66 @@
+// The small, fixed set of desktop features the page may use (files and FFmpeg). Nothing else from Node is exposed.
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+
+contextBridge.exposeInMainWorld('fkic', {
+  isApp: true,
+  pathOf: (file) => { try { return webUtils.getPathForFile(file) || ''; } catch { return ''; } },
+  systemInfo: () => ipcRenderer.invoke('sys:info'),
+  // the log files and problem warnings (electron/logs.cjs, src/log.ts)
+  log: {
+    write: (lines) => ipcRenderer.invoke('log:write', lines),
+    info: () => ipcRenderer.invoke('log:info'),
+    recent: () => ipcRenderer.invoke('log:recent'),
+    save: () => ipcRenderer.invoke('log:save'),
+    copy: () => ipcRenderer.invoke('log:copy'),
+    openFolder: () => ipcRenderer.invoke('log:openFolder'),
+    onProblem: (fn) => { const h = (_e, p) => fn(p); ipcRenderer.on('log:problem', h); return () => ipcRenderer.removeListener('log:problem', h); },
+  },
+  // SETTINGS > Performance (electron/performance.cjs)
+  perf: {
+    get: () => ipcRenderer.invoke('perf:get'),
+    set: (patch) => ipcRenderer.invoke('perf:set', patch),
+    clearThumbs: () => ipcRenderer.invoke('perf:clearThumbs'),
+    clearChromium: () => ipcRenderer.invoke('perf:clearChromium'),
+    openFolder: (which) => ipcRenderer.invoke('perf:openFolder', which),
+    restart: () => ipcRenderer.invoke('perf:restart'),
+  },
+  mediaInfo: () => ipcRenderer.invoke('media:info'),
+  probe: (file) => ipcRenderer.invoke('media:probe', file),
+  decodeOpen: (opts) => ipcRenderer.invoke('media:decodeOpen', opts),
+  decodeRead: (id) => ipcRenderer.invoke('media:decodeRead', id),
+  decodeClose: (id) => ipcRenderer.invoke('media:decodeClose', id),
+  encodeOpen: (opts) => ipcRenderer.invoke('media:encodeOpen', opts),
+  encodeWrite: (id, data) => ipcRenderer.invoke('media:encodeWrite', id, data),
+  encodeFinish: (id, cancel) => ipcRenderer.invoke('media:encodeFinish', id, cancel),
+  mixAudio: (opts) => ipcRenderer.invoke('media:mixAudio', opts),
+  // EDIT: automatic subtitles from speech (electron/whisper.cjs)
+  whisper: {
+    status: () => ipcRenderer.invoke('whisper:status'),
+    install: (model) => ipcRenderer.invoke('whisper:install', model),
+    transcribe: (opts) => ipcRenderer.invoke('whisper:transcribe', opts),
+    cancel: () => ipcRenderer.invoke('whisper:cancel'),
+    openFolder: () => ipcRenderer.invoke('whisper:openFolder'),
+    onProgress: (fn) => { const h = (_e, p) => fn(p); ipcRenderer.on('whisper:progress', h); return () => ipcRenderer.removeListener('whisper:progress', h); },
+  },
+  decodeAudio: (file) => ipcRenderer.invoke('media:decodeAudio', file),
+  encodeMp3: (opts) => ipcRenderer.invoke('media:encodeMp3', opts),
+  keepReadable: (paths) => ipcRenderer.invoke('files:keepReadable', paths),
+  pickOpen: (opts) => ipcRenderer.invoke('file:pickOpen', opts),
+  pickSave: (opts) => ipcRenderer.invoke('file:pickSave', opts),
+  pickFolder: () => ipcRenderer.invoke('file:pickFolder'),
+  writeFile: (file, data) => ipcRenderer.invoke('file:write', file, data),
+  readFile: (file) => ipcRenderer.invoke('file:read', file),
+  listFolder: (dir) => ipcRenderer.invoke('file:list', dir),
+  makeFolder: (dir) => ipcRenderer.invoke('file:mkdir', dir),
+  showInFolder: (file) => ipcRenderer.invoke('file:show', file),
+  files: {
+    state: () => ipcRenderer.invoke('files:state'),
+    addRecent: (file, kind) => ipcRenderer.invoke('files:addRecent', file, kind),
+    forget: (file) => ipcRenderer.invoke('files:forget', file),
+    pickProject: () => ipcRenderer.invoke('files:pickProject'),
+    pickOutput: () => ipcRenderer.invoke('files:pickOutput'),
+    setStraight: (on) => ipcRenderer.invoke('files:setStraight', on),
+    browse: (dir) => ipcRenderer.invoke('files:browse', dir),
+    thumb: (file, width) => ipcRenderer.invoke('files:thumb', file, width),
+  },
+});

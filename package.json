@@ -1,0 +1,113 @@
+{
+  "name": "studiocg",
+  "productName": "MolkeFKIC Studio",
+  "version": "0.1.0-beta",
+  "description": "A desktop studio that emulates 1980s and 1990s broadcast and home media gear to its published limits.",
+  "author": "MolkeFKIC",
+  "license": "MIT",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src",
+    "verify": "node tools/verify.mjs",
+    "prepare": "node tools/hooks-setup.mjs",
+    "dist:win": "npm run build && electron-builder --win nsis --publish never",
+    "check:spec": "node tools/check-tv-chain-spec.mjs && node tools/check-extras-spec.mjs && node tools/check-audio-spec.mjs && node tools/check-print-spec.mjs && node tools/check-dve-spec.mjs && node tools/check-home-spec.mjs && node tools/check-camcorder-spec.mjs",
+    "test:gpu": "node tools/gpu-test.mjs",
+    "test:chain": "esbuild tools/chain-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/chain-test.mjs && node node_modules/.cache/chain-test.mjs",
+    "test:measure": "esbuild tools/measure-check.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/measure-check.mjs && node node_modules/.cache/measure-check.mjs",
+    "fit:look": "esbuild tools/fit-look.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/fit-look.mjs && node node_modules/.cache/fit-look.mjs",
+    "test:golden": "esbuild tools/golden.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/golden.mjs && node node_modules/.cache/golden.mjs",
+    "test:dve": "esbuild tools/dve-golden.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/dve-golden.mjs && node node_modules/.cache/dve-golden.mjs",
+    "test:extras": "esbuild tools/extras-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/extras-test.mjs && node node_modules/.cache/extras-test.mjs",
+    "test:editor": "esbuild tools/editor-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/editor-test.mjs && node node_modules/.cache/editor-test.mjs",
+    "test:audio": "esbuild tools/audio-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/audio-test.mjs && node node_modules/.cache/audio-test.mjs",
+    "test:audio-golden": "esbuild tools/audio-golden.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/audio-golden.mjs && node node_modules/.cache/audio-golden.mjs",
+    "test:music": "esbuild tools/music-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/music-test.mjs && node node_modules/.cache/music-test.mjs",
+    "test:music-golden": "esbuild tools/music-golden.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/music-golden.mjs && node node_modules/.cache/music-golden.mjs",
+    "test:home": "esbuild tools/home-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/home-test.mjs && node node_modules/.cache/home-test.mjs",
+    "test:print": "esbuild tools/print-golden.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/print-golden.mjs && node node_modules/.cache/print-golden.mjs",
+    "test:camcorder": "esbuild tools/camcorder-golden.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/camcorder-golden.mjs && node node_modules/.cache/camcorder-golden.mjs",
+    "bench": "esbuild tools/bench.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/bench.mjs && node node_modules/.cache/bench.mjs",
+    "test:caption": "esbuild tools/caption-golden.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/caption-golden.mjs && node node_modules/.cache/caption-golden.mjs",
+    "test:dock": "node tools/dock-test.cjs",
+    "test:modern": "node tools/check-modern.mjs",
+    "test:desktop": "esbuild tools/desktop-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/desktop-test.mjs && node node_modules/.cache/desktop-test.mjs",
+    "test:texture": "esbuild tools/texture-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/texture-test.mjs && node node_modules/.cache/texture-test.mjs",
+    "test:texture-autosave": "esbuild tools/texture-autosave-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/texture-autosave-test.mjs && node node_modules/.cache/texture-autosave-test.mjs",
+    "test:texture-bake": "esbuild tools/texture-bake-test.ts --bundle --external:playwright --external:esbuild --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/texture-bake-test.mjs && node node_modules/.cache/texture-bake-test.mjs",
+    "test:texture-export": "esbuild tools/texture-export-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/texture-export-test.mjs && node node_modules/.cache/texture-export-test.mjs",
+    "test:texture-gen": "esbuild tools/texture-gen-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/texture-gen-test.mjs && node node_modules/.cache/texture-gen-test.mjs",
+    "test:texture-import": "esbuild tools/texture-import-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/texture-import-test.mjs && node node_modules/.cache/texture-import-test.mjs",
+    "test:texture-layers": "esbuild tools/texture-layers-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/texture-layers-test.mjs && node node_modules/.cache/texture-layers-test.mjs",
+    "test:texture-light": "esbuild tools/texture-light-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/texture-light-test.mjs && node node_modules/.cache/texture-light-test.mjs",
+    "test:texture-materials": "esbuild tools/texture-materials-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/texture-materials-test.mjs && node node_modules/.cache/texture-materials-test.mjs",
+    "test:texture-painted": "esbuild tools/texture-painted-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/texture-painted-test.mjs && node node_modules/.cache/texture-painted-test.mjs",
+    "test:texture-sets": "esbuild tools/texture-sets-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/texture-sets-test.mjs && node node_modules/.cache/texture-sets-test.mjs",
+    "test:texture-unity": "esbuild tools/texture-unity-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/texture-unity-test.mjs && node node_modules/.cache/texture-unity-test.mjs",
+    "test:texture-view": "esbuild tools/texture-view-test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/texture-view-test.mjs && node node_modules/.cache/texture-view-test.mjs"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "@webgpu/types": "^0.1.51",
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8",
+    "esbuild": "0.21.5",
+    "eslint": "^10.16.0",
+    "three": "^0.170.0",
+    "typescript": "5.6.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "5.4.21"
+  },
+  "build": {
+    "appId": "com.molkefkic.studio",
+    "productName": "MolkeFKIC Studio",
+    "copyright": "Copyright (c) 2026 MolkeFKIC",
+    "electronLanguages": [
+      "en-GB",
+      "en-US"
+    ],
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "license": "build/licence.txt",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "installerHeader": "build/installerHeader.bmp",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/installerSidebar.bmp",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MolkeFKIC Studio",
+      "uninstallDisplayName": "MolkeFKIC Studio",
+      "runAfterFinish": true,
+      "artifactName": "MolkeFKIC-Studio-Setup.exe"
+    },
+    "extraResources": [
+      {
+        "from": "build/ffmpeg",
+        "to": "ffmpeg",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
+  }
+}

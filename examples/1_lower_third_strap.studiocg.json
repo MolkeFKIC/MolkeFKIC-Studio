@@ -1,0 +1,265 @@
+{
+ "version": 1,
+ "chips": [
+  {
+   "face": "helvetica-bold",
+   "size": 34
+  },
+  {
+   "face": "helvetica-bold",
+   "size": 24
+  },
+  null,
+  null
+ ],
+ "background": 6,
+ "zones": [
+  {
+   "from": 440,
+   "to": 512,
+   "colour": 2
+  }
+ ],
+ "keyColour": 6,
+ "lineSpacing": 6,
+ "top": 448,
+ "tabs": [
+  149,
+  257,
+  365,
+  473,
+  581,
+  689,
+  797,
+  905,
+  1013,
+  1121
+ ],
+ "rows": [
+  {
+   "cells": [
+    {
+     "ch": "S",
+     "chip": 0,
+     "colour": 7
+    },
+    {
+     "ch": "e",
+     "chip": 0,
+     "colour": 7
+    },
+    {
+     "ch": "á",
+     "chip": 0,
+     "colour": 7
+    },
+    {
+     "ch": "n",
+     "chip": 0,
+     "colour": 7
+    },
+    {
+     "ch": " ",
+     "chip": 0,
+     "colour": 7
+    },
+    {
+     "ch": "Ó",
+     "chip": 0,
+     "colour": 7
+    },
+    {
+     "ch": " ",
+     "chip": 0,
+     "colour": 7
+    },
+    {
+     "ch": "B",
+     "chip": 0,
+     "colour": 7
+    },
+    {
+     "ch": "r",
+     "chip": 0,
+     "colour": 7
+    },
+    {
+     "ch": "i",
+     "chip": 0,
+     "colour": 7
+    },
+    {
+     "ch": "a",
+     "chip": 0,
+     "colour": 7
+    },
+    {
+     "ch": "i",
+     "chip": 0,
+     "colour": 7
+    },
+    {
+     "ch": "n",
+     "chip": 0,
+     "colour": 7
+    }
+   ],
+   "align": "left",
+   "edge": "none",
+   "edgePos": "dr",
+   "edgeSize": 2,
+   "edgeColour": 6,
+   "italic": 0,
+   "mirror": false,
+   "flip": false,
+   "heightCut": 0,
+   "gapAbove": 0,
+   "width": "normal"
+  },
+  {
+   "cells": [
+    {
+     "ch": "P",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "r",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "e",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "s",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "e",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "n",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "t",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "e",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "r",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": ",",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": " ",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "L",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "a",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "t",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "e",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": " ",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "N",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "i",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "g",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "h",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "t",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": " ",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "L",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "i",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "v",
+     "chip": 1,
+     "colour": 5
+    },
+    {
+     "ch": "e",
+     "chip": 1,
+     "colour": 5
+    }
+   ],
+   "align": "left",
+   "edge": "none",
+   "edgePos": "dr",
+   "edgeSize": 2,
+   "edgeColour": 6,
+   "italic": 0,
+   "mirror": false,
+   "flip": false,
+   "heightCut": 0,
+   "gapAbove": 0,
+   "width": "normal"
+  }
+ ]
+}

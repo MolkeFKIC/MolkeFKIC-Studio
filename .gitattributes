@@ -1,0 +1,6 @@
+# The TV Chain checker fingerprints these files, so keep their line endings identical on every machine.
+docs/tv-chain/** text eol=lf
+docs/tv-chain-spec.json text eol=lf
+# The audio checker fingerprints its report the same way (and reads its quotes), so it needs LF on Windows too.
+docs/audio/** text eol=lf
+docs/*.json text eol=lf

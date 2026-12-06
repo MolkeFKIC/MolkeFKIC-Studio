@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MolkeFKIC Studio</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <header class="brand">
+    <div class="bar">
+      <div class="logo">MOLKEFKIC <span>STUDIO</span></div>
+      <div class="app-version" title="The version of MolkeFKIC Studio, the day it was built and its code revision">%APP_VERSION%</div>
+      <div class="menu-keys">
+        <button class="mode small" id="files-toggle" title="Recent files, your project folder and where exports go (Ctrl+Shift+O)" aria-expanded="false">FILE ▾</button>
+        <div class="help-panel files-panel" id="files-panel" hidden></div>
+      </div>
+      <nav class="groups" id="groups" aria-label="Task groups"></nav>
+      <div class="monitor-keys">
+        <button class="mode small" id="pal-toggle" title="Show how colour smears on a PAL television. Never baked into exports.">PAL LOOK</button>
+        <button class="mode small" id="settings-toggle" title="Colours of the interface, text size and layout" aria-expanded="false">SETTINGS ▾</button>
+        <div class="help-panel settings-panel" id="settings-panel" hidden></div>
+        <button class="mode small" id="log-toggle" title="Problems and the app's log: save it to send to Claude when something goes wrong">LOG</button>
+        <button class="mode small" id="help-toggle" title="The manual for every tab, and every key (F1)" aria-expanded="false">HELP</button>
+      </div>
+    </div>
+    <nav class="tabstrip" id="tabstrip" role="tablist" aria-label="Tabs"></nav>
+  </header>
+  <div id="start" hidden></div>
+  <div id="app">
+    <main class="monitor-side">
+      <div class="monitor">
+        <canvas id="screen" width="1536" height="1152" tabindex="0" aria-label="Page monitor: click and type"></canvas>
+        <canvas id="overlay" width="1536" height="1152"></canvas>
+      </div>
+      <div class="panel-display" id="status">READY</div>
+      <div class="hint">Click the monitor and type. Enter = new row. Tab jumps to the next tab position. Shift + arrows selects, then press a COLOR or FONT key to change the selection. Ctrl+Z undoes.</div>
+    </main>
+    <aside class="console" id="console"></aside>
+  </div>
+  <div id="paint" hidden>
+    <main class="monitor-side" data-title="Picture">
+      <div class="monitor paint-monitor"><canvas id="pscreen" width="1536" height="1152" aria-label="Paint monitor: draw with the pen"></canvas></div>
+      <div class="hint paint-help" id="phelp"> </div>
+    </main>
+    <aside class="console" id="pconsole" data-title="Palette"></aside>
+  </div>
+  <div id="chain" hidden></div>
+  <div id="audio" hidden></div>
+  <div id="music" hidden></div>
+  <div id="edit" hidden></div>
+  <div id="dve" hidden></div>
+  <div id="home" hidden></div>
+  <div id="texture" hidden></div>
+  <div id="print" hidden></div>
+  <div id="camcorder" hidden></div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

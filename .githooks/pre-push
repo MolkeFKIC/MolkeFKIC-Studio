@@ -1,0 +1,8 @@
+#!/bin/sh
+# Blocks a push until `npm run verify` has fully passed on the exact tree being pushed (the stamp it leaves in .git).
+# Turned on by `npm install` (tools/hooks-setup.mjs). Bypass for a work-in-progress push: git push --no-verify
+stamp="$(git rev-parse --git-dir)/verify-ok"
+tree="$(git rev-parse HEAD^{tree})"
+[ -f "$stamp" ] && [ "$(cat "$stamp")" = "$tree" ] && exit 0
+echo "pre-push: run 'npm run verify' on this commit first (or push with --no-verify for unfinished work)."
+exit 1

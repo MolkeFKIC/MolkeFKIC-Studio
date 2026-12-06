@@ -1,0 +1,126 @@
+{
+ "recorded": "2026-12-03",
+ "note": "CAMCORDER golden outputs (tools/camcorder-golden.ts). Re-record only for an owner-approved research or maths change.",
+ "cases": {
+  "type vhsc84, test scene, 2 s": {
+   "after": "3758e821a4b0ef9b6d6b7948ba1a16fd",
+   "before": "77c6987c6582d7c0916ffe703f45fcf5",
+   "stages": "d9fadcac1485300e850babc0856c493f",
+   "control": "921e035cc9934186464e63b7008594c0"
+  },
+  "type tube85, test scene, 2 s": {
+   "after": "89c3ce81d45ed0e5ec560df7d882ab9b",
+   "before": "4919fba2da8cd89ecae548e7f06c6939",
+   "stages": "f2880242043b7c918a2e8b9b04ce034a",
+   "control": "ab34e6d789b54b03f95afd532743ba51"
+  },
+  "type v8_86, test scene, 2 s": {
+   "after": "29b9bcb0b6286bfd455c194baee06f7f",
+   "before": "77c6987c6582d7c0916ffe703f45fcf5",
+   "stages": "0c8b48426c62b8b40e3a97fba9d94f11",
+   "control": "921e035cc9934186464e63b7008594c0"
+  },
+  "type vhs87, test scene, 2 s": {
+   "after": "d3132ae21f0b04b027f24df8ef964399",
+   "before": "4919fba2da8cd89ecae548e7f06c6939",
+   "stages": "f9b330b79035e960dd58aa97f5d596c8",
+   "control": "1c95d3dee064b0ab881303634cd5b7f3"
+  },
+  "type vhsc87, test scene, 2 s": {
+   "after": "7b043cc970a883f587e84da24b29d5da",
+   "before": "77c6987c6582d7c0916ffe703f45fcf5",
+   "stages": "5e9f22a78c465d4ea7d1b487187456e6",
+   "control": "f026bcac7c88863adc7df8b8b524285e"
+  },
+  "type budget88, test scene, 2 s": {
+   "after": "a7e5f0ee903c867abc39c8767af7d2de",
+   "before": "77c6987c6582d7c0916ffe703f45fcf5",
+   "stages": "c463b77a09ced14172db9d50f118cf17",
+   "control": "921e035cc9934186464e63b7008594c0"
+  },
+  "type passport89, test scene, 2 s": {
+   "after": "18f73a6c7dd120f1ee7f939be897baef",
+   "before": "84e0f81f759bdec77077ad334c00117c",
+   "stages": "c2a54e9b16b021dd7c4e58a70a27d949",
+   "control": "9272144f7d53e4f2b73cecf11438896f"
+  },
+  "type hi8_89, test scene, 2 s": {
+   "after": "5a91d1023f10d6c38b56d5ecb16271d4",
+   "before": "77c6987c6582d7c0916ffe703f45fcf5",
+   "stages": "25bc75677122c98d8a78046061f5281c",
+   "control": "f6a73f5da1d37576b915cd7209f9b7bd"
+  },
+  "type svhsc90, test scene, 2 s": {
+   "after": "a6596efdf341c2e4bb33da2a6e42e4f1",
+   "before": "77c6987c6582d7c0916ffe703f45fcf5",
+   "stages": "45cd820452b5914cef8fd9457d5130c1",
+   "control": "a2622032af2b5fc7cc1853fd8586041e"
+  },
+  "type palm91, test scene, 2 s": {
+   "after": "33c35b14578543f4f9f655fb9cdd7957",
+   "before": "84e0f81f759bdec77077ad334c00117c",
+   "stages": "9bde053af1f1bc818d13e873e3ece023",
+   "control": "f46f04715a3cd9f63a0c27833dbb8faf"
+  },
+  "type palm92, test scene, 2 s": {
+   "after": "0a133181ae93286c3bae3afad5589a6c",
+   "before": "50a6d345a7f6281bb58828b929c3baea",
+   "stages": "d7c2e0af20448932aa04a2827b955af3",
+   "control": "3ecac6ca31de862f9860df389e24fe7d"
+  },
+  "type lcd93, test scene, 2 s": {
+   "after": "fdbe9f73d88dc51d06c1a808119f50c9",
+   "before": "84e0f81f759bdec77077ad334c00117c",
+   "stages": "c2a54e9b16b021dd7c4e58a70a27d949",
+   "control": "670d63d2c356740902cb9cf7ec4cfa23"
+  },
+  "type hi8_95, test scene, 2 s": {
+   "after": "70b4dbc6ea2207c127c7671cbb4cbc31",
+   "before": "50a6d345a7f6281bb58828b929c3baea",
+   "stages": "21f8cee89d3abcb5ffcc98ff91b8895f",
+   "control": "2eae0312b8cd6d67ace01eeb20fb9a58"
+  },
+  "type dv95, test scene, 2 s": {
+   "after": "1768558c0cf043442febb9a714e6c825",
+   "before": "cc06807ebb64fdada042a880b2b9d136",
+   "stages": "040dfbd3665aacaa52394a0a0de56914",
+   "control": "c5c57ecc361c0ba6d2f92e6228d227f8"
+  },
+  "VHS-C on the Pub at 60 lux (gain up), indoor balance, 1 copy": {
+   "after": "fc74dcdf1b439e6ca201bf45e2d34671",
+   "before": "5bc2d96cd58bd4a7aed079f305cb4e94",
+   "stages": "2495cb970d391e622381db20530797a9",
+   "control": "1c167854b93a28fe613886a3ed1b3dc0"
+  },
+  "Hi8 LP, tracking and dropouts, wrong balance": {
+   "after": "9b57ae83e89dfbeeea997ada9e5acc23",
+   "before": "129cc595275336b4e8b7ee31000d9bd6",
+   "stages": "a7b37a67aca14b8c3a08be515267a8cf",
+   "control": "8e4d15930bd1098d1a9b5b5bb5aa86d4"
+  },
+  "palmcorder, digital zoom and stabiliser, viewfinder with every indicator": {
+   "after": "2d5af9d9c97d98a50187d3d17772a72a",
+   "before": "f55484c23988b5198345f5b4aeb85374",
+   "stages": "a3a0d0bb3f79d2616bb2a8381e2772d7",
+   "control": "7b2b68f4b49677d5f85f7a4d2c7ae251"
+  },
+  "S-VHS-C fade in, record-start glitch, frame 1": {
+   "after": "4d29b5b241471fe2311cc14d97cc862a",
+   "before": "2fd9e822136f27a5fea84820b1add9fb",
+   "stages": "01c6e56e7a79a546d8a34f99b2c37862",
+   "control": "50820874045442eacc220b3bdda7c6fc"
+  },
+  "DV, signal view, focus hunting at 0.3 s, display on output": {
+   "after": "480bd1047c4538d8a7e53ec71802704a",
+   "before": "cc8639b428c8b1e5d8bf90acec14d2ae",
+   "stages": "64ce6cf608f4841dcaf6cf6fb4b9304a",
+   "control": "019f766a10cc4157b3e36ecdb1c89898"
+  },
+  "1985 tube, manual exposure, no shake, title moved and scaled": {
+   "after": "a794fc28fb9c18069128cce0e07c0be3",
+   "before": "dd3a3df09b387b68401c0e5bb1d01fa4",
+   "stages": "4e1da889cec8b15a8d64c408a65414e7",
+   "control": "83d3985ccfc2db3aad8e51d2923f8758"
+  }
+ }
+}

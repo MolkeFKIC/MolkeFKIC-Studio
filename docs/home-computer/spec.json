@@ -1,0 +1,1055 @@
+{
+ "about": "Home Computer tab spec table (2 Dec 2026). Every number the tab uses for the machines' screens, palettes and limits, with where it comes from. Source rule (MolkeFKIC): period documents first, then our research, Google notes only as leads. 'standIn' marks a number no period document gives; the note says what was chosen and why. Checked by tools/check-home-spec.mjs; tested by npm run test:home.",
+ "version": 1,
+ "sources": {
+  "amiga-hrm": {
+   "title": "Commodore-Amiga, Amiga Hardware Reference Manual, 3rd edition (Addison-Wesley 1991; 1st ed. 1985)",
+   "kind": "period",
+   "covers": "OCS/ECS bitplanes, 32 colour registers of 12 bits, HAM, extra half-brite, sprites, PAL clocks, display windows"
+  },
+  "amiga-aga": {
+   "title": "Commodore, AA chip set (AGA) documentation for the A1200/A4000 (1992), as reproduced in the AGA register notes",
+   "kind": "period",
+   "covers": "256 registers of 24 bits, 8 bitplanes, HAM8, 64-pixel sprites"
+  },
+  "amiga-iff": {
+   "title": "Electronic Arts, EA IFF 85 standard and ILBM / CRNG specification (Jerry Morrison, 1985)",
+   "kind": "period",
+   "covers": "ILBM files, CMAP, CAMG, CRNG colour-cycling ranges (rate 16384 = 60 steps a second)"
+  },
+  "atari-st": {
+   "title": "Atari Corp., Atari ST hardware register listing / ST Internals (Abacus/Data Becker 1985); STE Developer Addendum (Atari 1989)",
+   "kind": "period",
+   "covers": "ST shifter: 320x200x16, 640x200x4, 640x400 mono; 512-colour palette (3 bits a gun); STE 4096 (4 bits, low bit in bit 3); 32 MHz master clock"
+  },
+  "c64-prg": {
+   "title": "Commodore 64 Programmer's Reference Guide (Commodore/Howard W. Sams 1982); MOS 6567/6569 VIC-II data sheet",
+   "kind": "period",
+   "covers": "16 fixed colours, 320x200 hi-res bitmap (2 colours a cell), 160x200 multicolour (background + 3 a cell), sprites 24x21 / 12x21, dot clock"
+  },
+  "c64-pepto": {
+   "title": "Philip 'Pepto' Timmermann, 'Calculating the color palette of the VIC II' (pepto.de, 2001; colodore model v1 2017), from Marko Mäkelä's oscilloscope measurements; table as used by FFmpeg a64colors.h",
+   "kind": "research",
+   "covers": "RGB of the 16 colours (no period document gives RGB: the chip makes PAL luma/chroma); 9 luma levels of the later 6569 chips; hue angles in sixteenths of a turn"
+  },
+  "zx-manual": {
+   "title": "Sinclair Research, ZX Spectrum BASIC programming manual (Vickers, 1982), chapters 16 and 24; ZX Spectrum 128 service manual (Amstrad/Sinclair 1986)",
+   "kind": "period",
+   "covers": "256x192, 32x24 attributes of 8x8: INK, PAPER, BRIGHT, FLASH; 8 colours; border; 7 MHz pixel clock (3.5 MHz CPU)"
+  },
+  "zx-levels": {
+   "title": "Wikipedia, 'ZX Spectrum graphic modes' (lead): non-bright luminance about 85 % (0.55 V) of bright (0.65 V); every model differed",
+   "kind": "lead",
+   "covers": "normal vs bright level"
+  },
+  "bbc-guide": {
+   "title": "Acorn/BBC, The BBC Microcomputer User Guide (1982), chapter on MODE and VDU 19; Advanced User Guide (Bray, Dickens, Holmes 1983) video ULA",
+   "kind": "period",
+   "covers": "MODEs 0-2, 4, 5 sizes and colours; 8 colours + 8 flashing; 16/8/4 MHz pixel rates"
+  },
+  "cpc-manual": {
+   "title": "Amstrad CPC464 User Instructions (Amstrad 1984), chapter 'Colours' (27 inks, INK/PEN/PAPER, default inks); Gate Array notes",
+   "kind": "period",
+   "covers": "27 colours (3 levels a gun), MODE 0/1/2 sizes, default inks, 16 MHz video clock"
+  },
+  "ibm-cga": {
+   "title": "IBM, Color/Graphics Monitor Adapter, Technical Reference (1981); IBM 5153 Color Display",
+   "kind": "period",
+   "covers": "RGBI 16 colours with colour 6 made brown by the monitor; 320x200 four-colour palettes 0/1 low and high intensity; mode 5; 640x200 two colours"
+  },
+  "ibm-ega": {
+   "title": "IBM, Enhanced Graphics Adapter, Technical Reference (1984)",
+   "kind": "period",
+   "covers": "64 colours (2 bits a gun); 640x350x16 of 64; 200-line modes limited to the 16 RGBI colours"
+  },
+  "ibm-vga": {
+   "title": "IBM, Personal System/2 Display Adapter / VGA Technical Reference (1987); default DAC table as loaded by the VGA BIOS for mode 13h (generation rule cross-checked against canidlogic/vgapal, Allegro 4 and DOSBox)",
+   "kind": "period",
+   "covers": "18-bit DAC (6 bits a gun), mode 13h 320x200x256, mode 12h 640x480x16, 70 Hz 200-line modes line-doubled to 400, default 256-colour table"
+  },
+  "bt601": {
+   "title": "ITU-R BT.601 (CCIR 601, 1982): 13.5 MHz sampling, 720 samples, 576 active lines; 702 samples hold the 4:3 picture (52 µs)",
+   "kind": "period",
+   "covers": "placing a computer screen on the PAL picture grid at its true pixel clock"
+  },
+  "zx-ula": {
+   "title": "Chris Smith, The ZX Spectrum ULA: How to Design a Microcomputer (2010), from the ULA's own logic",
+   "kind": "research",
+   "covers": "FLASH timing (the frame counter that swaps INK and PAPER)"
+  },
+  "smpte-170m": {
+   "title": "SMPTE 170M-1994, Composite Analog Video Signal: NTSC for Studio Applications (colour subcarrier 315/88 MHz = 3.579545 MHz; luminance and colour-difference weights)",
+   "kind": "period",
+   "covers": "NTSC subcarrier frequency, Y = 0.299 R + 0.587 G + 0.114 B, quadrature colour modulation"
+  }
+ },
+ "masters": {
+  "amiga12": {
+   "label": "4096 colours (4 bits a gun)",
+   "bits": 4,
+   "levels": "linear n*17",
+   "source": "amiga-hrm"
+  },
+  "aga24": {
+   "label": "16.8 million colours (8 bits a gun)",
+   "bits": 8,
+   "levels": "linear",
+   "source": "amiga-aga"
+  },
+  "st9": {
+   "label": "512 colours (3 bits a gun)",
+   "bits": 3,
+   "levels": "linear n*255/7",
+   "standIn": "the machine's resistor DAC is not exactly linear; no period measurement, so linear steps",
+   "source": "atari-st"
+  },
+  "ste12": {
+   "label": "4096 colours (4 bits a gun)",
+   "bits": 4,
+   "levels": "linear n*17",
+   "source": "atari-st"
+  },
+  "vga18": {
+   "label": "262,144 colours (6 bits a gun)",
+   "bits": 6,
+   "levels": "n*4 + n>>4 (63 = 255)",
+   "source": "ibm-vga"
+  },
+  "ega64": {
+   "label": "64 colours (2 bits a gun)",
+   "bits": 2,
+   "levels": "0, 85, 170, 255",
+   "source": "ibm-ega"
+  },
+  "cga16": {
+   "label": "16 RGBI colours",
+   "fixed": [
+    "000000",
+    "0000AA",
+    "00AA00",
+    "00AAAA",
+    "AA0000",
+    "AA00AA",
+    "AA5500",
+    "AAAAAA",
+    "555555",
+    "5555FF",
+    "55FF55",
+    "55FFFF",
+    "FF5555",
+    "FF55FF",
+    "FFFF55",
+    "FFFFFF"
+   ],
+   "names": [
+    "black",
+    "blue",
+    "green",
+    "cyan",
+    "red",
+    "magenta",
+    "brown",
+    "light grey",
+    "dark grey",
+    "light blue",
+    "light green",
+    "light cyan",
+    "light red",
+    "light magenta",
+    "yellow",
+    "white"
+   ],
+   "note": "colour 6 is dark yellow AA AA 00 with the green halved by the 5153 monitor = brown",
+   "source": "ibm-cga"
+  },
+  "c64": {
+   "label": "16 fixed colours",
+   "fixed": [
+    "000000",
+    "FFFFFF",
+    "68372B",
+    "70A4B2",
+    "6F3D86",
+    "588D43",
+    "352879",
+    "B8C76F",
+    "6F4F25",
+    "433900",
+    "9A6759",
+    "444444",
+    "6C6C6C",
+    "9AD284",
+    "6C5EB5",
+    "959595"
+   ],
+   "names": [
+    "black",
+    "white",
+    "red",
+    "cyan",
+    "purple",
+    "green",
+    "blue",
+    "yellow",
+    "orange",
+    "brown",
+    "light red",
+    "dark grey",
+    "grey",
+    "light green",
+    "light blue",
+    "light grey"
+   ],
+   "luma": [
+    0,
+    32,
+    10,
+    20,
+    12,
+    16,
+    8,
+    24,
+    12,
+    8,
+    16,
+    10,
+    15,
+    24,
+    15,
+    20
+   ],
+   "lumaScale": 32,
+   "hueSixteenths": [
+    null,
+    null,
+    4,
+    12,
+    2,
+    10,
+    15,
+    7,
+    5,
+    6,
+    4,
+    null,
+    null,
+    10,
+    15,
+    null
+   ],
+   "standIn": "the chip outputs PAL luma and chroma, not RGB; Pepto's 2001 table (measured) stands for it; luma levels and hue angles are kept for checks",
+   "source": "c64-pepto"
+  },
+  "zx": {
+   "label": "15 colours (8 colours, normal or BRIGHT)",
+   "normal": 215,
+   "bright": 255,
+   "order": [
+    "black",
+    "blue",
+    "red",
+    "magenta",
+    "green",
+    "cyan",
+    "yellow",
+    "white"
+   ],
+   "standIn": "the maker gives no RGB; normal = 84.3 % of bright (215 of 255), matching the ~85 % luminance voltage ratio; bright black = black",
+   "source": "zx-levels"
+  },
+  "bbc8": {
+   "label": "8 colours (on or off a gun)",
+   "order": [
+    "black",
+    "red",
+    "green",
+    "yellow",
+    "blue",
+    "magenta",
+    "cyan",
+    "white"
+   ],
+   "source": "bbc-guide"
+  },
+  "cpc27": {
+   "label": "27 colours (3 levels a gun)",
+   "levels": [
+    0,
+    128,
+    255
+   ],
+   "firmwareNumber": "9*G + 3*R + B (each 0, 1, 2)",
+   "standIn": "the middle level is 50 % of the gate array's full drive; 128 chosen",
+   "source": "cpc-manual"
+  }
+ },
+ "clocks": {
+  "amigaLoresPAL": {
+   "mhz": 7.09379,
+   "why": "PAL colour clock 3.546895 MHz x 2",
+   "source": "amiga-hrm"
+  },
+  "stLow": {
+   "mhz": 8,
+   "why": "32 MHz / 4",
+   "source": "atari-st"
+  },
+  "c64PAL": {
+   "mhz": 7.881984,
+   "why": "6569 dot clock (CPU 0.985248 MHz x 8)",
+   "source": "c64-prg"
+  },
+  "zx": {
+   "mhz": 7,
+   "why": "14 MHz crystal / 2; one pixel a cycle of 7 MHz (CPU 3.5 MHz)",
+   "source": "zx-manual"
+  },
+  "bbc": {
+   "mhz": 16,
+   "why": "MODE 0 pixel rate (640 pixels in 40 µs); MODEs 1/4 8 MHz, MODEs 2/5 4 MHz",
+   "source": "bbc-guide"
+  },
+  "cpc": {
+   "mhz": 16,
+   "why": "MODE 2 pixel rate; MODE 1 8 MHz, MODE 0 4 MHz",
+   "source": "cpc-manual"
+  },
+  "rec601": {
+   "mhz": 13.5,
+   "pictureSamples": 702,
+   "lines": 576,
+   "sampleAspect": 1.0940170940170941,
+   "why": "702 samples x 576 lines = 4:3, so one sample is 4/3*576/702 lines wide",
+   "source": "bt601"
+  }
+ },
+ "modes": [
+  {
+   "id": "ocs-lo",
+   "machine": "Retro 16-bit Graphics Computer",
+   "year": 1985,
+   "label": "Low res 320 x 256, up to 32 colours",
+   "w": 320,
+   "h": 256,
+   "clock": 7.09379,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "amiga12",
+   "registers": 32,
+   "source": "amiga-hrm"
+  },
+  {
+   "id": "ocs-ehb",
+   "machine": "Retro 16-bit Graphics Computer",
+   "year": 1985,
+   "label": "Extra half-brite 320 x 256, 64 colours (32 + 32 at half)",
+   "w": 320,
+   "h": 256,
+   "clock": 7.09379,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "ehb",
+   "master": "amiga12",
+   "registers": 32,
+   "source": "amiga-hrm",
+   "note": "6 bitplanes; colours 32-63 are 0-31 with each gun halved (shifted down one bit). In the A500 and A2000; not in the very first A1000s."
+  },
+  {
+   "id": "ocs-ham6",
+   "machine": "Retro 16-bit Graphics Computer",
+   "year": 1985,
+   "label": "Hold-and-modify 320 x 256, 4096 colours (fringes)",
+   "w": 320,
+   "h": 256,
+   "clock": 7.09379,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "ham",
+   "master": "amiga12",
+   "registers": 16,
+   "hamBits": 4,
+   "source": "amiga-hrm",
+   "note": "each pixel either picks one of 16 registers or keeps the pixel to its left and changes one gun to any of 16 levels"
+  },
+  {
+   "id": "ocs-hi",
+   "machine": "Retro 16-bit Graphics Computer",
+   "year": 1985,
+   "label": "High res 640 x 256, up to 16 colours",
+   "w": 640,
+   "h": 256,
+   "clock": 14.18758,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "amiga12",
+   "registers": 16,
+   "source": "amiga-hrm"
+  },
+  {
+   "id": "ocs-lace",
+   "machine": "Retro 16-bit Graphics Computer",
+   "year": 1985,
+   "label": "Low res interlaced 320 x 512, up to 32 colours",
+   "w": 320,
+   "h": 512,
+   "clock": 7.09379,
+   "lineRepeat": 1,
+   "hz": 50,
+   "kind": "registers",
+   "master": "amiga12",
+   "registers": 32,
+   "interlaced": true,
+   "source": "amiga-hrm",
+   "note": "each line is shown 25 times a second: thin horizontal lines flicker on a TV"
+  },
+  {
+   "id": "aga-lo",
+   "machine": "Retro 32-bit Graphics Computer",
+   "year": 1992,
+   "label": "Low res 320 x 256, up to 256 colours of 16.8 million",
+   "w": 320,
+   "h": 256,
+   "clock": 7.09379,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "aga24",
+   "registers": 256,
+   "source": "amiga-aga"
+  },
+  {
+   "id": "aga-ham8",
+   "machine": "Retro 32-bit Graphics Computer",
+   "year": 1992,
+   "label": "HAM8 320 x 256, 262,144 colours (fringes)",
+   "w": 320,
+   "h": 256,
+   "clock": 7.09379,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "ham",
+   "master": "aga24",
+   "registers": 64,
+   "hamBits": 6,
+   "source": "amiga-aga",
+   "note": "64 base registers; a modify changes the top 6 bits of one gun, the bottom 2 bits are kept from the pixel to the left"
+  },
+  {
+   "id": "aga-hi",
+   "machine": "Retro 32-bit Graphics Computer",
+   "year": 1992,
+   "label": "High res 640 x 256, up to 256 colours",
+   "w": 640,
+   "h": 256,
+   "clock": 14.18758,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "aga24",
+   "registers": 256,
+   "source": "amiga-aga"
+  },
+  {
+   "id": "amiga-sprite",
+   "machine": "Retro 16-bit Graphics Computer",
+   "year": 1985,
+   "label": "Hardware sprite 16 wide, 3 colours + see-through",
+   "w": 16,
+   "h": 16,
+   "clock": 7.09379,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "amiga12",
+   "registers": 4,
+   "transparent0": true,
+   "sprite": true,
+   "source": "amiga-hrm",
+   "note": "any height; colour 0 is see-through; sprites 0-1 use colour registers 17-19, 2-3 use 21-23 and so on. Used for the mouse pointer and fast-moving objects."
+  },
+  {
+   "id": "st-lo",
+   "machine": "Retro 16-bit Desktop Computer",
+   "year": 1985,
+   "label": "Low res 320 x 200, 16 of 512",
+   "w": 320,
+   "h": 200,
+   "clock": 8,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "st9",
+   "registers": 16,
+   "source": "atari-st"
+  },
+  {
+   "id": "st-med",
+   "machine": "Retro 16-bit Desktop Computer",
+   "year": 1985,
+   "label": "Medium res 640 x 200, 4 of 512",
+   "w": 640,
+   "h": 200,
+   "clock": 16,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "st9",
+   "registers": 4,
+   "source": "atari-st"
+  },
+  {
+   "id": "ste-lo",
+   "machine": "Retro 16-bit Desktop Computer Plus",
+   "year": 1989,
+   "label": "Low res 320 x 200, 16 of 4096",
+   "w": 320,
+   "h": 200,
+   "clock": 8,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "ste12",
+   "registers": 16,
+   "source": "atari-st"
+  },
+  {
+   "id": "c64-hires",
+   "machine": "Retro 8-bit Sprite Computer",
+   "year": 1982,
+   "label": "Hi-res bitmap 320 x 200, 2 colours in each 8 x 8",
+   "w": 320,
+   "h": 200,
+   "clock": 7.881984,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "cells",
+   "master": "c64",
+   "cell": [
+    8,
+    8
+   ],
+   "slots": 2,
+   "shared": 0,
+   "source": "c64-prg"
+  },
+  {
+   "id": "c64-multi",
+   "machine": "Retro 8-bit Sprite Computer",
+   "year": 1982,
+   "label": "Multicolour bitmap 160 x 200 (wide pixels), background + 3 in each 4 x 8",
+   "w": 160,
+   "h": 200,
+   "clock": 3.940992,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "cells",
+   "master": "c64",
+   "cell": [
+    4,
+    8
+   ],
+   "slots": 4,
+   "shared": 1,
+   "source": "c64-prg"
+  },
+  {
+   "id": "c64-sprite",
+   "machine": "Retro 8-bit Sprite Computer",
+   "year": 1982,
+   "label": "Hardware sprite 24 x 21, 1 colour + see-through",
+   "w": 24,
+   "h": 21,
+   "clock": 7.881984,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "cells",
+   "master": "c64",
+   "cell": [
+    24,
+    21
+   ],
+   "slots": 2,
+   "shared": 1,
+   "transparent0": true,
+   "sprite": true,
+   "source": "c64-prg"
+  },
+  {
+   "id": "c64-msprite",
+   "machine": "Retro 8-bit Sprite Computer",
+   "year": 1982,
+   "label": "Multicolour sprite 12 x 21 (wide pixels), 3 colours + see-through",
+   "w": 12,
+   "h": 21,
+   "clock": 3.940992,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "cells",
+   "master": "c64",
+   "cell": [
+    12,
+    21
+   ],
+   "slots": 4,
+   "shared": 3,
+   "transparent0": true,
+   "sprite": true,
+   "source": "c64-prg",
+   "note": "two of the three colours are shared by all sprites (multicolour registers 0 and 1)"
+  },
+  {
+   "id": "zx",
+   "machine": "Retro 8-bit Attribute Computer",
+   "year": 1982,
+   "label": "256 x 192, INK and PAPER in each 8 x 8 (attribute clash)",
+   "w": 256,
+   "h": 192,
+   "clock": 7,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "zx",
+   "master": "zx",
+   "cell": [
+    8,
+    8
+   ],
+   "slots": 2,
+   "shared": 0,
+   "source": "zx-manual"
+  },
+  {
+   "id": "bbc-0",
+   "machine": "Retro 8-bit School Computer",
+   "year": 1981,
+   "label": "MODE 0: 640 x 256, 2 colours",
+   "w": 640,
+   "h": 256,
+   "clock": 16,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "bbc8",
+   "registers": 2,
+   "source": "bbc-guide"
+  },
+  {
+   "id": "bbc-1",
+   "machine": "Retro 8-bit School Computer",
+   "year": 1981,
+   "label": "MODE 1: 320 x 256, 4 colours",
+   "w": 320,
+   "h": 256,
+   "clock": 8,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "bbc8",
+   "registers": 4,
+   "source": "bbc-guide"
+  },
+  {
+   "id": "bbc-2",
+   "machine": "Retro 8-bit School Computer",
+   "year": 1981,
+   "label": "MODE 2: 160 x 256 (wide pixels), 8 colours",
+   "w": 160,
+   "h": 256,
+   "clock": 4,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "bbc8",
+   "registers": 8,
+   "source": "bbc-guide"
+  },
+  {
+   "id": "bbc-5",
+   "machine": "Retro 8-bit School Computer",
+   "year": 1981,
+   "label": "MODE 5: 160 x 256 (wide pixels), 4 colours",
+   "w": 160,
+   "h": 256,
+   "clock": 4,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "bbc8",
+   "registers": 4,
+   "source": "bbc-guide"
+  },
+  {
+   "id": "cpc-0",
+   "machine": "Retro 8-bit 27-Colour Computer",
+   "year": 1984,
+   "label": "MODE 0: 160 x 200 (wide pixels), 16 of 27",
+   "w": 160,
+   "h": 200,
+   "clock": 4,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "cpc27",
+   "registers": 16,
+   "source": "cpc-manual"
+  },
+  {
+   "id": "cpc-1",
+   "machine": "Retro 8-bit 27-Colour Computer",
+   "year": 1984,
+   "label": "MODE 1: 320 x 200, 4 of 27",
+   "w": 320,
+   "h": 200,
+   "clock": 8,
+   "lineRepeat": 2,
+   "hz": 50,
+   "kind": "registers",
+   "master": "cpc27",
+   "registers": 4,
+   "source": "cpc-manual"
+  },
+  {
+   "id": "cga-4",
+   "machine": "PC CGA",
+   "year": 1981,
+   "label": "320 x 200, 4 colours (fixed palettes)",
+   "w": 320,
+   "h": 200,
+   "clock": 7.15909,
+   "lineRepeat": 2,
+   "hz": 60,
+   "kind": "cga",
+   "master": "cga16",
+   "registers": 4,
+   "pc": true,
+   "source": "ibm-cga"
+  },
+  {
+   "id": "ega-lo",
+   "machine": "PC EGA",
+   "year": 1984,
+   "label": "320 x 200, 16 colours",
+   "w": 320,
+   "h": 200,
+   "clock": 7.15909,
+   "lineRepeat": 2,
+   "hz": 60,
+   "kind": "registers",
+   "master": "cga16",
+   "registers": 16,
+   "pc": true,
+   "source": "ibm-ega"
+  },
+  {
+   "id": "ega-hi",
+   "machine": "PC EGA",
+   "year": 1984,
+   "label": "640 x 350, 16 of 64",
+   "w": 640,
+   "h": 350,
+   "clock": 16.257,
+   "lineRepeat": 1,
+   "hz": 60,
+   "kind": "registers",
+   "master": "ega64",
+   "registers": 16,
+   "pc": true,
+   "source": "ibm-ega"
+  },
+  {
+   "id": "vga-13h",
+   "machine": "PC VGA",
+   "year": 1987,
+   "label": "Mode 13h: 320 x 200, 256 of 262,144",
+   "w": 320,
+   "h": 200,
+   "clock": 12.5875,
+   "lineRepeat": 2,
+   "hz": 70,
+   "kind": "registers",
+   "master": "vga18",
+   "registers": 256,
+   "pc": true,
+   "source": "ibm-vga",
+   "note": "each line drawn twice (400 lines at 70 Hz); 25.175 MHz dot clock, pixels doubled across"
+  },
+  {
+   "id": "vga-12h",
+   "machine": "PC VGA",
+   "year": 1987,
+   "label": "Mode 12h: 640 x 480, 16 of 262,144",
+   "w": 640,
+   "h": 480,
+   "clock": 25.175,
+   "lineRepeat": 1,
+   "hz": 60,
+   "kind": "registers",
+   "master": "vga18",
+   "registers": 16,
+   "pc": true,
+   "source": "ibm-vga"
+  }
+ ],
+ "cga": {
+  "palettes": [
+   {
+    "id": "p0lo",
+    "label": "Palette 0 (green, red, brown)",
+    "colours": [
+     2,
+     4,
+     6
+    ]
+   },
+   {
+    "id": "p0hi",
+    "label": "Palette 0 bright (green, red, yellow)",
+    "colours": [
+     10,
+     12,
+     14
+    ]
+   },
+   {
+    "id": "p1lo",
+    "label": "Palette 1 (cyan, magenta, light grey)",
+    "colours": [
+     3,
+     5,
+     7
+    ]
+   },
+   {
+    "id": "p1hi",
+    "label": "Palette 1 bright (cyan, magenta, white)",
+    "colours": [
+     11,
+     13,
+     15
+    ]
+   },
+   {
+    "id": "m5lo",
+    "label": "Mode 5 (cyan, red, light grey)",
+    "colours": [
+     3,
+     4,
+     7
+    ]
+   },
+   {
+    "id": "m5hi",
+    "label": "Mode 5 bright (cyan, red, white)",
+    "colours": [
+     11,
+     12,
+     15
+    ]
+   }
+  ],
+  "note": "colour 0 (background) may be any of the 16",
+  "source": "ibm-cga",
+  "composite": {
+   "hdotMHz": {
+    "value": 14.31818,
+    "source": "ibm-cga",
+    "note": "CGA's master oscillator (4 x the NTSC colour subcarrier). In 320 x 200 each pixel lasts 2 of its cycles, in 640 x 200 one."
+   },
+   "subcarrierMHz": {
+    "value": 3.579545,
+    "source": "smpte-170m",
+    "note": "NTSC colour subcarrier. 4 CGA dots per subcarrier cycle, so two 320-mode pixels make one cycle: a pattern of pixels becomes a colour on a composite monitor or TV (artefact colour)."
+   },
+   "hdotsPerLine": {
+    "value": 912,
+    "source": "ibm-cga",
+    "note": "912 dots a line = exactly 228 subcarrier cycles, so the colour phase is the same on every line and artefact colours stand still (no line-to-line crawl)."
+   },
+   "decode": {
+    "value": "4-dot comb",
+    "source": "smpte-170m",
+    "note": "how the set separates brightness from colour",
+    "standIn": "each pixel's RGBI colour is encoded by a standard NTSC quadrature encoder (Y, U, V) at 4 samples a cycle and decoded by averaging one subcarrier cycle (4 dots), a simple period TV decoder. The real card builds its chroma from fixed delayed square waves, so solid colours on a real composite set differ somewhat from the RGB monitor colours; this model keeps solid colours as on the RGB monitor and gets the artefact colours from pixel patterns. NTSC only: CGA's composite colour does not exist on PAL sets (Irish and UK PCs used RGB monitors)."
+   }
+  }
+ },
+ "defaults": {
+  "amigaWB13": {
+   "colours": [
+    "05A",
+    "FFF",
+    "002",
+    "F80"
+   ],
+   "note": "the desktop's default screen colours (blue, white, black, orange)",
+   "source": "amiga-hrm"
+  },
+  "stDesktop": {
+   "colours": [
+    "777",
+    "700",
+    "070",
+    "770",
+    "007",
+    "707",
+    "077",
+    "555",
+    "333",
+    "733",
+    "373",
+    "773",
+    "337",
+    "737",
+    "377",
+    "000"
+   ],
+   "note": "TOS desktop low-res colours (3-bit values)",
+   "source": "atari-st"
+  },
+  "cpcInks": {
+   "mode1": [
+    1,
+    24,
+    20,
+    6
+   ],
+   "mode0": [
+    1,
+    24,
+    20,
+    6,
+    26,
+    0,
+    2,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    22,
+    1,
+    16
+   ],
+   "note": "firmware default inks (colour numbers 0-26); MODE 0 pens 14 and 15 flash in the firmware, held still here",
+   "source": "cpc-manual"
+  },
+  "bbc": {
+   "mode0": [
+    0,
+    7
+   ],
+   "mode1": [
+    0,
+    1,
+    3,
+    7
+   ],
+   "mode2": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "mode5": [
+    0,
+    1,
+    3,
+    7
+   ],
+   "note": "default logical-to-actual colours (actual colour numbers 0-7)",
+   "source": "bbc-guide"
+  }
+ },
+ "sprites": {
+  "amiga": {
+   "count": 8,
+   "width": 16,
+   "colours": 3,
+   "transparent": true,
+   "attached15": true,
+   "source": "amiga-hrm"
+  },
+  "aga": {
+   "count": 8,
+   "widths": [
+    16,
+    32,
+    64
+   ],
+   "source": "amiga-aga"
+  },
+  "c64": {
+   "count": 8,
+   "hires": [
+    24,
+    21
+   ],
+   "multi": [
+    12,
+    21
+   ],
+   "source": "c64-prg"
+  },
+  "none": [
+   "Retro 16-bit Desktop Computer",
+   "Retro 8-bit Attribute Computer",
+   "Retro 8-bit School Computer",
+   "Retro 8-bit 27-Colour Computer",
+   "PC CGA",
+   "PC EGA",
+   "PC VGA"
+  ],
+  "note": "machines without hardware sprites drew 'software sprites' (BOBs) straight into the screen with the screen's own colours: a sprite here is then any small picture with colour 0 see-through"
+ },
+ "cycling": {
+  "rateUnit": "steps a second",
+  "crngRate": "rate = steps a second x 16384 / 60",
+  "maxRanges": 6,
+  "source": "amiga-iff"
+ },
+ "display": {
+  "rgbScanGap": {
+   "value": 0.3,
+   "standIn": "how dark the gap between the 288 (or 200) lines of a 50 Hz non-interlaced picture looks on a TV tube: no measurement in the sources; 30 % chosen by eye from period photos, adjustable",
+   "source": "bt601"
+  },
+  "rfSnrDb": {
+   "value": 42,
+   "standIn": "a computer's UHF modulator into a home TV over a short lead: cleaner than off air but not clean; no period measurement found, adjustable",
+   "source": "bt601"
+  },
+  "pcFill": {
+   "value": 0.9,
+   "standIn": "PC monitors were not PAL: for video the screen is placed filling 90 % of the 4:3 picture (as a scan converter or a camera on the monitor would)",
+   "source": "bt601"
+  }
+ },
+ "flash": {
+  "zxFields": {
+   "value": 16,
+   "source": "zx-ula",
+   "note": "FLASH cells swap INK and PAPER every 16 frames of the ULA's counter (16 fields at 50 Hz = 0.32 s on, 0.32 s off). The BASIC manual (zx-manual, FLASH) says only that the cell flashes; the rate is from the ULA analysis."
+  },
+  "cpcSpeedInk": {
+   "value": [
+    10,
+    10
+   ],
+   "source": "cpc-manual",
+   "note": "A flashing ink (INK n,a,b) shows colour a then colour b; SPEED INK sets how many 1/50 s each lasts. 10 and 10 are the starting periods; adjustable in the tab like the BASIC command.",
+   "standIn": "the starting periods are as remembered from the firmware default, not re-read from a scan; adjustable"
+  },
+  "copperMoveLores": {
+   "value": 8,
+   "source": "amiga-hrm",
+   "note": "A copper MOVE takes 4 colour clocks, the time of 8 low-res pixels (16 high-res).",
+   "standIn": "where a line's first change lands: taken as the left edge of the picture (its WAIT placed in the blanking before it); each further change on the same line lands one MOVE (8 low-res pixels) later"
+  }
+ }
+}

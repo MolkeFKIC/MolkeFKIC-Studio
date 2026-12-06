@@ -1,0 +1,3625 @@
+{
+ "schema": "molkefkic-print-lab-spec",
+ "version": 1,
+ "updated": "2026-12-04",
+ "about": "Every number the PRINT LAB tab uses, with its source. Precedence (MolkeFKIC): period documents first, then Claude's research, Google notes as leads only. Stand-ins are labelled in the app's hover tips. The engine reads its numbers from this file; npm run check:spec checks it.",
+ "precedence": [
+  "owner_period_document",
+  "claude_research",
+  "google_note",
+  "stand_in"
+ ],
+ "sources": {
+  "iso-135": {
+   "title": "ISO 1007 / 135 film: 36 x 24 mm frame (the standard 35 mm still frame)",
+   "url": null,
+   "route": "claude_research"
+  },
+  "kodak-e7022": {
+   "title": "Kodak Gold 200 technical data E-7022 (2023 edition of the Gold line sold since 1988): ISO 200, Print Grain Index 44 (4x6), grey card 0.85-1.05 Status M red",
+   "url": "https://www.kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7022%20Gold%20tech%20sheet.pdf",
+   "route": "claude_research",
+   "year": 2023
+  },
+  "kodak-e7023": {
+   "title": "Kodak Ultra Max 400 technical data E-7023 (2016): ISO 400, PGI 46, grey card 0.80-1.00 Status M red",
+   "url": "https://kodakprofessional.com/sites/default/files/wysiwyg/pro/resources/E7023_max_400.pdf",
+   "route": "claude_research",
+   "year": 2016
+  },
+  "kodak-e26": {
+   "title": "Kodak Vericolor III Professional film E-26 (1996/97): ISO 160, PGI 39 (4x6), grey card 0.73-0.93, 'long straight-line portion'",
+   "url": "https://www.chrysis.net/wp-content/uploads/2020/09/Kodak-Vericolor-III.pdf",
+   "route": "claude_research",
+   "year": 1997
+  },
+  "fuji-af3-202": {
+   "title": "Fujifilm AF3-202E (Velvia 100): RMS granularity is measured at diffuse density 1.0 with a 48 micrometre aperture",
+   "url": "https://archive.org/download/manualsonline-id-8a2be063-a576-9414-fd21-a085127eed70/8a2be063-a576-9414-fd21-a085127eed70.pdf",
+   "route": "claude_research"
+  },
+  "kodak-as75": {
+   "title": "Kodak AS-75 (Double-X Aerographic 2405): same RMS convention, net diffuse density 1.0, 48 micrometre aperture",
+   "url": "https://archive.org/download/manualsonline-id-80dc2a9f-5589-4e7a-8a5a-ae86db2c73ce/80dc2a9f-5589-4e7a-8a5a-ae86db2c73ce.pdf",
+   "route": "claude_research",
+   "year": 2005
+  },
+  "selwyn": {
+   "title": "Selwyn's law (E. W. H. Selwyn, 1935): granularity x square root of the measuring area is a constant, so grain per pixel scales with 1 / pixel size",
+   "url": null,
+   "route": "claude_research",
+   "year": 1935
+  },
+  "wiki-kodacolor": {
+   "title": "Wikipedia: Kodacolor (still photography): Kodacolor VR 100/200/400 1982, VR 1000 (T-grain) 1983, VR-G later sold as Kodacolor Gold",
+   "url": "https://en.wikipedia.org/wiki/Kodacolor_(still_photography)",
+   "route": "claude_research"
+  },
+  "kodak-bw": {
+   "title": "Kodak black-and-white data sheets F-4017 (Tri-X) and F-4043 (T-Max 400): diffuse RMS granularity 17 and 10. Values recalled by Claude, sheets not re-read in this pass",
+   "url": null,
+   "route": "claude_research"
+  },
+  "camerawiki-quicksnap": {
+   "title": "camera-wiki: Fujifilm QuickSnap: disposable cameras pioneered 1986; 32 mm plastic lens, fixed focus 1 m to infinity, 1/140 s",
+   "url": "https://camera-wiki.org/wiki/Fujifilm_QuickSnap",
+   "route": "claude_research"
+  },
+  "fuji-quicksnap-spec": {
+   "title": "Fujifilm QuickSnap specifications (current model): 32 mm f/10 plastic lens, 1/140 s, ISO 400, flash 1-3 m",
+   "url": "https://quicksnap.fujifilm.com/en/spec.html",
+   "route": "claude_research"
+  },
+  "epson-date": {
+   "title": "Epson: camera auto-dating module, August 1981 (LCD on the back burns the date onto the film)",
+   "url": "https://corporate-origin.epson.biz/en/about/history/milestone-products/1981-8-date-module.html",
+   "route": "claude_research",
+   "year": 1981
+  },
+  "pako-us4168120": {
+   "title": "US patent 4168120 (Pako): photofinishing printers set exposure by large area transmission density (LATD), 'integration to grey'; subject density and subject colour failures ('a baby on a red rug ... printed with unacceptable cyan'); density buttons up to +9",
+   "url": "https://patents.google.com/patent/US4168120",
+   "route": "claude_research"
+  },
+  "kodak-e19": {
+   "title": "Kodak Ektacolor Edge 7 paper E-19: RA-4, surfaces E, F (dries to a natural gloss) and N",
+   "url": "https://125px.com/docs/paper/kodak/e19.pdf",
+   "route": "claude_research",
+   "year": 1997
+  },
+  "wiki-print-sizes": {
+   "title": "Wikipedia: Photo print sizes: Enprint 3.5 x 5 in (89 x 127 mm, ISO 1008), 4 x 6 in (102 x 152 mm), 5 x 7 in (127 x 178 mm, ISO 1008)",
+   "url": "https://en.wikipedia.org/wiki/Photo_print_sizes",
+   "route": "claude_research"
+  },
+  "histclo": {
+   "title": "HISTCLO: English snapshot chronology: 'larger sizes becoming popular with colored prints in the 1980s'",
+   "url": "https://histclo.com/country/eng/photo/type/char/epts-char.html",
+   "route": "claude_research"
+  },
+  "wilhelm-1993": {
+   "title": "H. Wilhelm, The Permanence and Care of Color Photographs (1993), via P. Greenspun's review: dark-fading tests to a 20 % loss of the least stable dye; Fujicolor SFA3 papers last over four times longer than Ektacolor under light",
+   "url": "https://www.philip.greenspun.com/photography/books/permanence-and-care",
+   "route": "claude_research",
+   "year": 1993
+  },
+  "cci-16-5": {
+   "title": "Canadian Conservation Institute Note 16/5 (first 1986): colour dyes fade even in the dark; white areas turn yellow in dark storage; RC base since the mid 1970s",
+   "url": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-colour-photographic-materials.html",
+   "route": "claude_research"
+  },
+  "polaroid-t600": {
+   "title": "Polaroid T-600 integral colour film data sheet: ISO 640, format 3.5 x 4.25 in (8.9 x 10.8 cm), image 3.125 x 3.125 in (7.9 x 7.9 cm), about 3 minutes at 21 C, curves for 18 C and 35 C, daylight 5500 K",
+   "url": "https://archive.org/download/manualsonline-id-ad5957aa-c2d1-41b4-8505-a1dc5ba9a16f/ad5957aa-c2d1-41b4-8505-a1dc5ba9a16f.pdf",
+   "route": "claude_research"
+  },
+  "wiki-polaroid": {
+   "title": "Wikipedia: List of Polaroid instant cameras: SX-70 1972 (about ISO 160), 600 film same size about ISO 640, Spectra 1986 (73 x 91 mm), Captiva 1993 (73 x 54 mm)",
+   "url": "https://en.wikipedia.org/wiki/List_of_Polaroid_instant_cameras",
+   "route": "claude_research"
+  },
+  "wiki-lpi": {
+   "title": "Wikipedia: Lines per inch: newsprint usually around 85 lpi; coated paper up to 300 lpi",
+   "url": "https://en.wikipedia.org/wiki/Lines_per_inch",
+   "route": "claude_research"
+  },
+  "rit-link-1985": {
+   "title": "D. Link, RIT thesis (1985): dot gain on offset newsprint, screens 65/85/100/150 lpi, round/square/elliptical dots, Goss Community press; 65 lpi gains less than 150 lpi",
+   "url": "https://repository.rit.edu/theses/6516",
+   "route": "claude_research",
+   "year": 1985
+  },
+  "rit-ma-1996": {
+   "title": "L.-Y. Ma, RIT thesis (1996): 'SNAP recommends an 85-lpi conventional screen for newsprint'",
+   "url": "https://repository.rit.edu/theses/3740",
+   "route": "claude_research",
+   "year": 1996
+  },
+  "snap": {
+   "title": "SNAP (Specifications for Newsprint Advertising Production), first published October 1984, coldset offset on newsprint",
+   "url": "https://www.snapquality.com",
+   "route": "claude_research",
+   "year": 1984
+  },
+  "wiki-halftone": {
+   "title": "Wikipedia: Halftone: round dots meet at 70 %, square at 50 %, elliptical at 40 % and 60 %; standard angles form rosettes",
+   "url": "https://en.wikipedia.org/wiki/Halftone",
+   "route": "claude_research"
+  },
+  "us3011474": {
+   "title": "US patent 3011474 (1961), xerographic development electrode: without one, wide solid areas develop dark at their edges and light in the middle",
+   "url": "https://patents.google.com/patent/US3011474",
+   "route": "claude_research",
+   "year": 1961
+  },
+  "ccitt-t4": {
+   "title": "CCITT Recommendation T.4 (Group 3 facsimile), draft as RFC 804 (1981): 1728 pels on a 215 mm line, 3.85 lines/mm normal, 7.7 lines/mm fine, one-dimensional run-length code",
+   "url": "https://www.rfc-editor.org/rfc/rfc804",
+   "route": "claude_research",
+   "year": 1981
+  },
+  "naa-thermal": {
+   "title": "National Archives of Australia: thermal papers are unstable; significant fading in as little as five years",
+   "url": "https://www.naa.gov.au/information-management/store-and-preserve-information/preserving-information/managing-records-thermal-papers",
+   "route": "claude_research"
+  },
+  "psap-thermal": {
+   "title": "PSAP (Univ. of Illinois): thermal copies darken and fade within five years, lose contrast; papers brilliant white, beige or yellow; coated papers curl and yellow",
+   "url": "https://psap.library.illinois.edu/advanced-help/paper-unbound-officecopy-thermal",
+   "route": "claude_research"
+  },
+  "tvchain-report": {
+   "title": "docs/tv-chain/research-report-pal-chain-1985-1995.md section 3.E: negative gamma 0.6 (0.55-0.65) used as a stand-in there too",
+   "url": null,
+   "route": "claude_research"
+  },
+  "kodak-f32": {
+   "title": "Kodak F-32 (July 1999 and March 2002 editions): T-Max 100, 400 and P3200: diffuse RMS granularity 8, 10 and 18 (D-76, 20 C, net D 1.0, 48 um aperture, 12x); P3200 nominal EI 800-1000; T-Max blue sensitivity slightly less than other Kodak pan films",
+   "url": "https://125px.com/docs/unsorted/kodak/f32.pdf",
+   "route": "claude_research"
+  },
+  "kodak-f8": {
+   "title": "Kodak F-8 (Dec 2002): Plus-X Pan, ISO 125, diffuse RMS granularity 10 (extremely fine), HC-110 B to CI 0.56",
+   "url": "https://mail.scantips.com/lights/plus-x_pan.pdf",
+   "route": "claude_research"
+  },
+  "kodak-p255": {
+   "title": "Kodak P-255 (June 2003): Technical Pan 2415: panchromatic with extended red sensitivity, uniform out to 690 nm; EI 25 in Technidol; diffuse RMS granularity 5 (Technidol) or 8 (HC-110 D)",
+   "url": "https://archive.org/download/manualsonline-id-bd5a2402-925d-4e79-8812-ab0261d507fc/bd5a2402-925d-4e79-8812-ab0261d507fc.pdf",
+   "route": "claude_research"
+  },
+  "ilford-sheets": {
+   "title": "Ilford technical sheets (2018 editions) for HP5 Plus (ISO 400, EI 400-3200), FP4 Plus (ISO 125, exceptionally fine grain), Pan F Plus (ISO 50, extremely fine grain), Delta 100, SFX 200 (ISO 200, extended red sensitivity up to 740 nm). No granularity figures printed.",
+   "url": "https://125px.com/techdocs/ilford",
+   "route": "claude_research"
+  },
+  "wiki-ilford": {
+   "title": "Wikipedia: Ilford HP (HP5 Plus 1989, cubic grain), Ilford Delta (tabular grain, 1992 for the series; Delta 3200 1998), Ilford Photo (XP2: chromogenic, C-41 process)",
+   "url": "https://en.wikipedia.org/wiki/Ilford_Delta",
+   "route": "claude_research"
+  },
+  "ilford-mg4": {
+   "title": "Ilford Multigrade IV RC fact sheet (Dec 2001): ISO R by filter 00-5 = 180, 160, 130, 110, 90, 60, 40; bright base tint, cool-to-neutral image colour. Multigrade IV FB (2010): R 170, 150, 130, 100, 80, 60, 40",
+   "url": "https://physics.wisc.edu/instructional/phys109/yoshi/Photography_Lab/ILFORD_Info/ILFORD_Multi_Grade_IV_RC.pdf",
+   "route": "claude_research"
+  },
+  "wiki-ektar": {
+   "title": "Wikipedia: Ektar: 1989 semi-professional C-41 film, ultra-fine grain, ISO 25, 125 (100 from 1991) and 1000; discontinued 1994 for Royal Gold",
+   "url": "https://en.wikipedia.org/wiki/Ektar",
+   "route": "claude_research"
+  },
+  "wiki-velvia": {
+   "title": "Wikipedia: Velvia: introduced 1990 (ISO 50), RMS granularity 9",
+   "url": "https://en.wikipedia.org/wiki/Velvia",
+   "route": "claude_research"
+  },
+  "wiki-ektachrome": {
+   "title": "Wikipedia: Ektachrome: E-6 from 1977; Ektachrome 100 Plus (EPP), 64T (EPY); P1600 pushed from EI 400",
+   "url": "https://en.wikipedia.org/wiki/Ektachrome",
+   "route": "claude_research"
+  },
+  "fuji-data-guide": {
+   "title": "Fujifilm Professional Film Data Guide: RMS granularity (reversal: D 1.0, 48 um aperture): Velvia 9, Provia 100F 8, 64T 10, Sensia 100 8; negative: Reala 4",
+   "url": "https://asset.fujifilm.com/www/ca/files/2020-04/9cdee030ab7fc76bbcfddbcd38650038/ProfessionalFilmDataGuide.pdf",
+   "route": "claude_research"
+  },
+  "cacreeks": {
+   "title": "cacreeks.com film tables (a hobbyist compilation of maker sheets): RMS Kodachrome 25 9-11, 64 10-12, 200 16-19; Ektachrome 100 Plus 11, 64T 11, 200 12, 400X 19, P1600 17-38; Agfa RSX 50 10, CT Precisa 100 10; Konica Chrome R-100 11; Ektar 25 4; Reala 4; Superia 1600 7; PGI to RMS: RMS 4.0 ~ PGI 28, 4.5 ~ 41, 5.0 ~ 53",
+   "url": "https://www.cacreeks.com/films.htm",
+   "route": "google_note"
+  },
+  "wiki-110-disc": {
+   "title": "Wikipedia: 110 film (1972, 13 x 17 mm frame, prints often grainy and unsharp); Disc film (1982, 10 x 8 mm frames, unacceptable grain and poor definition; Kodacolor VR 200 in disc)",
+   "url": "https://en.wikipedia.org/wiki/110_film",
+   "route": "claude_research"
+  },
+  "wiki-120": {
+   "title": "Wikipedia: 120 film: 6 x 4.5, 6 x 6 and 6 x 7 nominal formats (image about 56 mm high); half-frame 35 mm is 18 x 24 mm",
+   "url": "https://en.wikipedia.org/wiki/120_film",
+   "route": "claude_research"
+  },
+  "planck-cie": {
+   "title": "Computed by Claude (4 Dec 2026): Planck black-body spectra at 2850 K (household bulb) and 5500 K (daylight film balance), weighted by the CIE 1931 2-degree observer (Wyman, Sloan and Shirley 2013 fit) into linear sRGB; ratios normalised so a grey keeps its brightness",
+   "url": null,
+   "route": "claude_research"
+  },
+  "kodak-bw-ilford-paper": {
+   "title": "Kodak and Ilford darkroom practice (Kodak Professional Black-and-White Darkroom Dataguide; Ilford toning notes): sepia (sulphide) toning gives brown and lowers D-max; selenium toning gives purple-brown shadows, raises D-max and protects the silver; fibre bases yellow with age more than RC",
+   "url": null,
+   "route": "claude_research"
+  },
+  "wiki-lith": {
+   "title": "Wikipedia: Lith print: infectious development of ordinary paper in lith developer gives pale warm (peach to pink) highlights and hard, grainy blacks",
+   "url": "https://en.wikipedia.org/wiki/Lith_print",
+   "route": "claude_research"
+  }
+ },
+ "params": [
+  {
+   "id": "P.neg.frame",
+   "group": "film",
+   "parameter": "35 mm negative frame",
+   "value": null,
+   "unit": "mm",
+   "sources": [
+    "iso-135"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "w": 36,
+    "h": 24
+   }
+  },
+  {
+   "id": "P.neg.rms_aperture",
+   "group": "film",
+   "parameter": "RMS granularity measuring aperture (diameter)",
+   "value": 48,
+   "unit": "micrometre",
+   "sources": [
+    "fuji-af3-202",
+    "kodak-as75"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "note": "RMS granularity = 1000 x the standard deviation of density at diffuse density 1.0 through a 48 um round aperture."
+  },
+  {
+   "id": "P.neg.selwyn",
+   "group": "film",
+   "parameter": "Grain per pixel from RMS granularity",
+   "value": "sigma_px = RMS/1000 x sqrt(area of 48 um aperture / pixel area)",
+   "unit": null,
+   "sources": [
+    "selwyn"
+   ],
+   "confidence": "H",
+   "stand_in": false
+  },
+  {
+   "id": "P.neg.grey_density",
+   "group": "film",
+   "parameter": "Density of an 18 % grey card on a correctly exposed consumer negative (Status M red, includes the base)",
+   "value": 0.95,
+   "unit": "D",
+   "sources": [
+    "kodak-e7022",
+    "kodak-e7023",
+    "kodak-e26"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "gold200": [
+     0.85,
+     1.05
+    ],
+    "max400": [
+     0.8,
+     1.0
+    ],
+    "vericolor3": [
+     0.73,
+     0.93
+    ]
+   },
+   "note": "Gold 200 0.85-1.05, Ultra Max 400 0.80-1.00, Vericolor III 0.73-0.93: the middle of the consumer ranges."
+  },
+  {
+   "id": "P.neg.gamma",
+   "group": "film",
+   "parameter": "Negative contrast (slope of the straight line)",
+   "value": 0.6,
+   "unit": null,
+   "sources": [
+    "tvchain-report"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "stand_in_reason": "Kodak and Fuji give the curves only as graphs; 0.55-0.65 is the usual colour-negative slope and the TV Chain uses 0.6 too."
+  },
+  {
+   "id": "P.neg.mask",
+   "group": "film",
+   "parameter": "Orange mask (base + mask density per layer)",
+   "value": null,
+   "unit": "D",
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "r": 0.25,
+    "g": 0.65,
+    "b": 0.95
+   },
+   "stand_in_reason": "Read off typical C-41 curves (not a sheet value); it cancels in printing, it only matters for the negative view."
+  },
+  {
+   "id": "P.neg.latitude",
+   "group": "film",
+   "parameter": "Usable exposure range around normal",
+   "value": null,
+   "unit": "stops",
+   "sources": [],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "under": -2,
+    "over": 3
+   },
+   "stand_in_reason": "Consumer negative films are sold as -2 to +3 stops; the sheets show it only as curves. The toe and shoulder are placed there."
+  },
+  {
+   "id": "P.neg.layer_grain",
+   "group": "film",
+   "parameter": "Grain of each layer relative to the red layer",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "r": 1.0,
+    "g": 0.9,
+    "b": 1.3
+   },
+   "stand_in_reason": "Per-layer granularity is not published; the blue-sensitive layer is the grainiest in colour negatives."
+  },
+  {
+   "id": "P.neg.grain_size",
+   "group": "film",
+   "parameter": "Size of a grain clump on the negative",
+   "value": 6,
+   "unit": "micrometre",
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "Dye clouds are a few micrometres; sets how soft the noise is when a pixel is smaller than that."
+  },
+  {
+   "id": "P.stock.kvr200",
+   "group": "film stock",
+   "parameter": "80s consumer colour 200",
+   "based_on": "Kodacolor VR 200",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-kodacolor"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 200,
+    "rms": 5,
+    "saturation": 1.0,
+    "kind": "colour"
+   },
+   "stand_in_reason": "Period RMS granularity for this consumer stock was not found (modern sheets give only Print Grain Index, which can't be converted). RMS stand-in ordered by speed and by today's PGI (Gold 200 PGI 44 < Max 400 PGI 46); saturation is a look stand-in.",
+   "note": "The mid-80s all-rounder.",
+   "years": [
+    1982,
+    1988
+   ]
+  },
+  {
+   "id": "P.stock.kvr1000",
+   "group": "film stock",
+   "parameter": "80s fast colour 1000",
+   "based_on": "Kodacolor VR 1000",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-kodacolor"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 1000,
+    "rms": 8,
+    "saturation": 0.95,
+    "kind": "colour"
+   },
+   "stand_in_reason": "Period RMS granularity for this consumer stock was not found (modern sheets give only Print Grain Index, which can't be converted). RMS stand-in ordered by speed and by today's PGI (Gold 200 PGI 44 < Max 400 PGI 46); saturation is a look stand-in.",
+   "note": "The fast T-grain film: grainy, flat colour.",
+   "years": [
+    1983,
+    1989
+   ]
+  },
+  {
+   "id": "P.stock.kg100",
+   "group": "film stock",
+   "parameter": "90s consumer colour 100",
+   "based_on": "Kodak Gold 100",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-kodacolor"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 4,
+    "saturation": 1.05,
+    "kind": "colour"
+   },
+   "stand_in_reason": "Period RMS granularity for this consumer stock was not found (modern sheets give only Print Grain Index, which can't be converted). RMS stand-in ordered by speed and by today's PGI (Gold 200 PGI 44 < Max 400 PGI 46); saturation is a look stand-in.",
+   "note": "The bright late-80s film under its 90s name.",
+   "years": [
+    1988,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.kg200",
+   "group": "film stock",
+   "parameter": "90s consumer colour 200",
+   "based_on": "Kodak Gold 200",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-kodacolor"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 200,
+    "rms": 5,
+    "saturation": 1.05,
+    "kind": "colour"
+   },
+   "stand_in_reason": "Period RMS granularity for this consumer stock was not found (modern sheets give only Print Grain Index, which can't be converted). RMS stand-in ordered by speed and by today's PGI (Gold 200 PGI 44 < Max 400 PGI 46); saturation is a look stand-in.",
+   "note": "The supermarket film of the 90s.",
+   "years": [
+    1988,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.kg400",
+   "group": "film stock",
+   "parameter": "90s consumer colour 400",
+   "based_on": "Kodak Gold 400",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-kodacolor"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 400,
+    "rms": 6,
+    "saturation": 1.05,
+    "kind": "colour"
+   },
+   "stand_in_reason": "Period RMS granularity for this consumer stock was not found (modern sheets give only Print Grain Index, which can't be converted). RMS stand-in ordered by speed and by today's PGI (Gold 200 PGI 44 < Max 400 PGI 46); saturation is a look stand-in.",
+   "note": "Also in single-use cameras.",
+   "years": [
+    1988,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.fshr400",
+   "group": "film stock",
+   "parameter": "80s cool colour 400",
+   "based_on": "Fujicolor Super HR 400",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 400,
+    "rms": 6,
+    "saturation": 1.0,
+    "kind": "colour"
+   },
+   "stand_in_reason": "Period RMS granularity for this consumer stock was not found (modern sheets give only Print Grain Index, which can't be converted). RMS stand-in ordered by speed and by today's PGI (Gold 200 PGI 44 < Max 400 PGI 46); saturation is a look stand-in.",
+   "note": "The 80s cool-green 400; single-use camera film from 1986.",
+   "years": [
+    1984,
+    1990
+   ]
+  },
+  {
+   "id": "P.stock.fsg200",
+   "group": "film stock",
+   "parameter": "90s cool colour 200",
+   "based_on": "Fujicolor Super G 200",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 200,
+    "rms": 5,
+    "saturation": 1.05,
+    "kind": "colour"
+   },
+   "stand_in_reason": "Period RMS granularity for this consumer stock was not found (modern sheets give only Print Grain Index, which can't be converted). RMS stand-in ordered by speed and by today's PGI (Gold 200 PGI 44 < Max 400 PGI 46); saturation is a look stand-in.",
+   "note": "Greener, cooler colour.",
+   "years": [
+    1992,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.fsg400",
+   "group": "film stock",
+   "parameter": "90s cool colour 400",
+   "based_on": "Fujicolor Super G 400",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 400,
+    "rms": 6,
+    "saturation": 1.05,
+    "kind": "colour"
+   },
+   "stand_in_reason": "Period RMS granularity for this consumer stock was not found (modern sheets give only Print Grain Index, which can't be converted). RMS stand-in ordered by speed and by today's PGI (Gold 200 PGI 44 < Max 400 PGI 46); saturation is a look stand-in.",
+   "note": "Single-use camera film of the 90s.",
+   "years": [
+    1992,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.axrs200",
+   "group": "film stock",
+   "parameter": "Warm colour 200",
+   "based_on": "Agfacolor XRS 200",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 200,
+    "rms": 5,
+    "saturation": 0.95,
+    "kind": "colour"
+   },
+   "stand_in_reason": "Period RMS granularity for this consumer stock was not found (modern sheets give only Print Grain Index, which can't be converted). RMS stand-in ordered by speed and by today's PGI (Gold 200 PGI 44 < Max 400 PGI 46); saturation is a look stand-in.",
+   "note": "Softer, warmer colour.",
+   "years": [
+    1986,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.trix",
+   "group": "film stock",
+   "parameter": "Press B&W 400",
+   "based_on": "Kodak Tri-X 400 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "kodak-bw"
+   ],
+   "confidence": "M",
+   "stand_in": false,
+   "values": {
+    "iso": 400,
+    "rms": 17,
+    "saturation": 0,
+    "kind": "bw"
+   },
+   "note": "Press photographers' film.",
+   "years": [
+    1954,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.tmax400",
+   "group": "film stock",
+   "parameter": "Tabular B&W 400",
+   "based_on": "Kodak T-Max 400 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "kodak-f32"
+   ],
+   "confidence": "M",
+   "stand_in": false,
+   "values": {
+    "iso": 400,
+    "rms": 10,
+    "saturation": 0,
+    "kind": "bw"
+   },
+   "note": "Finer-grained modern B&W. RMS 10 confirmed on the maker's sheet F-32 (4 Dec 2026).",
+   "years": [
+    1986,
+    1995
+   ]
+  },
+  {
+   "id": "P.cam.disposable",
+   "group": "camera",
+   "parameter": "Single-use camera",
+   "based_on": "Single-use camera (QuickSnap type)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "camerawiki-quicksnap",
+    "fuji-quicksnap-spec"
+   ],
+   "confidence": "M",
+   "stand_in": false,
+   "values": {
+    "focal": 32,
+    "f": 10,
+    "shutter": 0.007142857142857143,
+    "blur_um": 14,
+    "edge_blur_um": 45,
+    "vignette_stops": 1.2,
+    "ca_um": 12,
+    "flash_m": [
+     1,
+     3
+    ]
+   },
+   "note": "32 mm f/10 plastic lens, 1/140 s, fixed focus 1 m to infinity, flash 1-3 m; first sold in 1986. The lens blur and fall-off numbers are stand-ins.",
+   "years": [
+    1986,
+    1995
+   ]
+  },
+  {
+   "id": "P.cam.compact",
+   "group": "camera",
+   "parameter": "Compact 35 mm (glass lens, autofocus)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "focal": 35,
+    "f": 3.5,
+    "blur_um": 7,
+    "edge_blur_um": 16,
+    "vignette_stops": 0.6,
+    "ca_um": 4,
+    "flash_m": [
+     0.8,
+     4
+    ]
+   },
+   "stand_in_reason": "Typical 35 mm f/3.5 compact; lens numbers are stand-ins."
+  },
+  {
+   "id": "P.cam.slr",
+   "group": "camera",
+   "parameter": "SLR with a 50 mm standard lens",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "focal": 50,
+    "f": 5.6,
+    "blur_um": 4,
+    "edge_blur_um": 7,
+    "vignette_stops": 0.3,
+    "ca_um": 2,
+    "flash_m": [
+     1,
+     6
+    ]
+   },
+   "stand_in_reason": "Good glass lens stopped down; lens numbers are stand-ins."
+  },
+  {
+   "id": "P.cam.date_imprint",
+   "group": "camera",
+   "parameter": "Date imprint (quartz date back)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "epson-date"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "formats": [
+     "'YY M D",
+     "M D 'YY",
+     "D M 'YY"
+    ],
+    "digit_height_mm": 1.6,
+    "margin_mm": [
+     3.0,
+     2.2
+    ]
+   },
+   "stand_in_reason": "Epson's 1981 module burns the LCD date onto the film; the orange colour, position and formats are how period prints look (not from a sheet).",
+   "years": [
+    1981,
+    1995
+   ]
+  },
+  {
+   "id": "P.lab.integration",
+   "group": "minilab",
+   "parameter": "Printer exposure: integration to grey over the whole negative (LATD)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "pako-us4168120"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "note": "The printer averages each colour layer over the frame and prints that average as grey: this causes subject failures (a red rug prints the baby cyan; a dark background prints the face too light)."
+  },
+  {
+   "id": "P.lab.correction",
+   "group": "minilab",
+   "parameter": "How much of the average the printer corrects (slope)",
+   "value": 0.8,
+   "unit": null,
+   "sources": [
+    "pako-us4168120"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "The patent describes slope correction but its numbers are in missing figures; 0.8 of full integration is a stand-in."
+  },
+  {
+   "id": "P.lab.button",
+   "group": "minilab",
+   "parameter": "One density or colour correction button",
+   "value": 0.1,
+   "unit": "log exposure",
+   "sources": [
+    "pako-us4168120"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "range": [
+     -9,
+     9
+    ]
+   },
+   "stand_in_reason": "The patent gives buttons from 0 to +9 but not the size of one step; 0.1 log E (one third of a stop) is a stand-in."
+  },
+  {
+   "id": "P.paper.gamma",
+   "group": "paper",
+   "parameter": "Colour paper contrast",
+   "value": 2.7,
+   "unit": null,
+   "sources": [],
+   "confidence": "M",
+   "stand_in": true,
+   "stand_in_reason": "Kodak and Fuji give paper curves only as graphs; paper slope x negative slope 0.6 gives the usual 1.6 overall print contrast."
+  },
+  {
+   "id": "P.paper.surfaces",
+   "group": "paper",
+   "parameter": "Paper surfaces and their maximum black",
+   "value": null,
+   "unit": "D",
+   "sources": [
+    "kodak-e19"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "F": 2.3,
+    "E": 2.1,
+    "N": 1.8,
+    "dmin": 0.08
+   },
+   "stand_in_reason": "Surface names from Kodak (F glossy, E lustre, N matte); the D-max values are stand-ins."
+  },
+  {
+   "id": "P.paper.sizes",
+   "group": "paper",
+   "parameter": "Print sizes",
+   "value": null,
+   "unit": "mm",
+   "sources": [
+    "wiki-print-sizes",
+    "histclo"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "enprint": [
+     127,
+     89
+    ],
+    "6x4": [
+     152,
+     102
+    ],
+    "7x5": [
+     178,
+     127
+    ],
+    "8x10": [
+     254,
+     203
+    ]
+   },
+   "note": "Enprint (5 x 3.5 in) was the old standard size; larger 6 x 4 colour prints spread in the 1980s."
+  },
+  {
+   "id": "P.paper.crop",
+   "group": "paper",
+   "parameter": "Printer mask crop of the 36 x 24 frame",
+   "value": 0.04,
+   "unit": "fraction each side",
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "Minilab masks hide a few percent of the frame; stand-in."
+  },
+  {
+   "id": "P.age.fade",
+   "group": "ageing",
+   "parameter": "Dye fading over the years",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wilhelm-1993",
+    "cci-16-5"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "dark_years_20pc": {
+     "kodak": 25,
+     "fuji": 40,
+     "agfa": 15,
+     "polaroid": 20,
+     "konica": 30,
+     "ferrania": 12,
+     "ilfochrome": 100
+    },
+    "light_years_20pc": {
+     "kodak": 6,
+     "fuji": 24,
+     "agfa": 5,
+     "polaroid": 8,
+     "konica": 8,
+     "ferrania": 4,
+     "ilfochrome": 30
+    },
+    "dark_order": {
+     "c": 1.0,
+     "m": 0.45,
+     "y": 0.6
+    },
+    "light_order": {
+     "c": 0.55,
+     "m": 1.0,
+     "y": 0.8
+    },
+    "stain_per_decade": 0.06
+   },
+   "stand_in_reason": "Wilhelm measures years to a 20 % loss of the least stable dye but the figures were not read here; rates are stand-ins: dark storage cyan fades first, on display magenta and yellow go first; white areas yellow in the dark. Fuji papers from 1992 fade at about a quarter of the rate on display. Instant prints use their own stand-in rates. (4 Dec) Konica and Ferrania paper rates and Ilfochrome (very stable azo dyes, far slower than chromogenic paper) are stand-ins in the same spirit."
+  },
+  {
+   "id": "P.inst.600",
+   "group": "instant",
+   "parameter": "Square integral instant film (1981)",
+   "based_on": "Polaroid 600-type integral film",
+   "value": null,
+   "unit": "mm",
+   "sources": [
+    "polaroid-t600",
+    "wiki-polaroid"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "iso": 640,
+    "frame": [
+     89,
+     108
+    ],
+    "image": [
+     79,
+     79
+    ],
+    "dev_min": 3,
+    "dev_temp_c": 21,
+    "cold_c": 18,
+    "hot_c": 35
+   },
+   "note": "Wikipedia gives 78.94 x 76.8 mm for the image; the data sheet's 7.9 x 7.9 cm is used.",
+   "years": [
+    1981,
+    1995
+   ]
+  },
+  {
+   "id": "P.inst.sx70",
+   "group": "instant",
+   "parameter": "Early square integral instant film (1972)",
+   "based_on": "SX-70 film",
+   "value": null,
+   "unit": "mm",
+   "sources": [
+    "wiki-polaroid"
+   ],
+   "confidence": "M",
+   "stand_in": false,
+   "values": {
+    "iso": 160,
+    "frame": [
+     89,
+     108
+    ],
+    "image": [
+     79,
+     79
+    ]
+   },
+   "years": [
+    1972,
+    1995
+   ]
+  },
+  {
+   "id": "P.inst.spectra",
+   "group": "instant",
+   "parameter": "Wide integral instant film (1986)",
+   "based_on": "Spectra (Image) film",
+   "value": null,
+   "unit": "mm",
+   "sources": [
+    "wiki-polaroid"
+   ],
+   "confidence": "M",
+   "stand_in": false,
+   "values": {
+    "iso": 640,
+    "frame": [
+     102,
+     101
+    ],
+    "image": [
+     91,
+     73
+    ]
+   },
+   "note": "Wikipedia is inconsistent (73 x 91 and 90 x 73 mm). Frame size is a stand-in.",
+   "years": [
+    1986,
+    1995
+   ]
+  },
+  {
+   "id": "P.inst.captiva",
+   "group": "instant",
+   "parameter": "Small integral instant film (1993)",
+   "based_on": "Captiva / 500 film",
+   "value": null,
+   "unit": "mm",
+   "sources": [
+    "wiki-polaroid"
+   ],
+   "confidence": "M",
+   "stand_in": false,
+   "values": {
+    "iso": 640,
+    "frame": [
+     73,
+     95
+    ],
+    "image": [
+     73,
+     54
+    ]
+   },
+   "note": "Frame size is a stand-in from the image size.",
+   "years": [
+    1993,
+    1995
+   ]
+  },
+  {
+   "id": "P.inst.borders",
+   "group": "instant",
+   "parameter": "Where the image sits in the integral frame",
+   "value": null,
+   "unit": "mm",
+   "sources": [],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "side": 5,
+    "top": 6
+   },
+   "stand_in_reason": "Only the frame and image sizes are on the sheet; the even side borders and the wide pod end at the bottom are how the film is built."
+  },
+  {
+   "id": "P.inst.tone",
+   "group": "instant",
+   "parameter": "Instant print tone and colour",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "polaroid-t600"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "gamma": 1.25,
+    "dmax": 1.75,
+    "dmin": 0.12,
+    "shadow_cast": [
+     0.03,
+     0.01,
+     -0.02
+    ],
+    "highlight_cast": [
+     -0.01,
+     0.0,
+     0.03
+    ],
+    "per_c": {
+     "density": 0.012,
+     "warmth": 0.006,
+     "gamma": -0.008
+    }
+   },
+   "stand_in_reason": "The sheet's curves are graphs only. Stand-ins: lower contrast and black than a minilab print, slightly cool shadows and warm highlights; cold development (18 C) gives a lighter, bluer print and hot (35 C) a darker, warmer, flatter one."
+  },
+  {
+   "id": "P.inst.lighten_darken",
+   "group": "instant",
+   "parameter": "Lighten / darken control",
+   "value": null,
+   "unit": "stops",
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "step": 0.67,
+    "range": [
+     -2,
+     2
+    ]
+   },
+   "stand_in_reason": "Camera manuals were not read; about two thirds of a stop per mark either side is a stand-in."
+  },
+  {
+   "id": "P.ht.news_lpi",
+   "group": "halftone",
+   "parameter": "Newspaper screen ruling",
+   "value": 85,
+   "unit": "lines per inch",
+   "sources": [
+    "wiki-lpi",
+    "rit-ma-1996",
+    "snap"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "choices": [
+     65,
+     85,
+     100
+    ]
+   }
+  },
+  {
+   "id": "P.ht.mag_lpi",
+   "group": "halftone",
+   "parameter": "Magazine and poster (coated paper) screen ruling",
+   "value": 150,
+   "unit": "lines per inch",
+   "sources": [
+    "wiki-lpi"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "choices": [
+     120,
+     133,
+     150,
+     175
+    ]
+   },
+   "stand_in_reason": "Wikipedia only says coated paper goes up to 300 lpi; 133-150 is the usual magazine figure."
+  },
+  {
+   "id": "P.ht.angles",
+   "group": "halftone",
+   "parameter": "Screen angles",
+   "value": null,
+   "unit": "degrees",
+   "sources": [
+    "wiki-halftone"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "c": 15,
+    "m": 75,
+    "y": 0,
+    "k": 45,
+    "single": 45
+   },
+   "stand_in_reason": "Wikipedia says the industry standardised the angles but cites no values; these are the common ones."
+  },
+  {
+   "id": "P.ht.dot_shapes",
+   "group": "halftone",
+   "parameter": "Dot shapes and where they join",
+   "value": null,
+   "unit": "% tone",
+   "sources": [
+    "wiki-halftone"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "round": 70,
+    "square": 50,
+    "elliptical": [
+     40,
+     60
+    ]
+   }
+  },
+  {
+   "id": "P.ht.dot_gain",
+   "group": "halftone",
+   "parameter": "Dot gain at the 50 % tone (85 lpi)",
+   "value": null,
+   "unit": "% points",
+   "sources": [
+    "rit-link-1985"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "newsprint": 30,
+    "coated": 15,
+    "uncoated": 22
+   },
+   "stand_in_reason": "The thesis shows coarser screens gain less on newsprint but its tables were not readable; 30 points on newsprint and 15 on coated stock are stand-ins (gain scales with the ruling)."
+  },
+  {
+   "id": "P.ht.tac",
+   "group": "halftone",
+   "parameter": "Total ink limit (newsprint)",
+   "value": 260,
+   "unit": "%",
+   "sources": [
+    "snap"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "SNAP sets a low total ink coverage but the number was not readable; 260 % is a stand-in."
+  },
+  {
+   "id": "P.ht.inks",
+   "group": "halftone",
+   "parameter": "Solid ink densities and paper colours",
+   "value": null,
+   "unit": "D",
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "news": {
+     "k": 1.0,
+     "c": 0.9,
+     "m": 0.9,
+     "y": 0.85,
+     "paper": [
+      0.8,
+      0.78,
+      0.7
+     ]
+    },
+    "coated": {
+     "k": 1.6,
+     "c": 1.4,
+     "m": 1.4,
+     "y": 1.0,
+     "paper": [
+      0.9,
+      0.9,
+      0.88
+     ]
+    },
+    "uncoated": {
+     "k": 1.25,
+     "c": 1.1,
+     "m": 1.1,
+     "y": 0.95,
+     "paper": [
+      0.86,
+      0.85,
+      0.8
+     ]
+    },
+    "impurity": {
+     "c": [
+      1.0,
+      0.33,
+      0.12
+     ],
+     "m": [
+      0.1,
+      1.0,
+      0.45
+     ],
+     "y": [
+      0.02,
+      0.08,
+      1.0
+     ],
+     "k": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "stand_in_reason": "SNAP and SWOP values were not readable; typical solid densities and ink impurities are stand-ins."
+  },
+  {
+   "id": "P.ht.register",
+   "group": "halftone",
+   "parameter": "Misregistration between plates",
+   "value": 0.15,
+   "unit": "mm",
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "Newspaper presses commonly hold registration within a few tenths of a millimetre; stand-in."
+  },
+  {
+   "id": "P.copy.edge_effect",
+   "group": "photocopy",
+   "parameter": "Hollow solids without a development electrode",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "us3011474"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "note": "Without a development electrode the field lines curve out from the edge of a solid, so wide solids develop dark at the edges and light in the middle. Machines with one fill solids evenly."
+  },
+  {
+   "id": "P.copy.optics",
+   "group": "photocopy",
+   "parameter": "Copier lens and toner limits",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "lp_mm": 6,
+    "dmax": 1.3,
+    "edge_reach_mm": 2.5
+   },
+   "stand_in_reason": "Analogue copier service data was not found; resolution about 6 line pairs per mm, toner black about D 1.3 and the field reach are stand-ins."
+  },
+  {
+   "id": "P.fax.line",
+   "group": "fax",
+   "parameter": "Group 3 scan line",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "ccitt-t4"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "pels": 1728,
+    "mm": 215
+   }
+  },
+  {
+   "id": "P.fax.vertical",
+   "group": "fax",
+   "parameter": "Group 3 vertical resolution",
+   "value": null,
+   "unit": "lines/mm",
+   "sources": [
+    "ccitt-t4"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "standard": 3.85,
+    "fine": 7.7
+   }
+  },
+  {
+   "id": "P.fax.photo_mode",
+   "group": "fax",
+   "parameter": "Photo (halftone) mode",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "Period machines' photo modes dithered greys; a 4 x 4 ordered dither is a stand-in."
+  },
+  {
+   "id": "P.fax.thermal",
+   "group": "fax",
+   "parameter": "Thermal fax paper",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "naa-thermal",
+    "psap-thermal"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "papers": {
+     "white": [
+      0.93,
+      0.93,
+      0.91
+     ],
+     "beige": [
+      0.9,
+      0.86,
+      0.76
+     ],
+     "yellow": [
+      0.92,
+      0.89,
+      0.7
+     ]
+    },
+    "image": [
+     0.08,
+     0.07,
+     0.1
+    ],
+    "fade_years": 5
+   },
+   "stand_in_reason": "The sheets say it fades and darkens in about five years and comes white, beige or yellow; the exact colours are stand-ins."
+  },
+  {
+   "id": "P.copy.paper",
+   "group": "photocopy",
+   "parameter": "Copier paper white",
+   "value": 0.86,
+   "unit": "reflectance",
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "Office bond paper of the period; stand-in."
+  },
+  {
+   "id": "P.ht.screenprint",
+   "group": "halftone",
+   "parameter": "Screen-printed poster: flat spot inks, coarse register",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "Hand-pulled screen prints: register errors of up to about a millimetre and a coarse 45-65 lpi screen for photos are stand-ins.",
+   "values": {
+    "register_mm": 0.6,
+    "lpi": 55
+   }
+  },
+  {
+   "id": "P.ht.poster_lpi",
+   "group": "halftone",
+   "parameter": "Offset poster on uncoated paper",
+   "value": 100,
+   "unit": "lines per inch",
+   "sources": [
+    "wiki-lpi"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "Between newsprint (85) and coated magazines; stand-in for gig and pub posters."
+  },
+  {
+   "id": "P.stock.kvr100",
+   "group": "film stock",
+   "parameter": "80s consumer colour 100",
+   "based_on": "Kodacolor VR 100",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-kodacolor"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 4,
+    "saturation": 1.0,
+    "kind": "colour",
+    "layers": [
+     1.03,
+     1.0,
+     0.97
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The fine-grain consumer film of 1982.",
+   "years": [
+    1982,
+    1988
+   ]
+  },
+  {
+   "id": "P.stock.kvr400",
+   "group": "film stock",
+   "parameter": "80s consumer colour 400",
+   "based_on": "Kodacolor VR 400",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-kodacolor"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 400,
+    "rms": 6,
+    "saturation": 0.95,
+    "kind": "colour",
+    "layers": [
+     1.03,
+     1.0,
+     0.97
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The fast VR: party film of the mid-80s.",
+   "years": [
+    1982,
+    1988
+   ]
+  },
+  {
+   "id": "P.stock.kvrg200",
+   "group": "film stock",
+   "parameter": "80s bright colour 200",
+   "based_on": "Kodacolor VR-G 200",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-kodacolor"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 200,
+    "rms": 5,
+    "saturation": 1.1,
+    "kind": "colour",
+    "layers": [
+     1.03,
+     1.0,
+     0.97
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Brighter colour; renamed in 1988.",
+   "years": [
+    1986,
+    1988
+   ]
+  },
+  {
+   "id": "P.stock.kg1600",
+   "group": "film stock",
+   "parameter": "90s consumer colour 1600",
+   "based_on": "Kodak Gold 1600",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-kodacolor"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 1600,
+    "rms": 8,
+    "saturation": 1.0,
+    "kind": "colour",
+    "grain_size": 1.2,
+    "layers": [
+     1.03,
+     1.0,
+     0.97
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The fastest consumer film of the late 80s.",
+   "years": [
+    1989,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.krg100",
+   "group": "film stock",
+   "parameter": "90s premium colour 100",
+   "based_on": "Kodak Royal Gold 100",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks",
+    "wiki-ektar"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 4,
+    "saturation": 1.1,
+    "kind": "colour",
+    "layers": [
+     1.03,
+     1.0,
+     0.97
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. Royal Gold 100 PGI 28 ~ RMS 4.0 by the cacreeks table (a lead, not a sheet). The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "A premium print film, replacing the enthusiast line.",
+   "years": [
+    1994,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.krg400",
+   "group": "film stock",
+   "parameter": "90s premium colour 400",
+   "based_on": "Kodak Royal Gold 400",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks",
+    "wiki-ektar"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 400,
+    "rms": 4.5,
+    "saturation": 1.1,
+    "kind": "colour",
+    "layers": [
+     1.03,
+     1.0,
+     0.97
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. Royal Gold 400 PGI 41 ~ RMS 4.5 (cacreeks). The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Fine grain for a 400.",
+   "years": [
+    1994,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.ektar25",
+   "group": "film stock",
+   "parameter": "Enthusiast colour 25",
+   "based_on": "Kodak Ektar 25",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-ektar",
+    "cacreeks"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "iso": 25,
+    "rms": 4,
+    "saturation": 1.15,
+    "kind": "colour",
+    "gamma": 0.65,
+    "layers": [
+     1.03,
+     1.0,
+     0.98
+    ]
+   },
+   "stand_in_reason": "RMS 4 from the cacreeks table (Ektar/Royal 25). Contrast and saturation: The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Ultra-fine grain, crisp and punchy: for SLR users.",
+   "years": [
+    1989,
+    1994
+   ]
+  },
+  {
+   "id": "P.stock.ektar125",
+   "group": "film stock",
+   "parameter": "Enthusiast colour 125",
+   "based_on": "Kodak Ektar 125",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-ektar"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 125,
+    "rms": 4.5,
+    "saturation": 1.12,
+    "kind": "colour",
+    "gamma": 0.63,
+    "layers": [
+     1.03,
+     1.0,
+     0.98
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The everyday enthusiast film.",
+   "years": [
+    1989,
+    1991
+   ]
+  },
+  {
+   "id": "P.stock.ektar1000",
+   "group": "film stock",
+   "parameter": "Enthusiast colour 1000",
+   "based_on": "Kodak Ektar 1000",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-ektar"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 1000,
+    "rms": 7,
+    "saturation": 1.0,
+    "kind": "colour",
+    "grain_size": 1.2,
+    "layers": [
+     1.03,
+     1.0,
+     0.98
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Fast enthusiast film for low light.",
+   "years": [
+    1989,
+    1994
+   ]
+  },
+  {
+   "id": "P.stock.vericolor3",
+   "group": "film stock",
+   "parameter": "Studio portrait colour (professional)",
+   "based_on": "Kodak Vericolor III (professional)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "kodak-e26"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 160,
+    "rms": 4,
+    "saturation": 0.9,
+    "kind": "colour",
+    "gamma": 0.55,
+    "layers": [
+     1.01,
+     1.0,
+     0.99
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. Lower contrast and softer colour for skin, as sold to wedding and portrait studios: The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The wedding and school-portrait studio film.",
+   "years": [
+    1983,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.vericolor2l",
+   "group": "film stock",
+   "parameter": "Studio tungsten colour (professional)",
+   "based_on": "Kodak Vericolor II Type L (tungsten)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "kodak-e26"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 4,
+    "saturation": 0.9,
+    "kind": "colour",
+    "gamma": 0.55,
+    "balance": "tungsten"
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. Balanced for 3200 K studio lamps. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Tungsten-balanced: daylight goes blue on it.",
+   "years": [
+    1980,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.ektapress1600",
+   "group": "film stock",
+   "parameter": "Press colour 1600",
+   "based_on": "Kodak Ektapress Gold 1600",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 1600,
+    "rms": 7.5,
+    "saturation": 1.0,
+    "kind": "colour",
+    "grain_size": 1.2,
+    "layers": [
+     1.03,
+     1.0,
+     0.97
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The press photographers' fast colour film.",
+   "years": [
+    1988,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.fshr100",
+   "group": "film stock",
+   "parameter": "80s cool colour 100",
+   "based_on": "Fujicolor Super HR 100",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 4,
+    "saturation": 1.0,
+    "kind": "colour",
+    "layers": [
+     0.98,
+     1.03,
+     1.0
+    ],
+    "matrix": [
+     1.04,
+     -0.02,
+     -0.02,
+     -0.05,
+     1.1,
+     -0.05,
+     -0.01,
+     -0.03,
+     1.04
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The 80s cool-green 100.",
+   "years": [
+    1984,
+    1990
+   ]
+  },
+  {
+   "id": "P.stock.fsg100",
+   "group": "film stock",
+   "parameter": "90s cool colour 100",
+   "based_on": "Fujicolor Super G 100",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 4,
+    "saturation": 1.05,
+    "kind": "colour",
+    "layers": [
+     0.98,
+     1.03,
+     1.0
+    ],
+    "matrix": [
+     1.04,
+     -0.02,
+     -0.02,
+     -0.05,
+     1.1,
+     -0.05,
+     -0.01,
+     -0.03,
+     1.04
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. Its successor Superia 100 is RMS 4 (cacreeks). The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Fine grain, clean greens and blues.",
+   "years": [
+    1992,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.fshg1600",
+   "group": "film stock",
+   "parameter": "Cool colour 1600",
+   "based_on": "Fujicolor Super HG 1600",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 1600,
+    "rms": 7,
+    "saturation": 1.0,
+    "kind": "colour",
+    "grain_size": 1.2,
+    "layers": [
+     0.98,
+     1.03,
+     1.0
+    ],
+    "matrix": [
+     1.04,
+     -0.02,
+     -0.02,
+     -0.05,
+     1.1,
+     -0.05,
+     -0.01,
+     -0.03,
+     1.04
+    ]
+   },
+   "stand_in_reason": "RMS 7 is its successor Superia 1600 (cacreeks); The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The fastest cool-green film of the 80s and 90s.",
+   "years": [
+    1989,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.reala",
+   "group": "film stock",
+   "parameter": "Four-layer colour 100",
+   "based_on": "Fujicolor Reala 100",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "fuji-data-guide",
+    "cacreeks"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 4,
+    "saturation": 1.0,
+    "kind": "colour",
+    "layers": [
+     1.0,
+     1.02,
+     1.0
+    ],
+    "matrix": [
+     1.02,
+     -0.01,
+     -0.01,
+     -0.03,
+     1.05,
+     -0.02,
+     0.0,
+     -0.02,
+     1.02
+    ]
+   },
+   "stand_in_reason": "RMS 4 from the Fuji data guide. Reala added a fourth colour layer to render colour under fluorescent light and greens closer to the eye: The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The fourth-layer film: natural greens, cleaner under strip lights.",
+   "years": [
+    1989,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.axrg100",
+   "group": "film stock",
+   "parameter": "Warm colour 100",
+   "based_on": "Agfacolor XRG 100",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 4,
+    "saturation": 0.92,
+    "kind": "colour",
+    "layers": [
+     1.02,
+     1.0,
+     0.96
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "A mild, warm 100.",
+   "years": [
+    1988,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.axrs1000",
+   "group": "film stock",
+   "parameter": "Warm colour 1000",
+   "based_on": "Agfacolor XRS 1000",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 1000,
+    "rms": 9,
+    "saturation": 0.9,
+    "kind": "colour",
+    "grain_size": 1.3,
+    "layers": [
+     1.02,
+     1.0,
+     0.96
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Big soft grain, gentle colour.",
+   "years": [
+    1988,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.aoptima100",
+   "group": "film stock",
+   "parameter": "Warm portrait colour 100 (professional)",
+   "based_on": "Agfa Optima 100 (professional)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 4,
+    "saturation": 0.95,
+    "kind": "colour",
+    "gamma": 0.57,
+    "layers": [
+     1.02,
+     1.0,
+     0.96
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "A pro portrait film.",
+   "years": [
+    1990,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.ksr200",
+   "group": "film stock",
+   "parameter": "Pastel colour 200",
+   "based_on": "Konica Super SR 200",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 200,
+    "rms": 5,
+    "saturation": 0.95,
+    "kind": "colour",
+    "brand": "konica",
+    "layers": [
+     1.0,
+     0.97,
+     1.01
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Pastel, slightly pink colour.",
+   "years": [
+    1987,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.ksrv3200",
+   "group": "film stock",
+   "parameter": "Pastel colour 3200",
+   "based_on": "Konica SR-V 3200",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 3200,
+    "rms": 11,
+    "saturation": 0.85,
+    "kind": "colour",
+    "grain_size": 1.5,
+    "brand": "konica",
+    "layers": [
+     1.0,
+     0.97,
+     1.01
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The first ISO 3200 colour print film; very grainy. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The 3200 colour film: grain like sand.",
+   "years": [
+    1987,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.ferrania200",
+   "group": "film stock",
+   "parameter": "Shop own-brand colour 200",
+   "based_on": "Ferrania 200 (shop own-brand film)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 200,
+    "rms": 6,
+    "saturation": 0.85,
+    "kind": "colour",
+    "brand": "ferrania",
+    "layers": [
+     1.0,
+     1.03,
+     0.95
+    ],
+    "matrix": [
+     0.9,
+     0.08,
+     0.02,
+     0.05,
+     0.9,
+     0.05,
+     0.02,
+     0.1,
+     0.88
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. Italian-made film sold under chemists' and mail-order labs' own names; the muddy colour is a look stand-in.",
+   "note": "The cheap own-brand film from the chemist or the free film from the mail-order lab.",
+   "years": [
+    1985,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.kc25",
+   "group": "film stock",
+   "parameter": "K-14 slide 25",
+   "based_on": "Kodachrome 25 (slide)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "iso": 25,
+    "rms": 10,
+    "saturation": 1.05,
+    "kind": "slide",
+    "gamma": 1.9,
+    "dmax": 3.8,
+    "matrix": [
+     1.12,
+     -0.08,
+     -0.04,
+     -0.02,
+     1.04,
+     -0.02,
+     0.0,
+     -0.05,
+     1.05
+    ],
+    "layers": [
+     1.0,
+     1.0,
+     1.03
+    ]
+   },
+   "stand_in_reason": "RMS 9-11 (cacreeks; midpoint used). Curve and colour: The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The finest-grained slide film: deep reds, dense blacks.",
+   "years": [
+    1974,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.kc64",
+   "group": "film stock",
+   "parameter": "K-14 slide 64",
+   "based_on": "Kodachrome 64 (slide)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "iso": 64,
+    "rms": 11,
+    "saturation": 1.05,
+    "kind": "slide",
+    "gamma": 1.9,
+    "dmax": 3.8,
+    "matrix": [
+     1.12,
+     -0.08,
+     -0.04,
+     -0.02,
+     1.04,
+     -0.02,
+     0.0,
+     -0.05,
+     1.05
+    ],
+    "layers": [
+     1.0,
+     1.0,
+     1.03
+    ]
+   },
+   "stand_in_reason": "RMS 10-12 (cacreeks; midpoint used). Curve and colour: The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The holiday slide film of a generation.",
+   "years": [
+    1974,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.kc200",
+   "group": "film stock",
+   "parameter": "K-14 slide 200",
+   "based_on": "Kodachrome 200 (slide)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "iso": 200,
+    "rms": 17,
+    "saturation": 1.0,
+    "kind": "slide",
+    "gamma": 1.9,
+    "dmax": 3.8,
+    "matrix": [
+     1.12,
+     -0.08,
+     -0.04,
+     -0.02,
+     1.04,
+     -0.02,
+     0.0,
+     -0.05,
+     1.05
+    ],
+    "layers": [
+     1.0,
+     1.0,
+     1.03
+    ]
+   },
+   "stand_in_reason": "RMS 16-19 (cacreeks). The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Fast K-14 film: grainy and warm.",
+   "years": [
+    1986,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.epp100",
+   "group": "film stock",
+   "parameter": "E-6 slide 100 (professional)",
+   "based_on": "Ektachrome 100 Plus (slide)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks",
+    "wiki-ektachrome"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 11,
+    "saturation": 1.05,
+    "kind": "slide",
+    "layers": [
+     0.98,
+     1.0,
+     1.04
+    ]
+   },
+   "stand_in_reason": "RMS 11 (cacreeks). The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The professional E-6 film: neutral to cool.",
+   "years": [
+    1989,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.e200",
+   "group": "film stock",
+   "parameter": "E-6 slide 200",
+   "based_on": "Ektachrome 200 (slide)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "iso": 200,
+    "rms": 12,
+    "saturation": 1.0,
+    "kind": "slide",
+    "layers": [
+     0.98,
+     1.0,
+     1.04
+    ]
+   },
+   "stand_in_reason": "RMS 12 (cacreeks). The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Everyday E-6 slide film.",
+   "years": [
+    1980,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.e400",
+   "group": "film stock",
+   "parameter": "E-6 slide 400",
+   "based_on": "Ektachrome 400 (slide)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "iso": 400,
+    "rms": 19,
+    "saturation": 0.95,
+    "kind": "slide",
+    "layers": [
+     0.98,
+     1.0,
+     1.04
+    ]
+   },
+   "stand_in_reason": "RMS 19 (400X, cacreeks). The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Fast, grainy, blue-ish slides.",
+   "years": [
+    1980,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.ep1600",
+   "group": "film stock",
+   "parameter": "E-6 push slide 1600",
+   "based_on": "Ektachrome P1600 (slide, push film)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks",
+    "wiki-ektachrome"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 400,
+    "rms": 25,
+    "saturation": 0.95,
+    "kind": "slide",
+    "layers": [
+     0.98,
+     1.0,
+     1.04
+    ]
+   },
+   "stand_in_reason": "RMS 17-38 depending on push (cacreeks); 25 is a stand-in for a normal two-stop push. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Shot at 1600 and pushed: big grain, crushed blacks. Use the Push control.",
+   "years": [
+    1988,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.e64t",
+   "group": "film stock",
+   "parameter": "E-6 tungsten slide 64",
+   "based_on": "Ektachrome 64T (tungsten slide)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks",
+    "wiki-ektachrome"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "iso": 64,
+    "rms": 11,
+    "saturation": 1.0,
+    "kind": "slide",
+    "balance": "tungsten",
+    "layers": [
+     0.98,
+     1.0,
+     1.04
+    ]
+   },
+   "stand_in_reason": "RMS 11 (cacreeks). Tungsten balance from its name. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Balanced for studio lamps: daylight comes out blue.",
+   "years": [
+    1985,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.velvia",
+   "group": "film stock",
+   "parameter": "Saturated slide 50",
+   "based_on": "Fujichrome Velvia 50 (slide)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-velvia",
+    "fuji-data-guide"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "iso": 50,
+    "rms": 9,
+    "saturation": 1.35,
+    "kind": "slide",
+    "gamma": 2.0,
+    "dmax": 3.7,
+    "matrix": [
+     1.05,
+     -0.03,
+     -0.02,
+     -0.06,
+     1.14,
+     -0.08,
+     -0.02,
+     -0.05,
+     1.07
+    ],
+    "layers": [
+     1.0,
+     1.03,
+     1.0
+    ]
+   },
+   "stand_in_reason": "RMS 9 (Fuji data guide, Wikipedia). Saturation and contrast: The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Landscape photographers' favourite: very saturated greens and skies.",
+   "years": [
+    1990,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.rdp100",
+   "group": "film stock",
+   "parameter": "Cool slide 100 (professional)",
+   "based_on": "Fujichrome 100 (RDP, slide)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "fuji-data-guide"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 10,
+    "saturation": 1.08,
+    "kind": "slide",
+    "matrix": [
+     1.03,
+     -0.02,
+     -0.01,
+     -0.04,
+     1.08,
+     -0.04,
+     -0.01,
+     -0.02,
+     1.03
+    ]
+   },
+   "stand_in_reason": "Its successor Provia 100F is RMS 8; 10 is a stand-in for the older RDP. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "An everyday pro slide film.",
+   "years": [
+    1987,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.f64t",
+   "group": "film stock",
+   "parameter": "Cool tungsten slide 64",
+   "based_on": "Fujichrome 64T (tungsten slide)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "fuji-data-guide",
+    "cacreeks"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "iso": 64,
+    "rms": 10,
+    "saturation": 1.05,
+    "kind": "slide",
+    "balance": "tungsten"
+   },
+   "stand_in_reason": "RMS 10 (Fuji data guide). The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Tungsten-balanced slide.",
+   "years": [
+    1990,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.arsx50",
+   "group": "film stock",
+   "parameter": "Warm slide 50",
+   "based_on": "Agfachrome RSX 50 (slide)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "iso": 50,
+    "rms": 10,
+    "saturation": 0.95,
+    "kind": "slide",
+    "layers": [
+     1.03,
+     1.0,
+     0.96
+    ]
+   },
+   "stand_in_reason": "RMS 10 (cacreeks). The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Warm, gentle slide colour.",
+   "years": [
+    1993,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.act100",
+   "group": "film stock",
+   "parameter": "Warm chemist slide 100",
+   "based_on": "Agfachrome CT 100 (slide)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 10,
+    "saturation": 0.95,
+    "kind": "slide",
+    "layers": [
+     1.03,
+     1.0,
+     0.96
+    ]
+   },
+   "stand_in_reason": "CT Precisa 100 (its successor) is RMS 10 (cacreeks). The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "The chemist-shop slide film, processing paid.",
+   "years": [
+    1985,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.a1000rs",
+   "group": "film stock",
+   "parameter": "Fast warm slide 1000",
+   "based_on": "Agfachrome 1000 RS (slide)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 1000,
+    "rms": 24,
+    "saturation": 0.85,
+    "kind": "slide",
+    "grain_size": 1.5,
+    "layers": [
+     1.03,
+     1.0,
+     0.96
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "Very fast 80s slide film: grain like a pointillist painting.",
+   "years": [
+    1984,
+    1992
+   ]
+  },
+  {
+   "id": "P.stock.kcr100",
+   "group": "film stock",
+   "parameter": "Pastel slide 100",
+   "based_on": "Konica Chrome R-100 (slide)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "cacreeks"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 11,
+    "saturation": 1.0,
+    "kind": "slide",
+    "brand": "konica"
+   },
+   "stand_in_reason": "RMS 11 (cacreeks). The colour character (layer contrasts, cross-talk, saturation) is a look stand-in from how the film was described in its day; no period sheet gives it as numbers.",
+   "note": "A pastel slide film.",
+   "years": [
+    1990,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.tmax100",
+   "group": "film stock",
+   "parameter": "Tabular B&W 100",
+   "based_on": "Kodak T-Max 100 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "kodak-f32"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "iso": 100,
+    "rms": 8,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.23,
+     0.71,
+     0.06
+    ]
+   },
+   "note": "A fine-grain tabular film. Slightly less blue-sensitive than older pan films (F-32).",
+   "years": [
+    1986,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.tmax3200",
+   "group": "film stock",
+   "parameter": "Tabular B&W 3200 (push)",
+   "based_on": "Kodak T-Max P3200 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "kodak-f32"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "iso": 800,
+    "rms": 18,
+    "saturation": 0,
+    "kind": "bw",
+    "grain_size": 1.4,
+    "spectral": [
+     0.23,
+     0.71,
+     0.06
+    ]
+   },
+   "note": "Nominal EI 800-1000, pushed to 3200 and beyond: use Push. RMS 18 at EI 800 in D-76 (F-32).",
+   "years": [
+    1988,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.plusx",
+   "group": "film stock",
+   "parameter": "Classic B&W 125",
+   "based_on": "Kodak Plus-X Pan 125 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "kodak-f8"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "iso": 125,
+    "rms": 10,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.21,
+     0.68,
+     0.11
+    ]
+   },
+   "note": "The classic medium-speed film. RMS 10 (F-8).",
+   "years": [
+    1954,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.techpan",
+   "group": "film stock",
+   "parameter": "Technical B&W 25",
+   "based_on": "Kodak Technical Pan 2415 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "kodak-p255"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "iso": 25,
+    "rms": 5,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.33,
+     0.6,
+     0.07
+    ],
+    "gamma": 0.6
+   },
+   "note": "Extended red sensitivity out to 690 nm; EI 25 in Technidol, RMS 5 (P-255). Red things print lighter.",
+   "years": [
+    1977,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.panx",
+   "group": "film stock",
+   "parameter": "Slow fine B&W 32",
+   "based_on": "Kodak Panatomic-X 32 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 32,
+    "rms": 7,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.21,
+     0.68,
+     0.11
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. Panatomic-X was the slow fine-grain Kodak film until 1987.",
+   "note": "Very slow, very fine grain.",
+   "years": [
+    1950,
+    1987
+   ]
+  },
+  {
+   "id": "P.stock.hie",
+   "group": "film stock",
+   "parameter": "Infrared B&W",
+   "based_on": "Kodak High Speed Infrared HIE (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 400,
+    "rms": 20,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.55,
+     0.2,
+     0.25
+    ],
+    "infrared": 5.0,
+    "halation": 0.35,
+    "grain_size": 1.3,
+    "latitude": {
+     "under": -1.5,
+     "over": 2
+    }
+   },
+   "stand_in_reason": "No anti-halation backing (glow) and infrared sensitivity are facts of the film; ordinary pictures carry no infrared, so foliage brightness is guessed from how green a pixel is (P.bw.infrared). Grain and glow amounts are stand-ins. Use it with the red filter.",
+   "note": "White trees, black skies, glowing highlights. Shoot with the red filter.",
+   "years": [
+    1960,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.hp5",
+   "group": "film stock",
+   "parameter": "British B&W 400",
+   "based_on": "Ilford HP5 Plus (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "ilford-sheets",
+    "wiki-ilford"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 400,
+    "rms": 16,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.21,
+     0.68,
+     0.11
+    ]
+   },
+   "stand_in_reason": "Ilford prints no granularity; cubic-grain 400 like Tri-X, RMS stand-in 16. ISO 400, usable to EI 3200 (sheet).",
+   "note": "The British press and student film. Pushes well.",
+   "years": [
+    1989,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.fp4",
+   "group": "film stock",
+   "parameter": "British B&W 125",
+   "based_on": "Ilford FP4 Plus (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "ilford-sheets"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 125,
+    "rms": 10,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.21,
+     0.68,
+     0.11
+    ]
+   },
+   "stand_in_reason": "Ilford prints no granularity; \"exceptionally fine grain\" ISO 125, placed with Plus-X at RMS 10 (stand-in).",
+   "note": "Fine-grain all-rounder.",
+   "years": [
+    1990,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.panf",
+   "group": "film stock",
+   "parameter": "British B&W 50",
+   "based_on": "Ilford Pan F Plus 50 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "ilford-sheets"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 50,
+    "rms": 7,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.21,
+     0.68,
+     0.11
+    ],
+    "gamma": 0.66
+   },
+   "stand_in_reason": "Ilford prints no granularity; \"extremely fine grain\" ISO 50, RMS stand-in 7; a touch more contrast is a stand-in.",
+   "note": "Slow and crisp.",
+   "years": [
+    1992,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.delta100",
+   "group": "film stock",
+   "parameter": "British tabular B&W 100",
+   "based_on": "Ilford Delta 100 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "ilford-sheets",
+    "wiki-ilford"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 8,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.22,
+     0.7,
+     0.08
+    ]
+   },
+   "stand_in_reason": "Tabular grain like T-Max 100; RMS stand-in 8.",
+   "note": "A fine tabular film.",
+   "years": [
+    1992,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.delta400",
+   "group": "film stock",
+   "parameter": "British tabular B&W 400",
+   "based_on": "Ilford Delta 400 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-ilford"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 400,
+    "rms": 10,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.22,
+     0.7,
+     0.08
+    ]
+   },
+   "stand_in_reason": "Tabular grain like T-Max 400; RMS stand-in 10.",
+   "note": "A tabular 400.",
+   "years": [
+    1990,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.xp2",
+   "group": "film stock",
+   "parameter": "Chromogenic B&W 400",
+   "based_on": "Ilford XP2 400 (chromogenic B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "wiki-ilford"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 400,
+    "rms": 7,
+    "saturation": 0,
+    "kind": "bw",
+    "grain_size": 0.8,
+    "latitude": {
+     "under": -2,
+     "over": 4
+    }
+   },
+   "stand_in_reason": "Dye-cloud (C-41) B&W: soft fine grain and very wide latitude; RMS stand-in 7. Any minilab could develop it and print it on colour paper.",
+   "note": "B&W any chemist could process. Usually printed on colour paper, so a slight tint.",
+   "years": [
+    1991,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.sfx200",
+   "group": "film stock",
+   "parameter": "Near-infrared B&W 200",
+   "based_on": "Ilford SFX 200 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "ilford-sheets"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 200,
+    "rms": 12,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.45,
+     0.45,
+     0.1
+    ],
+    "infrared": 1.2
+   },
+   "stand_in_reason": "Extended red sensitivity up to 740 nm (sheet); the weights and the near-infrared guess are stand-ins. Use the red filter for a mild infrared look.",
+   "note": "Near-infrared look without the fuss.",
+   "years": [
+    1993,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.apx100",
+   "group": "film stock",
+   "parameter": "German B&W 100",
+   "based_on": "Agfapan APX 100 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 9,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.21,
+     0.68,
+     0.11
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. ",
+   "note": "A fine 100.",
+   "years": [
+    1989,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.apx400",
+   "group": "film stock",
+   "parameter": "German B&W 400",
+   "based_on": "Agfapan APX 400 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 400,
+    "rms": 14,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.21,
+     0.68,
+     0.11
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. ",
+   "note": "A general-purpose 400.",
+   "years": [
+    1989,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.neopan1600",
+   "group": "film stock",
+   "parameter": "Fast B&W 1600",
+   "based_on": "Fuji Neopan 1600 (B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 1600,
+    "rms": 19,
+    "saturation": 0,
+    "kind": "bw",
+    "grain_size": 1.3,
+    "spectral": [
+     0.21,
+     0.68,
+     0.11
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. ",
+   "note": "A fast B&W for gigs and night.",
+   "years": [
+    1987,
+    1995
+   ]
+  },
+  {
+   "id": "P.stock.orwo",
+   "group": "film stock",
+   "parameter": "East German B&W 125",
+   "based_on": "ORWO NP 22 (East German B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 125,
+    "rms": 14,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.17,
+     0.65,
+     0.18
+    ],
+    "gamma": 0.64
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. Older-style emulsion, more blue-sensitive, a little harder: stand-ins.",
+   "note": "Cheap Eastern Bloc film; sold in the West until 1990.",
+   "years": [
+    1960,
+    1990
+   ]
+  },
+  {
+   "id": "P.stock.fomapan100",
+   "group": "film stock",
+   "parameter": "Czech B&W 100",
+   "based_on": "Fomapan 100 (Czech B&W)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "iso": 100,
+    "rms": 11,
+    "saturation": 0,
+    "kind": "bw",
+    "spectral": [
+     0.21,
+     0.68,
+     0.11
+    ]
+   },
+   "stand_in_reason": "RMS from the maker's sheet where one was found (see sources); otherwise a stand-in placed by speed and grain type among the measured films. ",
+   "note": "Cheap Czech film from the camera club.",
+   "years": [
+    1970,
+    1995
+   ]
+  },
+  {
+   "id": "P.neg.formats",
+   "group": "film",
+   "parameter": "Negative sizes (image area, mm, landscape)",
+   "value": null,
+   "unit": "mm",
+   "sources": [
+    "iso-135",
+    "wiki-110-disc",
+    "wiki-120"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "135": [
+     36,
+     24
+    ],
+    "half": [
+     24,
+     18
+    ],
+    "110": [
+     17,
+     13
+    ],
+    "disc": [
+     10,
+     8
+    ],
+    "645": [
+     56,
+     41.5
+    ],
+    "66": [
+     56,
+     56
+    ],
+    "67": [
+     69,
+     56
+    ]
+   },
+   "note": "Disc film's 10 x 8 mm is the Wikipedia Disc article (its Kodacolor article says 8 x 11). Same grain per area: a smaller negative is enlarged more, so it prints grainier and softer."
+  },
+  {
+   "id": "P.light.cast",
+   "group": "light",
+   "parameter": "Light the picture was taken in, on daylight film (exposure x per R, G, B)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "planck-cie"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "values": {
+    "tungsten": [
+     1.65,
+     0.88,
+     0.276
+    ],
+    "fluorescent": [
+     0.93,
+     1.06,
+     0.85
+    ]
+   },
+   "stand_in_reason": "Tungsten is computed (2850 K bulb vs 5500 K daylight balance) through the sRGB primaries, not the film's own spectral curves. Fluorescent (cool white, green spike) is a stand-in.",
+   "note": "A negative printed on a minilab is pulled most of the way back to grey; a slide keeps the cast."
+  },
+  {
+   "id": "P.neg.push",
+   "group": "film",
+   "parameter": "Push processing (extra development per stop)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "kodak-f32",
+    "ilford-sheets"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "gamma_per_stop": 0.12,
+    "rms_per_stop": 0.25
+   },
+   "stand_in_reason": "The sheets give push development times but contrast and grain as curves; +12 % contrast and +25 % RMS per stop are stand-ins. Pushing never adds shadow detail: the film is simply under-exposed by the push."
+  },
+  {
+   "id": "P.neg.expired",
+   "group": "film",
+   "parameter": "Expired film (per ten years past its date, kept at room temperature)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "speed_loss_stops": 0.5,
+    "contrast_loss": 0.08,
+    "grain_up": 0.2,
+    "fog": {
+     "r": 0.05,
+     "g": 0.08,
+     "b": 0.14
+    }
+   },
+   "stand_in_reason": "No maker publishes ageing rates. Fog worst in the top blue-sensitive layer, speed loss about half a stop per decade, lower contrast and more grain are the usual lab rules of thumb; all stand-ins."
+  },
+  {
+   "id": "P.slide.curve",
+   "group": "slide",
+   "parameter": "Slide film curve (E-6 / K-14 transparency)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "fuji-data-guide",
+    "cacreeks"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "gamma": 1.8,
+    "dmin": 0.15,
+    "dmax": 3.4,
+    "grey_density": 1.0,
+    "latitude": {
+     "under": -2.5,
+     "over": 1.5
+    }
+   },
+   "stand_in_reason": "Slide curves are printed only as graphs; mid slope 1.8, D-min 0.15, D-max 3.4 (Kodachrome 3.8, Velvia 3.7) and grey at D 1.0 are typical readings, about 1 stop over and 2 under before detail goes."
+  },
+  {
+   "id": "P.slide.print",
+   "group": "slide",
+   "parameter": "Printing a slide (reversal paper)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "ilfochrome": {
+     "contrast": 1.0,
+     "dmax": 2.4,
+     "brand": "ilfochrome"
+    },
+    "rtype": {
+     "contrast": 0.8,
+     "dmax": 2.1,
+     "brand": "kodak"
+    }
+   },
+   "stand_in_reason": "Ilfochrome (Cibachrome) is known for high contrast, deep glossy blacks and very stable dyes; Type R (chromogenic reversal) for softer contrast. The numbers are stand-ins."
+  },
+  {
+   "id": "P.slide.xpro",
+   "group": "slide",
+   "parameter": "Cross-processing (slide film developed in C-41)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "mask": 0.12,
+    "gamma": 1.1,
+    "layers": [
+     1.0,
+     1.2,
+     0.7
+    ]
+   },
+   "stand_in_reason": "Slide film in negative chemistry gives a negative with no orange mask, much higher contrast and badly matched layers; the minilab then prints it with strong colour shifts (yellow-green highlights, blue shadows). All stand-ins: a fashion and music-paper look of the 90s."
+  },
+  {
+   "id": "P.neg.halation",
+   "group": "film",
+   "parameter": "Halation (light reflected back from the film base)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "radius_um": 300,
+    "threshold": 0.5
+   },
+   "stand_in_reason": "Only films without an anti-halation backing (infrared) use it; glow size and threshold are stand-ins."
+  },
+  {
+   "id": "P.bw.filters",
+   "group": "B&W",
+   "parameter": "Lens filters for B&W film (transmission per R, G, B)",
+   "value": null,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "yellow": [
+     1.0,
+     0.9,
+     0.25
+    ],
+    "orange": [
+     1.0,
+     0.55,
+     0.05
+    ],
+    "red": [
+     0.95,
+     0.08,
+     0.01
+    ],
+    "green": [
+     0.4,
+     0.85,
+     0.35
+    ]
+   },
+   "stand_in_reason": "Wratten 8 (yellow), 21 (orange), 25 (red), 11 (green): band averages read off typical transmission curves, stand-ins. The photographer opens up by the filter factor, so greys print the same; skies darken through yellow, orange and red."
+  },
+  {
+   "id": "P.bw.infrared",
+   "group": "B&W",
+   "parameter": "Infrared film: foliage brightness",
+   "value": 1,
+   "unit": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "values": null,
+   "stand_in_reason": "An ordinary RGB picture has no infrared in it. Leaves reflect infrared strongly (the Wood effect), so the engine guesses: extra brightness in proportion to how much greener than red and blue a pixel is, times the film's infrared amount."
+  },
+  {
+   "id": "P.bw.test_strip",
+   "group": "B&W",
+   "parameter": "Darkroom printing: how far the test strip brings a negative to a good mid-tone",
+   "value": 0.8,
+   "unit": "0-1",
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "A printer judges exposure from a test strip, so a thin or dense negative is mostly but not fully rescued (the print still shows it). 0.8 is a stand-in; it plays the part the minilab's correction slope plays for colour."
+  },
+  {
+   "id": "P.bw.grades",
+   "group": "B&W",
+   "parameter": "Darkroom paper contrast grades 0-5 (ISO R, log exposure range x 100)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "ilford-mg4"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "values": {
+    "R": [
+     160,
+     130,
+     110,
+     90,
+     60,
+     40
+    ]
+   },
+   "note": "Ilford Multigrade IV RC filters 0-5 (00 = 180 left out). Grade 2 is normal. The paper's mid-tone slope is worked out from R and the paper's D-max."
+  },
+  {
+   "id": "P.bw.papers",
+   "group": "B&W",
+   "parameter": "Darkroom papers and toning (image colour, base, D-max, ageing)",
+   "value": null,
+   "unit": null,
+   "sources": [
+    "ilford-mg4",
+    "kodak-bw-ilford-paper",
+    "wiki-lith"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "values": {
+    "rc": {
+     "base": [
+      0.85,
+      0.85,
+      0.85
+     ],
+     "tone": [
+      1,
+      1,
+      1.01
+     ],
+     "dmax": 2.1,
+     "stain": 0.01
+    },
+    "fibre": {
+     "base": [
+      0.84,
+      0.83,
+      0.8
+     ],
+     "tone": [
+      1,
+      1,
+      1
+     ],
+     "dmax": 2.05,
+     "stain": 0.03
+    },
+    "warm": {
+     "base": [
+      0.84,
+      0.82,
+      0.76
+     ],
+     "tone": [
+      0.93,
+      0.98,
+      1.1
+     ],
+     "dmax": 1.95,
+     "stain": 0.03
+    },
+    "cool": {
+     "base": [
+      0.84,
+      0.85,
+      0.86
+     ],
+     "tone": [
+      1.03,
+      1.0,
+      0.95
+     ],
+     "dmax": 2.1,
+     "stain": 0.01
+    },
+    "sepia": {
+     "base": [
+      0.84,
+      0.82,
+      0.77
+     ],
+     "tone": [
+      0.68,
+      0.9,
+      1.3
+     ],
+     "tone_shadow": [
+      0.8,
+      0.95,
+      1.15
+     ],
+     "dmax": 1.75,
+     "stain": 0.005
+    },
+    "selenium": {
+     "base": [
+      0.84,
+      0.83,
+      0.8
+     ],
+     "tone": [
+      1,
+      1.02,
+      1
+     ],
+     "tone_shadow": [
+      1.0,
+      1.08,
+      0.97
+     ],
+     "dmax": 2.25,
+     "stain": 0.005
+    },
+    "lith": {
+     "base": [
+      0.84,
+      0.82,
+      0.77
+     ],
+     "tone": [
+      0.78,
+      0.95,
+      1.25
+     ],
+     "tone_shadow": [
+      1,
+      1,
+      1
+     ],
+     "dmax": 2.0,
+     "stain": 0.03,
+     "lith": 2.0
+    }
+   },
+   "stand_in_reason": "Which way each tone goes is from the sources (RC bright base and cool-neutral; sepia brown with lower D-max; selenium purple-brown shadows with higher D-max; lith pale warm highlights and hard blacks; fibre yellows more). The colour numbers, D-max and stain rates are stand-ins."
+  }
+ ]
+}

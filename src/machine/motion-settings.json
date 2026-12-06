@@ -1,0 +1,7 @@
+{
+  "_note": "Caption motion numbers the brochure does not give (all stand-ins, see docs/caption-paint/hardware-spec-d8800-paintbox.md section 2). Edit and rebuild to change them.",
+  "rollLinesPerField": [1, 2, 3, 4, 5, 6, 7, 8, 10, 12],
+  "crawlStepsPerField": [2, 4, 6, 8, 10, 12, 14, 16, 20, 24],
+  "animationPagesPerSecond": [3, 4, 5, 6, 8, 10, 12, 14, 16, 20],
+  "flashFieldsOn": 16
+}

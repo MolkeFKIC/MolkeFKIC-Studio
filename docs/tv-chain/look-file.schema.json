@@ -1,0 +1,2830 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "look-file.schema.json",
+  "title": "Look file (Unity Broadcast profile <-> StudioCG TV Chain)",
+  "description": "One look saved as JSON. Unity exports any Broadcast Volume Profile to it and imports it into a NEW profile; StudioCG writes it from a fitted TV Chain look. Contract: look-file-contract.md. Setting names are the BroadcastSettings field names in the game project Assets/_Game/Scripts/Look/Broadcast/BroadcastSettings.cs; x-specIds point at StudioCG docs/tv-chain-spec.json (params[].id or conventions[].id). Change both repos and the project-files copy together.",
+  "x-contractVersion": 1,
+  "x-updated": "2026-12-01",
+  "x-broadcastFieldCount": 60,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "lookFileVersion",
+    "name",
+    "createdBy",
+    "broadcast"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "unity-look-file"
+    },
+    "lookFileVersion": {
+      "const": 1,
+      "description": "Bump only when a field changes meaning. Readers refuse a version they do not know."
+    },
+    "specVersion": {
+      "type": "string",
+      "description": "tv-chain-spec.json \"version\" the specIds refer to."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_. ()+-]+$",
+      "description": "Short file-safe name, e.g. Profile_8b_Broadcast_Studio."
+    },
+    "displayName": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "createdBy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "app",
+        "dateUtc"
+      ],
+      "properties": {
+        "app": {
+          "enum": [
+            "Unity",
+            "StudioCG TV Chain",
+            "hand-made"
+          ]
+        },
+        "version": {
+          "type": "string"
+        },
+        "dateUtc": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+        }
+      }
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unityProfile": {
+          "type": "string",
+          "description": "Asset path of the profile it was exported from."
+        },
+        "unityLook": {
+          "type": "string",
+          "description": "Asset path of the Look (LookProfile) that uses that profile, if any."
+        },
+        "signedOff": {
+          "type": "boolean",
+          "description": "True when exported from Profile 8, 9 or 10."
+        },
+        "fittedFrom": {
+          "type": "string",
+          "description": "StudioCG: the capture folder or Run Log id the look was fitted on."
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "broadcast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active",
+        "settings"
+      ],
+      "properties": {
+        "active": {
+          "type": "boolean",
+          "description": "The BroadcastSettings component's own on/off tick."
+        },
+        "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "description": "Where the picture came from: Off, Studio Video camera or 16mm film via telecine.",
+              "x-group": "1. Source",
+              "x-unit": "enum",
+              "x-specIds": [],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "enum": [
+                    "Off",
+                    "StudioVideo",
+                    "FilmTelecine"
+                  ],
+                  "default": "Off"
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "enum"
+                },
+                "specIds": {
+                  "const": []
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "cameraStageInput": {
+              "description": "Display = camera look after URP tonemap/LUT (Profiles 8, 9, 10). SceneLight = camera on HDR scene light before post (Profile 8b).",
+              "x-group": "1a. Camera stage input (scene light)",
+              "x-unit": "enum",
+              "x-specIds": [],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "enum": [
+                    "Display",
+                    "SceneLight"
+                  ],
+                  "default": "Display"
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "enum"
+                },
+                "specIds": {
+                  "const": []
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "cameraExposure": {
+              "description": "Camera exposure (iris / lighting level). +1 = twice as bright. Scene light mode only.",
+              "x-group": "1a. Camera stage input (scene light)",
+              "x-unit": "stops",
+              "x-specIds": [
+                "A.key_illuminance",
+                "A.iris"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": -4,
+                  "maximum": 4,
+                  "default": 0
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "stops"
+                },
+                "specIds": {
+                  "const": [
+                    "A.key_illuminance",
+                    "A.iris"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "whiteBalance": {
+              "description": "Balance the camera to the lamp colour below. Scene light mode only.",
+              "x-group": "1a. Camera stage input (scene light)",
+              "x-unit": "bool",
+              "x-specIds": [
+                "A.camera_alignment_reference"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": [
+                    "A.camera_alignment_reference"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "whiteBalanceK": {
+              "description": "Lamp colour temperature the camera is balanced to (Unity light Temperature scale).",
+              "x-group": "1a. Camera stage input (scene light)",
+              "x-unit": "K",
+              "x-specIds": [
+                "A.lamp_colour_temperature"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 2000,
+                  "maximum": 10000,
+                  "default": 2950
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "K"
+                },
+                "specIds": {
+                  "const": [
+                    "A.lamp_colour_temperature"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "cameraSaturation": {
+              "description": "Colour matrix saturation in linear light, before gamma.",
+              "x-group": "1a. Camera stage input (scene light)",
+              "x-unit": "gain",
+              "x-specIds": [
+                "D.saturation"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "D.saturation is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1.5,
+                  "default": 1
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "gain"
+                },
+                "specIds": {
+                  "const": [
+                    "D.saturation"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "cameraGamma": {
+              "description": "Camera OETF exponent with a 4.5 linear toe below 0.018 (BBC used 0.4, spec D.gamma_bbc_0_4_curve).",
+              "x-group": "1a. Camera stage input (scene light)",
+              "x-unit": "exponent",
+              "x-specIds": [
+                "D.gamma_generic_itv_rt"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0.4,
+                  "maximum": 0.5,
+                  "default": 0.45
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "exponent"
+                },
+                "specIds": {
+                  "const": [
+                    "D.gamma_generic_itv_rt"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "blackStretch": {
+              "description": "Slope of the gamma toe. 4.5 = off.",
+              "x-group": "1a. Camera stage input (scene light)",
+              "x-unit": "toe slope",
+              "x-specIds": [
+                "D.black_stretch_black_gamma"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 4.5,
+                  "maximum": 8,
+                  "default": 4.5
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "toe slope"
+                },
+                "specIds": {
+                  "const": [
+                    "D.black_stretch_black_gamma"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "autoKnee": {
+              "description": "DCC auto-knee: knee slope follows the brightest 1% of the picture.",
+              "x-group": "1a. Camera stage input (scene light)",
+              "x-unit": "bool",
+              "x-specIds": [
+                "D.auto_knee_range_1990s_ccd"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": [
+                    "D.auto_knee_range_1990s_ccd"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "autoKneeMax": {
+              "description": "Most the auto-knee squeezes in, as a multiple of white (6 = 600%).",
+              "x-group": "1a. Camera stage input (scene light)",
+              "x-unit": "x white",
+              "x-specIds": [
+                "D.auto_knee_range_1990s_ccd"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 6,
+                  "default": 6
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "x white"
+                },
+                "specIds": {
+                  "const": [
+                    "D.auto_knee_range_1990s_ccd"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "kneePoint": {
+              "description": "Knee point: above it highlights are compressed.",
+              "x-group": "1c. Camera",
+              "x-unit": "fraction of white",
+              "x-specIds": [
+                "D.knee_point"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "D.knee_point is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 1,
+                  "default": 0.9
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "fraction of white"
+                },
+                "specIds": {
+                  "const": [
+                    "D.knee_point"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "kneeSlope": {
+              "description": "Slope above the knee point. 1 = no knee.",
+              "x-group": "1c. Camera",
+              "x-unit": "slope",
+              "x-specIds": [
+                "D.knee_slope"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "D.knee_slope is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 1,
+                  "default": 0.4
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "slope"
+                },
+                "specIds": {
+                  "const": [
+                    "D.knee_slope"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "whiteClip": {
+              "description": "White clip level (1 = 100% white).",
+              "x-group": "1c. Camera",
+              "x-unit": "fraction of white",
+              "x-specIds": [
+                "D.white_clip"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "D.white_clip is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0.8,
+                  "maximum": 1.08,
+                  "default": 1
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "fraction of white"
+                },
+                "specIds": {
+                  "const": [
+                    "D.white_clip"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "kneeMode": {
+              "description": "Knee per colour channel or on max(R,G,B).",
+              "x-group": "1c. Camera",
+              "x-unit": "enum",
+              "x-specIds": [
+                "D.knee_point"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "no document says whether 1990s knees worked per channel or on max(R,G,B)",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "enum": [
+                    "PerChannel",
+                    "MaxRgb"
+                  ],
+                  "default": "PerChannel"
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "enum"
+                },
+                "specIds": {
+                  "const": [
+                    "D.knee_point"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "shadowSaturation": {
+              "description": "Saturation of dark colours (1 = unchanged).",
+              "x-group": "1c. Camera",
+              "x-unit": "gain",
+              "x-specIds": [],
+              "x-standIn": true,
+              "x-standInReason": "measured from MolkeFKIC's reference frames, not a modelled camera stage",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.5,
+                  "default": 1
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "gain"
+                },
+                "specIds": {
+                  "const": []
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "highlightSaturation": {
+              "description": "Saturation of bright colours (1 = unchanged).",
+              "x-group": "1c. Camera",
+              "x-unit": "gain",
+              "x-specIds": [],
+              "x-standIn": true,
+              "x-standInReason": "measured from MolkeFKIC's reference frames, not a modelled camera stage",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1.5,
+                  "default": 1
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "gain"
+                },
+                "specIds": {
+                  "const": []
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "detail": {
+              "description": "Detail (aperture) correction strength. Negative = soft focus.",
+              "x-group": "1c. Camera",
+              "x-unit": "gain",
+              "x-specIds": [
+                "D.horizontal_detail_peaking",
+                "D.detail_level_bbc_vs_factory"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "detail levels are stand-ins in the spec",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 2,
+                  "default": 0
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "gain"
+                },
+                "specIds": {
+                  "const": [
+                    "D.horizontal_detail_peaking",
+                    "D.detail_level_bbc_vs_factory"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "detailWidth": {
+              "description": "Width of the detail outline.",
+              "x-group": "1c. Camera",
+              "x-unit": "576-line pixels",
+              "x-specIds": [
+                "D.detail_band_reference_emi_2001"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "Unity uses a pixel-width outline, not the spec's frequency band",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 3,
+                  "default": 1
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "576-line pixels"
+                },
+                "specIds": {
+                  "const": [
+                    "D.detail_band_reference_emi_2001"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "detailCoring": {
+              "description": "Differences below this get no detail outline.",
+              "x-group": "1c. Camera",
+              "x-unit": "fraction of white",
+              "x-specIds": [],
+              "x-standIn": true,
+              "x-standInReason": "no period source",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.1,
+                  "default": 0.02
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "fraction of white"
+                },
+                "specIds": {
+                  "const": []
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "detailLimit": {
+              "description": "Strongest detail outline allowed.",
+              "x-group": "1c. Camera",
+              "x-unit": "fraction of white",
+              "x-specIds": [],
+              "x-standIn": true,
+              "x-standInReason": "no period source",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.5,
+                  "default": 0.12
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "fraction of white"
+                },
+                "specIds": {
+                  "const": []
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "tubeLag": {
+              "description": "Tube lag trail behind bright moving lights. 0 = CCD.",
+              "x-group": "1c. Camera",
+              "x-unit": "feedback (0-1)",
+              "x-specIds": [
+                "C.tube_lag_biased",
+                "C.tube_decay_lag_no_bias_light_low_key_xq1020"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "Unity uses a one-pole trail, not the measured lag curve",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.9,
+                  "default": 0
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "feedback (0-1)"
+                },
+                "specIds": {
+                  "const": [
+                    "C.tube_lag_biased",
+                    "C.tube_decay_lag_no_bias_light_low_key_xq1020"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "ccdSmear": {
+              "description": "Vertical CCD smear streak through very bright lights.",
+              "x-group": "1c. Camera",
+              "x-unit": "strength (0-1)",
+              "x-specIds": [
+                "C.ccd_smear"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "C.ccd_smear is a stand-in; Unity strength is not in dB",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "strength (0-1)"
+                },
+                "specIds": {
+                  "const": [
+                    "C.ccd_smear"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "signalToNoise": {
+              "description": "Camera signal-to-noise. 70 = no noise.",
+              "x-group": "1c. Camera",
+              "x-unit": "dB",
+              "x-specIds": [
+                "C.ccd_s_n",
+                "C.tube_s_n_late_studio"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "noise spectrum shape is a stand-in; tube S/N is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 70,
+                  "default": 70
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "dB"
+                },
+                "specIds": {
+                  "const": [
+                    "C.ccd_s_n",
+                    "C.tube_s_n_late_studio"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "fieldRate50": {
+              "description": "Update the world picture 50 times a second.",
+              "x-group": "1c. Camera",
+              "x-unit": "bool",
+              "x-specIds": [
+                "conv.video_fields"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": [
+                    "conv.video_fields"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "filmShoulder": {
+              "description": "Where the film's soft highlight roll-off starts.",
+              "x-group": "1b. 16mm film via telecine",
+              "x-unit": "fraction of white",
+              "x-specIds": [
+                "E.negative_gamma_characteristic_slope",
+                "F.contrast_compression"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "film curve values are stand-ins",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0.3,
+                  "maximum": 1,
+                  "default": 0.6
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "fraction of white"
+                },
+                "specIds": {
+                  "const": [
+                    "E.negative_gamma_characteristic_slope",
+                    "F.contrast_compression"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "filmWhite": {
+              "description": "Film's whitest white after the telecine.",
+              "x-group": "1b. 16mm film via telecine",
+              "x-unit": "fraction of white",
+              "x-specIds": [
+                "F.print_densities_for_tv_print_path"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "measured from MolkeFKIC's film frames",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0.6,
+                  "maximum": 1,
+                  "default": 0.92
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "fraction of white"
+                },
+                "specIds": {
+                  "const": [
+                    "F.print_densities_for_tv_print_path"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "grain": {
+              "description": "16mm grain strength.",
+              "x-group": "1b. 16mm film via telecine",
+              "x-unit": "strength (0-1)",
+              "x-specIds": [
+                "E.grain_7248"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "E.grain_7248 is a stand-in; Unity strength is not RMS granularity",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "strength (0-1)"
+                },
+                "specIds": {
+                  "const": [
+                    "E.grain_7248"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "grainSize": {
+              "description": "Grain clump size.",
+              "x-group": "1b. 16mm film via telecine",
+              "x-unit": "576-line pixels",
+              "x-specIds": [
+                "E.grain_7248"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "E.grain_7248 is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 3,
+                  "default": 1.2
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "576-line pixels"
+                },
+                "specIds": {
+                  "const": [
+                    "E.grain_7248"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "gateWeave": {
+              "description": "Film gate weave.",
+              "x-group": "1b. 16mm film via telecine",
+              "x-unit": "576-line pixels",
+              "x-specIds": [
+                "E.gate_weave_small_screens"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "E.gate_weave_small_screens is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2,
+                  "default": 0
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "576-line pixels"
+                },
+                "specIds": {
+                  "const": [
+                    "E.gate_weave_small_screens"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "halation": {
+              "description": "Halation glow round bright lights.",
+              "x-group": "1b. 16mm film via telecine",
+              "x-unit": "strength (0-1)",
+              "x-specIds": [
+                "E.halation"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "E.halation is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "strength (0-1)"
+                },
+                "specIds": {
+                  "const": [
+                    "E.halation"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "filmCadence25": {
+              "description": "World picture changes 25 times a second (film on PAL).",
+              "x-group": "1b. 16mm film via telecine",
+              "x-unit": "bool",
+              "x-specIds": [
+                "E.frame_rate_cadence",
+                "conv.film_frames"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": [
+                    "E.frame_rate_cadence",
+                    "conv.film_frames"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "transmission": {
+              "description": "Send world + UI through the PAL signal.",
+              "x-group": "2. PAL transmission",
+              "x-unit": "bool",
+              "x-specIds": [
+                "H.composite_signal"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": [
+                    "H.composite_signal"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "lines": {
+              "description": "Active picture lines (PAL = 576).",
+              "x-group": "2. PAL transmission",
+              "x-unit": "lines",
+              "x-specIds": [
+                "H.field_timing"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "integer",
+                  "minimum": 240,
+                  "maximum": 576,
+                  "default": 576
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "lines"
+                },
+                "specIds": {
+                  "const": [
+                    "H.field_timing"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "chromaBandwidth": {
+              "description": "Colour (U/V) bandwidth.",
+              "x-group": "2. PAL transmission",
+              "x-unit": "MHz",
+              "x-specIds": [
+                "H.u_v_low_pass"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "H.u_v_low_pass filter shape is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0.4,
+                  "maximum": 3,
+                  "default": 1.3
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "MHz"
+                },
+                "specIds": {
+                  "const": [
+                    "H.u_v_low_pass"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "compositeDecode": {
+              "description": "Decode from one composite signal like a home TV. Off = studio monitor.",
+              "x-group": "2. PAL transmission",
+              "x-unit": "bool",
+              "x-specIds": [
+                "H.composite_signal",
+                "L.y_c_separation"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": [
+                    "H.composite_signal",
+                    "L.y_c_separation"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "combFilter": {
+              "description": "Comb filter decoder (used when ycSeparation = FromCombTick).",
+              "x-group": "2. PAL transmission",
+              "x-unit": "bool",
+              "x-specIds": [
+                "L.comb_filter"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "L.comb_filter is a stand-in (assume none in 1985-95 sets)",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": [
+                    "L.comb_filter"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "palDelayLine": {
+              "description": "PAL-D delay line. Off = PAL-S (Hanover bars with phase error).",
+              "x-group": "2. PAL transmission",
+              "x-unit": "bool",
+              "x-specIds": [
+                "L.pal_decoder"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": [
+                    "L.pal_decoder"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "chromaDelay": {
+              "description": "Colour arrives later than brightness.",
+              "x-group": "2. PAL transmission",
+              "x-unit": "ns",
+              "x-specIds": [
+                "H.luma_chroma_timing_error",
+                "L.delay_line_non_delayed_path"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 300,
+                  "default": 40
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "ns"
+                },
+                "specIds": {
+                  "const": [
+                    "H.luma_chroma_timing_error",
+                    "L.delay_line_non_delayed_path"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "legalise": {
+              "description": "Broadcast-safe legaliser.",
+              "x-group": "2. PAL transmission",
+              "x-unit": "bool",
+              "x-specIds": [
+                "H.legaliser"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "H.legaliser is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": [
+                    "H.legaliser"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "rfNoise": {
+              "description": "Weak-signal snow.",
+              "x-group": "2. PAL transmission",
+              "x-unit": "strength (0-1)",
+              "x-specIds": [
+                "K.thermal_noise_snow"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "K.thermal_noise_snow is a stand-in; Unity strength is not in dB",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "strength (0-1)"
+                },
+                "specIds": {
+                  "const": [
+                    "K.thermal_noise_snow"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "systemILimits": {
+              "description": "Transmitter 5.5 MHz luma low-pass.",
+              "x-group": "2b. System I limits and period home TV",
+              "x-unit": "bool",
+              "x-specIds": [
+                "H.video_bandwidth"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "filter shape is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": [
+                    "H.video_bandwidth"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "subcarrier25Hz": {
+              "description": "Real 25 Hz subcarrier timing with the +25 Hz offset.",
+              "x-group": "2b. System I limits and period home TV",
+              "x-unit": "bool",
+              "x-specIds": [
+                "H.subcarrier_fsc"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": [
+                    "H.subcarrier_fsc"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "ycSeparation": {
+              "description": "How the TV separates Y and C.",
+              "x-group": "2b. System I limits and period home TV",
+              "x-unit": "enum",
+              "x-specIds": [
+                "L.y_c_separation",
+                "L.comb_filter"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "L.comb_filter is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "enum": [
+                    "FromCombTick",
+                    "Comb",
+                    "PeriodNotch",
+                    "IdealNotch"
+                  ],
+                  "default": "FromCombTick"
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "enum"
+                },
+                "specIds": {
+                  "const": [
+                    "L.y_c_separation",
+                    "L.comb_filter"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "notchDepth": {
+              "description": "Period notch depth at 4.43 MHz.",
+              "x-group": "2b. System I limits and period home TV",
+              "x-unit": "dB",
+              "x-specIds": [
+                "L.notch_depth"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": -32,
+                  "maximum": -15,
+                  "default": -20
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "dB"
+                },
+                "specIds": {
+                  "const": [
+                    "L.notch_depth"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "notchWidth": {
+              "description": "Period notch -3 dB width.",
+              "x-group": "2b. System I limits and period home TV",
+              "x-unit": "MHz",
+              "x-specIds": [
+                "L.notch_3_db_width"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 1.5,
+                  "maximum": 2.2,
+                  "default": 2.2
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "MHz"
+                },
+                "specIds": {
+                  "const": [
+                    "L.notch_3_db_width"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "phaseError": {
+              "description": "Decoder colour phase error.",
+              "x-group": "2b. System I limits and period home TV",
+              "x-unit": "degrees",
+              "x-specIds": [
+                "L.phase_error_saturation"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 30,
+                  "default": 0
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "degrees"
+                },
+                "specIds": {
+                  "const": [
+                    "L.phase_error_saturation"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "receiverPeaking": {
+              "description": "Receiver luma peaking: boost = 1 + K(1 - cos(180 deg x f / 3.1 MHz)).",
+              "x-group": "2b. System I limits and period home TV",
+              "x-unit": "peaking K",
+              "x-specIds": [
+                "L.tda8362_peaking",
+                "L.luma_peaking"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "L.luma_peaking 0.2 is a stand-in (gap 24)",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": -0.5,
+                  "maximum": 1,
+                  "default": 0
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "peaking K"
+                },
+                "specIds": {
+                  "const": [
+                    "L.tda8362_peaking",
+                    "L.luma_peaking"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "betterResample": {
+              "description": "Lanczos resample to the 576-line raster instead of a box.",
+              "x-group": "2b. System I limits and period home TV",
+              "x-unit": "bool",
+              "x-specIds": [
+                "G.luma_filter_template"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "Lanczos-4 is a stand-in for the Rec. 601 filter",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": [
+                    "G.luma_filter_template"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "tape": {
+              "description": "Light VHS playback layer (menus only).",
+              "x-group": "3. Tape (menus only)",
+              "x-unit": "bool",
+              "x-specIds": [],
+              "x-standIn": true,
+              "x-standInReason": "MolkeFKIC's light VHS layer is stylised, not the spec's VHS model (M4)",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": []
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "tapeJitter": {
+              "description": "Sideways line jitter.",
+              "x-group": "3. Tape (menus only)",
+              "x-unit": "576-line pixels",
+              "x-specIds": [
+                "N.timebase_jitter"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "N.timebase_jitter is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3,
+                  "default": 0.6
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "576-line pixels"
+                },
+                "specIds": {
+                  "const": [
+                    "N.timebase_jitter"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "headSwitching": {
+              "description": "Head-switching noise at the bottom lines.",
+              "x-group": "3. Tape (menus only)",
+              "x-unit": "strength (0-2)",
+              "x-specIds": [
+                "N.head_switch"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "N.head_switch is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2,
+                  "default": 1
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "strength (0-2)"
+                },
+                "specIds": {
+                  "const": [
+                    "N.head_switch"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "trackingBand": {
+              "description": "Drifting tracking band.",
+              "x-group": "3. Tape (menus only)",
+              "x-unit": "strength (0-2)",
+              "x-specIds": [
+                "N.tracking_noise_band"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "N.tracking_noise_band is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2,
+                  "default": 0.5
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "strength (0-2)"
+                },
+                "specIds": {
+                  "const": [
+                    "N.tracking_noise_band"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "tapeChromaNoise": {
+              "description": "Blotchy colour noise.",
+              "x-group": "3. Tape (menus only)",
+              "x-unit": "strength (0-2)",
+              "x-specIds": [
+                "N.chroma_bandwidth"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "N.chroma_bandwidth is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2,
+                  "default": 0.5
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "strength (0-2)"
+                },
+                "specIds": {
+                  "const": [
+                    "N.chroma_bandwidth"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "palVhs": {
+              "description": "The real PAL VHS signal path (needs tape and transmission on).",
+              "x-group": "3b. PAL VHS (menus only)",
+              "x-unit": "bool",
+              "x-specIds": [
+                "N.fm_luma_carrier",
+                "N.pre_de_emphasis"
+              ],
+              "x-standIn": false,
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "bool"
+                },
+                "specIds": {
+                  "const": [
+                    "N.fm_luma_carrier",
+                    "N.pre_de_emphasis"
+                  ]
+                },
+                "standIn": {
+                  "const": false
+                }
+              }
+            },
+            "vhsSpeed": {
+              "description": "Tape speed: SP 3.38 MHz brightness, LP 2.67 MHz.",
+              "x-group": "3b. PAL VHS (menus only)",
+              "x-unit": "enum",
+              "x-specIds": [
+                "N.luma_low_pass_colour_mode",
+                "N.luma_bandwidth_lp",
+                "N.tape_speed_writing_speed"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "N.luma_bandwidth_lp (LP) is a stand-in derived from NTSC",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "enum": [
+                    "SP",
+                    "LP"
+                  ],
+                  "default": "SP"
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "enum"
+                },
+                "specIds": {
+                  "const": [
+                    "N.luma_low_pass_colour_mode",
+                    "N.luma_bandwidth_lp",
+                    "N.tape_speed_writing_speed"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "vhsChromaBandwidth": {
+              "description": "VHS colour bandwidth, averaged with the line above.",
+              "x-group": "3b. PAL VHS (menus only)",
+              "x-unit": "MHz",
+              "x-specIds": [
+                "N.chroma_bandwidth"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "N.chroma_bandwidth is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0.2,
+                  "maximum": 1,
+                  "default": 0.4
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "MHz"
+                },
+                "specIds": {
+                  "const": [
+                    "N.chroma_bandwidth"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "vhsEmphasisHeadroom": {
+              "description": "How far the pre-emphasised brightness may pass white/black before the clip (x black-to-white).",
+              "x-group": "3b. PAL VHS (menus only)",
+              "x-unit": "x black-to-white",
+              "x-specIds": [
+                "N.pre_de_emphasis",
+                "N.white_dark_clip_after_emphasis"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "clip level unsourced (N.white_dark_clip_after_emphasis)",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0.5,
+                  "maximum": 4,
+                  "default": 2
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "x black-to-white"
+                },
+                "specIds": {
+                  "const": [
+                    "N.pre_de_emphasis",
+                    "N.white_dark_clip_after_emphasis"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "vhsSignalToNoise": {
+              "description": "Tape hiss: brightness S/N after the playback low-pass (70 = none).",
+              "x-group": "3b. PAL VHS (menus only)",
+              "x-unit": "dB",
+              "x-specIds": [
+                "N.luma_s_n_sp"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "N.luma_s_n_sp is a stand-in (LP value unknown)",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 30,
+                  "maximum": 70,
+                  "default": 41
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "dB"
+                },
+                "specIds": {
+                  "const": [
+                    "N.luma_s_n_sp"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "vhsChromaDelay": {
+              "description": "The VCR's colour delay, added to the TV's.",
+              "x-group": "3b. PAL VHS (menus only)",
+              "x-unit": "ns",
+              "x-specIds": [
+                "N.chroma_delay"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "N.chroma_delay is from NTSC software (ntsc-rs 279/349 ns)",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 900,
+                  "default": 280
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "ns"
+                },
+                "specIds": {
+                  "const": [
+                    "N.chroma_delay"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            },
+            "vhsDropouts": {
+              "description": "One-line dropouts a minute, filled from the line above.",
+              "x-group": "3b. PAL VHS (menus only)",
+              "x-unit": "per min",
+              "x-specIds": [
+                "N.dropouts"
+              ],
+              "x-standIn": true,
+              "x-standInReason": "N.dropouts rate is a stand-in",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 60,
+                  "default": 4
+                },
+                "override": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "unit": {
+                  "const": "per min"
+                },
+                "specIds": {
+                  "const": [
+                    "N.dropouts"
+                  ]
+                },
+                "standIn": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "unityPost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "components"
+      ],
+      "description": "The other Volume overrides in the Unity profile (Tonemapping, Color Adjustments, Color Lookup, Bloom...), written generically so the look is rebuilt 1 for 1. StudioCG may leave it out.",
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/component"
+          }
+        }
+      }
+    },
+    "lookLab": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The Look (LookProfile) settings that go with the profile.",
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "pixelSize": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "hardPixels": {
+          "type": "boolean"
+        },
+        "antiAliasing": {
+          "enum": [
+            "None",
+            "FXAA",
+            "SMAA"
+          ]
+        },
+        "msaa": {
+          "enum": [
+            "KeepProjectSetting",
+            "Off",
+            "X2",
+            "X4",
+            "X8"
+          ]
+        },
+        "useFog": {
+          "type": "boolean"
+        },
+        "fogMode": {
+          "enum": [
+            "Linear",
+            "Exponential",
+            "ExponentialSquared"
+          ]
+        },
+        "fogColor": {
+          "$ref": "#/$defs/colour"
+        },
+        "fogDensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.15
+        },
+        "fogStart": {
+          "type": "number"
+        },
+        "fogEnd": {
+          "type": "number"
+        },
+        "overrideAmbient": {
+          "type": "boolean"
+        },
+        "ambientColor": {
+          "$ref": "#/$defs/colour"
+        }
+      }
+    },
+    "tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metrics"
+      ],
+      "description": "How close Unity's measured picture must be to the look's target (measurement-checks.md). abs = |unity - target| <= abs; rel = |unity - target| <= rel x |target|; max = the metric itself <= max (for difference metrics such as Delta E).",
+      "properties": {
+        "basis": {
+          "type": "string"
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pctBelow16": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "yP05": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "yP10": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "yP25": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "yP50": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "yP95": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "labBlackL": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "labMedianL": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "labWhiteL": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "chromaDark": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "chromaMid": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "chromaBright": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "castShadowA": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "castShadowB": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "castMidA": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "castMidB": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "castHighA": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "castHighB": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "sharpness576": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "deltaE2000Mean": {
+              "$ref": "#/$defs/tolerance"
+            },
+            "deltaE2000P95": {
+              "$ref": "#/$defs/tolerance"
+            }
+          }
+        }
+      },
+      "default": {
+        "basis": "measurement-checks.md v1 default tolerances (stand-ins, 1 Dec 2026; tighten once both sides measure the same test clip)",
+        "metrics": {
+          "pctBelow16": {
+            "abs": 2
+          },
+          "yP05": {
+            "abs": 3
+          },
+          "yP10": {
+            "abs": 3
+          },
+          "yP25": {
+            "abs": 3
+          },
+          "yP50": {
+            "abs": 3
+          },
+          "yP95": {
+            "abs": 3
+          },
+          "labBlackL": {
+            "abs": 1.5
+          },
+          "labMedianL": {
+            "abs": 2
+          },
+          "labWhiteL": {
+            "abs": 2
+          },
+          "chromaDark": {
+            "abs": 2
+          },
+          "chromaMid": {
+            "abs": 2
+          },
+          "chromaBright": {
+            "abs": 2
+          },
+          "castShadowA": {
+            "abs": 1.5
+          },
+          "castShadowB": {
+            "abs": 1.5
+          },
+          "castMidA": {
+            "abs": 1.5
+          },
+          "castMidB": {
+            "abs": 1.5
+          },
+          "castHighA": {
+            "abs": 1.5
+          },
+          "castHighB": {
+            "abs": 1.5
+          },
+          "sharpness576": {
+            "rel": 0.05
+          },
+          "deltaE2000Mean": {
+            "max": 2.0
+          },
+          "deltaE2000P95": {
+            "max": 5.0
+          }
+        }
+      }
+    },
+    "measurements": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/metricSet"
+      },
+      "description": "Optional measured numbers, keyed by what was measured (e.g. \"target\", \"unity\", \"reference\"). Metric ids from measurement-checks.md."
+    }
+  },
+  "$defs": {
+    "colour": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "r",
+        "g",
+        "b"
+      ],
+      "properties": {
+        "r": {
+          "type": "number"
+        },
+        "g": {
+          "type": "number"
+        },
+        "b": {
+          "type": "number"
+        },
+        "a": {
+          "type": "number"
+        }
+      }
+    },
+    "tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "abs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rel": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "metricSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pctBelow16": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "yP05": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "yP10": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "yP25": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "yP50": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "yP95": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "labBlackL": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "labMedianL": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "labWhiteL": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "chromaDark": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "chromaMid": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "chromaBright": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "castShadowA": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "castShadowB": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "castMidA": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "castMidB": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "castHighA": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "castHighB": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sharpness576": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "deltaE2000Mean": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "deltaE2000P95": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "active",
+        "parameters"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Full C# type name, e.g. UnityEngine.Rendering.Universal.Tonemapping."
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/parameter"
+          }
+        },
+        "skipped": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Parameters Unity could not write (unsupported value type)."
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "override"
+      ],
+      "properties": {
+        "value": {
+          "description": "number, boolean, enum name, colour {r,g,b,a}, vector {x,y,z,w}, texture {assetPath,guid}, curve {keys,zeroValue,loop,range} or null"
+        },
+        "override": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

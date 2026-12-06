@@ -1,0 +1,158 @@
+{
+  "_readme": "Paint mode settings you can tweak. Numbers marked stand-in are not published for the real machine; see docs/caption-paint/hardware-spec-d8800-paintbox.md section 4.",
+  "brushSizes": [
+    3,
+    6,
+    12,
+    24,
+    40
+  ],
+  "_brushSizes": "Diameter of the five brush-size keys, in TV lines (stand-in: the brochure only says five sizes).",
+  "mousePressure": 0.85,
+  "_mousePressure": "Pressure used when drawing with a mouse instead of the pen (0 to 1).",
+  "pressureCurve": 1.6,
+  "_pressureCurve": "How hard you must press before paint goes solid. Higher = you have to press harder.",
+  "paintSpacing": 0.15,
+  "airbrushRate": 50,
+  "_airbrushRate": "Airbrush dabs per second while the pen is held still.",
+  "airbrushFlow": 0.08,
+  "washLuma": 0.25,
+  "_washLuma": "How much Wash changes brightness (0 = colour only, keeps all the detail).",
+  "chalkGrain": 0.6,
+  "textCapRatio": 0.94,
+  "_textCapRatio": "Capital height as a share of the HEIGHT value, measured off the video frames (0.93 to 0.95).",
+  "undoDepth": 50,
+  "nudgeBig": 10,
+  "fillTolerance": 12,
+  "_fillTolerance": "GRAPHICS fill / key out: how different a neighbouring pixel can be (brightness + colour, 0 to 255) and still count as the same area. Raise it to swallow soft or anti-aliased edges.",
+  "ghostPercent": 30,
+  "_ghostPercent": "ANIMATION ghost (onion skin) strength when the app starts, in percent (5 to 80). Screen only, never exported.",
+  "pots": [
+    "#010100",
+    "#272723",
+    "#4d4d48",
+    "#797975",
+    "#e406a2",
+    "#00ff11",
+    "#fefefa",
+    "#9b9e9b",
+    "#c5c6c1",
+    "#eceee9",
+    "#fefefe",
+    "#fefefa",
+    "#fefefa",
+    "#fefefa",
+    "#d5bb0f",
+    "#00b9c7",
+    "#00a50c",
+    "#d62dc4",
+    "#fefefa",
+    "#fefefa",
+    "#fefefa",
+    "#d41a07",
+    "#0010b7",
+    "#fff117",
+    "#00e6ff",
+    "#fefefa",
+    "#fefefa",
+    "#fefefa",
+    "#00d910",
+    "#ff39fe",
+    "#ff1f07",
+    "#0016f7",
+    "#fefefa",
+    "#fefefa",
+    "#fefefa"
+  ],
+  "_pots": "The 35 starting pots, sampled from a video frame of the real palette (7 across, 5 down). Two blank pots hold MolkeFKIC's brand pink and green.",
+  "_undoDepth": "How many steps undo (and redo) remember. Each step holds a copy of the picture (about 1.6 MB).",
+  "safeArea": {
+    "action": 90,
+    "title": 80
+  },
+  "_safeArea": "Safe-area guides, % of the picture width and height (screen only). Period practice: action safe 90 %, title safe 80 % (stand-in; EBU R95 later gave slightly tighter numbers).",
+  "presetPalettes": {
+    "Home Green": [
+      "#000000",
+      "#005500",
+      "#00AA55",
+      "#AA0055",
+      "#FFFF00",
+      "#FFFFAA",
+      "#FFAA00",
+      "#FFFFFF"
+    ],
+    "Late Night": [
+      "#000000",
+      "#000055",
+      "#5500AA",
+      "#AA00FF",
+      "#AAAAFF",
+      "#FFFF00",
+      "#FFAA00",
+      "#FFFFFF"
+    ],
+    "Dead Air": [
+      "#000000",
+      "#000055",
+      "#AA00FF",
+      "#FF0000",
+      "#FFFF00",
+      "#AAAAAA",
+      "#555555",
+      "#FFFFFF"
+    ],
+    "Appeal": [
+      "#000000",
+      "#000055",
+      "#FF0000",
+      "#AA0000",
+      "#FFFF00",
+      "#AAAAAA",
+      "#555555",
+      "#FFFFFF"
+    ],
+    "Champagne": [
+      "#000000",
+      "#5500AA",
+      "#AA00FF",
+      "#FFAA00",
+      "#FFFF55",
+      "#00AA55",
+      "#AAAAFF",
+      "#FFFFFF"
+    ]
+  },
+  "_presetPalettes": "The game's preset palettes (docs/caption-paint/hardware-spec-d8800-paintbox.md section 6). Fixed, like the standard pots.",
+  "canvasAreas": {
+    "full": {
+      "label": "Full frame 4:3",
+      "x": 0,
+      "y": 0,
+      "w": 720,
+      "h": 576
+    },
+    "wide": {
+      "label": "16:9 area",
+      "x": 0,
+      "y": 72,
+      "w": 720,
+      "h": 432
+    },
+    "square": {
+      "label": "Square (logo)",
+      "x": 90,
+      "y": 0,
+      "w": 540,
+      "h": 576
+    },
+    "lower": {
+      "label": "Lower third",
+      "x": 0,
+      "y": 384,
+      "w": 720,
+      "h": 192
+    }
+  },
+  "_canvasAreas": "Working areas inside the same 720 x 576 frame store (stored pixels; x and w even so colour pairs stay whole). The area outside is dimmed on screen and the PNG exports are cut to the area; the frame store itself never changes size."
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "look-file.schema.json",
+  "format": "unity-look-file",
+  "lookFileVersion": 1,
+  "specVersion": "0.1.0",
+  "name": "Example_Fitted_Studio",
+  "notes": "Example of a short look file as the TV Chain app might write one: only the settings it fitted. Anything left out stays at Unity's default with its override tick off.",
+  "createdBy": {
+    "app": "StudioCG TV Chain",
+    "version": "example",
+    "dateUtc": "2026-12-01T18:30:00Z"
+  },
+  "origin": {
+    "fittedFrom": "TVChainCaptures/2026-12-01_17-05-33_Pub"
+  },
+  "broadcast": {
+    "active": true,
+    "settings": {
+      "source": {
+        "value": "StudioVideo"
+      },
+      "cameraStageInput": {
+        "value": "SceneLight"
+      },
+      "kneePoint": {
+        "value": 0.88,
+        "unit": "fraction of white",
+        "specIds": [
+          "D.knee_point"
+        ],
+        "standIn": true
+      },
+      "kneeSlope": {
+        "value": 0.21
+      },
+      "whiteClip": {
+        "value": 1.03
+      },
+      "signalToNoise": {
+        "value": 62
+      },
+      "transmission": {
+        "value": true
+      },
+      "ycSeparation": {
+        "value": "PeriodNotch"
+      },
+      "notchDepth": {
+        "value": -20
+      },
+      "receiverPeaking": {
+        "value": 0.2,
+        "override": true
+      }
+    }
+  },
+  "tolerance": {
+    "basis": "example",
+    "metrics": {
+      "labMedianL": {
+        "abs": 1
+      },
+      "sharpness576": {
+        "rel": 0.05
+      },
+      "deltaE2000Mean": {
+        "max": 2
+      }
+    }
+  },
+  "measurements": {
+    "target": {
+      "source": "TV Chain render, example numbers",
+      "frames": 1,
+      "labMedianL": 20.1,
+      "pctBelow16": 12.5
+    }
+  }
+}

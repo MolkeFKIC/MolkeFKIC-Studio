@@ -1,0 +1,19 @@
+node_modules/
+dist/
+release/
+out/
+.vite/
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+build/ffmpeg/
+
+# never commit secrets or local settings (4 Dec 2026 scan)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.claude/settings.local.json

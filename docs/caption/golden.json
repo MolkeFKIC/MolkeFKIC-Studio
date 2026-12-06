@@ -1,0 +1,293 @@
+{
+ "note": "CAPTION golden outputs: bit-exact hashes. Re-record only for an owner-approved change to the caption machine (tools/caption-golden.ts).",
+ "recorded": "2026-12-05",
+ "cases": {
+  "template strap-box": {
+   "raster": "b568133be5a6daf7e52b1d4ae7d0fd2c",
+   "png100": "f17a9d9236e6b48a97ef12c12264ab7a",
+   "native75": "b0375757ba90a9e695522acb218d61e4"
+  },
+  "template strap-edged": {
+   "raster": "c817ccd55ae57f8ede403dd4d07d878b",
+   "png100": "2b8d42690385815349a6984235418d5b",
+   "native75": "4e1d64090a91ed3802f28ec934eeec2e"
+  },
+  "template strap-band": {
+   "raster": "06eea8164056308b9aec7d625440a492",
+   "png100": "509a0f054178e54958da25af17d14b49",
+   "native75": "c951e232fea6563a78074e6304250df7"
+  },
+  "template location": {
+   "raster": "1453f6b44143fc5c6d96ae952d4c2017",
+   "png100": "703270e0bccc19beb9b7cba38e125052",
+   "native75": "770a8316cfe09ed131d8a59c96bbad9e"
+  },
+  "template title": {
+   "raster": "7082504edc2a87251cb7a504a72a692d",
+   "png100": "f6a08647e59718f4a413ebe43e4b5977",
+   "native75": "2bb3c929c636afaf5ece59952c86d36b"
+  },
+  "template credits": {
+   "raster": "5dc9aeef3c0893f653dc8c1d1304fea8",
+   "png100": "4f9187224a749372009f0a192fbacbf9",
+   "native75": "c632f81710e2a0d2970f23f80153f16e",
+   "fields": 528,
+   "sampled": "4530f2f32a9d6f447c64907319a63ff0",
+   "layer": "b2872327defd1c2883fdc2d425e22b04",
+   "strip": "0b69350f5afb4c5ffdcc06455a1c1de5",
+   "live": "13f79bbe4cc3504c3ab035121ce1c19f",
+   "woven": "b6f46f0c0508e5f707f7d2e39dc5b602"
+  },
+  "template results": {
+   "raster": "cb0057ed9c473d5b6e80747851e60f45",
+   "png100": "a3a0ff2d1672c287c69740fe17923eb1",
+   "native75": "c7ed27b2573e2901a776795a4cbcbc70"
+  },
+  "template weather": {
+   "raster": "1b72f96e6db41562b72d081c673b5d6a",
+   "png100": "9042561b5b0d10f51ba5deec9ad593bf",
+   "native75": "6d4d0aff426c7619344ff15b1b654c6a"
+  },
+  "template ticker": {
+   "raster": "5d4d201466ce99c36f8b2537d0569a10",
+   "png100": "e38960d475286e56f22e97f641eca842",
+   "native75": "e98d2f303d5665a9ac02568b6eb937f8",
+   "fields": 770,
+   "sampled": "47fabbf4a3615def001afb373a19b560",
+   "layer": "dfefc29470861d7f7c65e9e6043f74bc",
+   "strip": "e1a49360bea45ef01423fad3b41fc1e5",
+   "live": "b2c0ab1aadd7ff76a913a286260a9175",
+   "woven": "632a260f85f4f010377d6a70b067fb04"
+  },
+  "template phone": {
+   "raster": "db7929dedfe6f72117b6714756c67ae4",
+   "png100": "b9338ab555caf8dded7b8ab4fbf5a3dd",
+   "native75": "7e06eb8f91aec1c6c9ca58bd6e712705"
+  },
+  "template closedown": {
+   "raster": "7e7776e4cbf0b8bc6207614e8340fa15",
+   "png100": "b5d253bb85cbc19911260cbc9cd00846",
+   "native75": "7333deeb2a27d6d6f696f4b95ebf1203"
+  },
+  "template election": {
+   "raster": "3b171b067e27d2869a45ebc9dc768090",
+   "png100": "aa1a3e77db6749aa962eb603160d5a9f",
+   "native75": "1457e1258ad8dbb138617ede9ec3c387"
+  },
+  "edge shadow dr": {
+   "raster": "5bd9fecf90194a9aa7fa0787a8aac260",
+   "png100": "7f3570746c2b9a641544e578cd421923",
+   "native75": "cb707bde4d4499c7837e0cf6e0cbae59"
+  },
+  "edge shadow d": {
+   "raster": "104d8eb808b2bfd455f598d258ac6dbe",
+   "png100": "0ef4b2eac2e7d9969d14799e9af0e24b",
+   "native75": "1d08b9ccefcaf95d614eb8e1f0439085"
+  },
+  "edge shadow dl": {
+   "raster": "ab9321a0d82dd317ede8f82653d7d3e0",
+   "png100": "136be5d774aa130c2bbd54cdd1b46af5",
+   "native75": "8335ed470ef994f601b88c4f1cc84537"
+  },
+  "edge shadow r": {
+   "raster": "5dcdd67137e6809f2ccb4531ec1f2605",
+   "png100": "7bc30039d481fc54007426907ece51f0",
+   "native75": "f6ff1d869124aa4c8286266c6e21ef40"
+  },
+  "edge shadow l": {
+   "raster": "2f51f36e59a416243ad284b7963f957c",
+   "png100": "49bc1f7f3584836a0a6b6bea20415e2f",
+   "native75": "f6f87e64ffd0ea3c8636d1aa7ff538a6"
+  },
+  "edge shadow ur": {
+   "raster": "0d263ee8625e055ac77cdf62daf0a75f",
+   "png100": "6e6a174b06d83e41df44e4306df14cf2",
+   "native75": "c8085ab295e3f3848d6788acc23b9f6d"
+  },
+  "edge shadow ul": {
+   "raster": "7831e6184f81d55e0890926ae7978d87",
+   "png100": "a8a626741f944b5a58d2d434c95413f1",
+   "native75": "8a959d92e6517d83b93c96e1cfb41911"
+  },
+  "edge drop dr": {
+   "raster": "150afe263093e2cd55e2943cbf7edadb",
+   "png100": "dfaa19309aac7d7f1946ae2d7509f40d",
+   "native75": "3448378dc48cdc7f25862061204fa93a"
+  },
+  "edge drop d": {
+   "raster": "d7d0a1ff071e3c0db154e8db1bbf65ff",
+   "png100": "08e97eac6c1872df58d07f85544249fe",
+   "native75": "240cd6676579c09b8a7ceaf064572f03"
+  },
+  "edge drop dl": {
+   "raster": "207f43a66225d9bab57f4ed2d61cc713",
+   "png100": "64d78ce91f61228ffebe23193a2654ff",
+   "native75": "a590294590c8c8fae5b1cdeaf65a66a0"
+  },
+  "edge drop r": {
+   "raster": "4f9da922dd42e8cddd8be0c2554b2ac2",
+   "png100": "329d2c49c2cc918bd567d8462312f38e",
+   "native75": "8bf9cb4cf1dae156611f1725fe8229e0"
+  },
+  "edge drop l": {
+   "raster": "964947a0597efe088afc6eed5b6698f0",
+   "png100": "e4031fa386589568d6c69895e43e7076",
+   "native75": "d81f96bd4838721a66e3a733abbc7f9e"
+  },
+  "edge drop ur": {
+   "raster": "8cf20741a9ec9003363ec7e464305746",
+   "png100": "08f95df76ed68cb69c84870cd33f04db",
+   "native75": "21e86e0bbf0d60bf90a9deeb4bd5e41e"
+  },
+  "edge drop ul": {
+   "raster": "aabb7a4302d6a325634cf5ae87fabee2",
+   "png100": "3fd44e1784332401e1400a253cde5632",
+   "native75": "a2689a4886b3b2f6148fa240cf187ad0"
+  },
+  "edge outline dr": {
+   "raster": "4978ac180e02d2e5dd028592d5827261",
+   "png100": "83e3b24c10850eaedf6bbb4a0643e045",
+   "native75": "dd2a5a5bc80a38a8d548c02936dabc96"
+  },
+  "edge see-through dr": {
+   "raster": "0ce4c13b8ec35482f310c13f7de989e0",
+   "png100": "288154db56f825d1f78dc493ab7bf469",
+   "native75": "bbbf171f70b4f509cbb4074f004cab27"
+  },
+  "logo compose": {
+   "raster": "9b6d42ea29b8db0cc375b9a2f0d99270",
+   "png100": "52b7f15a49b78dda4eb5640a181113f4",
+   "native75": "70952905ef29609175562e00dc7f53a5"
+  },
+  "zones boxes tabs key": {
+   "raster": "0398f404ba09b628ccaecb933f131d82",
+   "png100": "5126d1f1acef5578cbe082f6b86d6f29",
+   "native75": "61ac4912eeb904ee13a5aba34fffba0a"
+  },
+  "flash still": {
+   "raster": "d5476fecda5e662dcc2efa9bbed95161",
+   "png100": "29ea492c9fb0dc215a098dfb17e0342b",
+   "native75": "d7f57e3805d056222e0a0b41a6e4857d",
+   "fields": 100,
+   "sampled": "e949053998d6410ba1e7c7ebab599509",
+   "live": "53485dbb76f010c641f8db0c8c0485cb",
+   "woven": "29ea492c9fb0dc215a098dfb17e0342b"
+  },
+  "roll up blanking": {
+   "raster": "462fc199b3604ee172acc3474c1b83d6",
+   "png100": "81c3ea5f45280aee36e9a99898852a99",
+   "native75": "5385621f5a76e4c9b0073fb4a285c4b9",
+   "fields": 109,
+   "sampled": "3822d4028d730c84a1d135cb22b57ec2",
+   "layer": "2d57f9c6a201cbad0051f4eac0310d95",
+   "strip": "f9455795684acc5df45d58a15bfbd01a",
+   "live": "6b8c3c579f7a81867319d81762e6ed61",
+   "woven": "2c93a14bbd76af7030853bd8ebdfdd08"
+  },
+  "roll up safe": {
+   "raster": "462fc199b3604ee172acc3474c1b83d6",
+   "png100": "81c3ea5f45280aee36e9a99898852a99",
+   "native75": "5385621f5a76e4c9b0073fb4a285c4b9",
+   "fields": 93,
+   "sampled": "86c303f84496a2146e0fbda5aa996b33",
+   "layer": "2d57f9c6a201cbad0051f4eac0310d95",
+   "strip": "f9455795684acc5df45d58a15bfbd01a",
+   "live": "cb43fe1874f11bd65b97b79442681e1b",
+   "woven": "4db8b863bec49d23c1293a35674ce5dc"
+  },
+  "roll up custom": {
+   "raster": "462fc199b3604ee172acc3474c1b83d6",
+   "png100": "81c3ea5f45280aee36e9a99898852a99",
+   "native75": "5385621f5a76e4c9b0073fb4a285c4b9",
+   "fields": 68,
+   "sampled": "17b26d9151b0d4fab6591963e949fdf2",
+   "layer": "2d57f9c6a201cbad0051f4eac0310d95",
+   "strip": "f9455795684acc5df45d58a15bfbd01a",
+   "live": "47f92457f2effe93fd831dd27ac352cc",
+   "woven": "2188b5cfb45f933ec29e874509c20713"
+  },
+  "roll down blanking": {
+   "raster": "462fc199b3604ee172acc3474c1b83d6",
+   "png100": "81c3ea5f45280aee36e9a99898852a99",
+   "native75": "5385621f5a76e4c9b0073fb4a285c4b9",
+   "fields": 64,
+   "sampled": "635f380fb4b418bb9f8c24fc799e6885",
+   "layer": "2d57f9c6a201cbad0051f4eac0310d95",
+   "strip": "f9455795684acc5df45d58a15bfbd01a",
+   "live": "5912db31c92e3afd9e1628733807314b",
+   "woven": "f5c92382c4dd1220e45142e29c3f3984"
+  },
+  "roll down safe": {
+   "raster": "462fc199b3604ee172acc3474c1b83d6",
+   "png100": "81c3ea5f45280aee36e9a99898852a99",
+   "native75": "5385621f5a76e4c9b0073fb4a285c4b9",
+   "fields": 55,
+   "sampled": "e27bb53944954f86bf544288055f46dc",
+   "layer": "2d57f9c6a201cbad0051f4eac0310d95",
+   "strip": "f9455795684acc5df45d58a15bfbd01a",
+   "live": "2efdd4cd5ec939e7eb3bd6da9ac9e7f0",
+   "woven": "c84491e658b4015d751fcfc5b0f18d65"
+  },
+  "roll down custom": {
+   "raster": "462fc199b3604ee172acc3474c1b83d6",
+   "png100": "81c3ea5f45280aee36e9a99898852a99",
+   "native75": "5385621f5a76e4c9b0073fb4a285c4b9",
+   "fields": 40,
+   "sampled": "99e1bba70e3d1c34652feef2b83e048e",
+   "layer": "2d57f9c6a201cbad0051f4eac0310d95",
+   "strip": "f9455795684acc5df45d58a15bfbd01a",
+   "live": "ba1bf2da9d633370dd2b7b940e7de6eb",
+   "woven": "50ef792ac598534c876e7b506b70100c"
+  },
+  "crawl left": {
+   "raster": "7cfc8fee2eebc87e34331dc9dcfd0c03",
+   "png100": "c8f50a2dd4b0d4f74bf57308c0dae321",
+   "native75": "7ad35d3ba3f8689b42fe6e1cdf7a4a1b",
+   "fields": 134,
+   "sampled": "7e5e01317f08298fa280660bf65e4e87",
+   "layer": "11c3fe10dbafc33b133cbafd328337ef",
+   "strip": "d9ea15fd48c175c26e4827d53a61c45d",
+   "live": "644136f4c99c06c7a735c7b2e8e8b5de",
+   "woven": "0c104ef3ce81e8b98815ce3b477d6641"
+  },
+  "crawl right": {
+   "raster": "7cfc8fee2eebc87e34331dc9dcfd0c03",
+   "png100": "c8f50a2dd4b0d4f74bf57308c0dae321",
+   "native75": "7ad35d3ba3f8689b42fe6e1cdf7a4a1b",
+   "fields": 131,
+   "sampled": "482dbe29bbf88c5c40b597a266dba483",
+   "layer": "11c3fe10dbafc33b133cbafd328337ef",
+   "strip": "d9ea15fd48c175c26e4827d53a61c45d",
+   "live": "e2fe6c82e4906711ed57a7144d61b3a5",
+   "woven": "e6f4e85c090f4d7b8dc8af5dc19885d6"
+  },
+  "still key mix": {
+   "raster": "a8b6de44d66e062b306bd03e6b92cf76",
+   "png100": "26c5c1e442af9dfed5f85294d3b962a5",
+   "native75": "112f4992a55f2c4f9278b83077df724d",
+   "fields": 150,
+   "sampled": "de4ecc4347f732681d59aae640b12e8c",
+   "live": "5a384177f82b4b05ee0b6e6603b47a8c",
+   "woven": "26c5c1e442af9dfed5f85294d3b962a5"
+  },
+  "animation mode": {
+   "fields": 30,
+   "frames": "9c4eabed373f0cf98d05448ab7023ec4"
+  },
+  "layers: held WARNING over a roll": {
+   "fields": 92,
+   "parked": "ac2f051db66fdc3b2bb7226bac7d8ace",
+   "sampled": "92069c75a2240ac474ea619234bbb3f9"
+  },
+  "layers: crawl starting late, shifted text, box in front, key mix": {
+   "fields": 155,
+   "parked": "fecdb07920aa2533b08c5df22ff3b175",
+   "sampled": "d4fdbf20556017807677dd30c2ebc66a"
+  },
+  "layers: PAINT picture as a logo layer": {
+   "fields": 92,
+   "parked": "42f755e4598e195571f9a4f0e54bb4d0",
+   "sampled": "2970d99eb65a0a894ed369725f1118d5"
+  }
+ }
+}

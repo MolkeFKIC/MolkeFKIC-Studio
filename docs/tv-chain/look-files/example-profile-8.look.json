@@ -1,0 +1,632 @@
+{
+  "$schema": "look-file.schema.json",
+  "format": "unity-look-file",
+  "lookFileVersion": 1,
+  "specVersion": "0.1.0",
+  "name": "Profile_8_Broadcast_Studio",
+  "displayName": "Broadcast: Studio (Pub)",
+  "notes": "Hand-made example for the validator: Profile 8's Broadcast settings read from Profile_8_Broadcast_Studio.asset in the game project main (1 Dec 2026). Settings the asset predates (cameraStageInput, cameraExposure, whiteBalance, whiteBalanceK, cameraSaturation, cameraGamma, blackStretch, autoKnee, autoKneeMax, kneeMode, systemILimits, subcarrier25Hz, ycSeparation, notchDepth, notchWidth, phaseError, receiverPeaking, betterResample) are at their code defaults with override off, which is exactly what Unity sees. The other URP overrides (unityPost) are left out: export from Unity for the full look.",
+  "createdBy": {
+    "app": "hand-made",
+    "version": "example 1",
+    "dateUtc": "2026-12-01T18:30:00Z"
+  },
+  "origin": {
+    "unityProfile": "Assets/_Game/Looks/Profiles/Profile_8_Broadcast_Studio.asset",
+    "unityLook": "Assets/_Game/Looks/Look_8_Broadcast_Studio.asset",
+    "signedOff": true
+  },
+  "broadcast": {
+    "active": true,
+    "settings": {
+      "source": {
+        "value": "StudioVideo",
+        "override": true,
+        "unit": "enum",
+        "specIds": [],
+        "standIn": false
+      },
+      "cameraStageInput": {
+        "value": "Display",
+        "override": false,
+        "unit": "enum",
+        "specIds": [],
+        "standIn": false
+      },
+      "cameraExposure": {
+        "value": 0,
+        "override": false,
+        "unit": "stops",
+        "specIds": [
+          "A.key_illuminance",
+          "A.iris"
+        ],
+        "standIn": false
+      },
+      "whiteBalance": {
+        "value": false,
+        "override": false,
+        "unit": "bool",
+        "specIds": [
+          "A.camera_alignment_reference"
+        ],
+        "standIn": false
+      },
+      "whiteBalanceK": {
+        "value": 2950,
+        "override": false,
+        "unit": "K",
+        "specIds": [
+          "A.lamp_colour_temperature"
+        ],
+        "standIn": false
+      },
+      "cameraSaturation": {
+        "value": 1,
+        "override": false,
+        "unit": "gain",
+        "specIds": [
+          "D.saturation"
+        ],
+        "standIn": true
+      },
+      "cameraGamma": {
+        "value": 0.45,
+        "override": false,
+        "unit": "exponent",
+        "specIds": [
+          "D.gamma_generic_itv_rt"
+        ],
+        "standIn": false
+      },
+      "blackStretch": {
+        "value": 4.5,
+        "override": false,
+        "unit": "toe slope",
+        "specIds": [
+          "D.black_stretch_black_gamma"
+        ],
+        "standIn": false
+      },
+      "autoKnee": {
+        "value": false,
+        "override": false,
+        "unit": "bool",
+        "specIds": [
+          "D.auto_knee_range_1990s_ccd"
+        ],
+        "standIn": false
+      },
+      "autoKneeMax": {
+        "value": 6,
+        "override": false,
+        "unit": "x white",
+        "specIds": [
+          "D.auto_knee_range_1990s_ccd"
+        ],
+        "standIn": false
+      },
+      "kneePoint": {
+        "value": 0.88,
+        "override": true,
+        "unit": "fraction of white",
+        "specIds": [
+          "D.knee_point"
+        ],
+        "standIn": true
+      },
+      "kneeSlope": {
+        "value": 0.4,
+        "override": true,
+        "unit": "slope",
+        "specIds": [
+          "D.knee_slope"
+        ],
+        "standIn": true
+      },
+      "whiteClip": {
+        "value": 1,
+        "override": true,
+        "unit": "fraction of white",
+        "specIds": [
+          "D.white_clip"
+        ],
+        "standIn": true
+      },
+      "kneeMode": {
+        "value": "PerChannel",
+        "override": false,
+        "unit": "enum",
+        "specIds": [
+          "D.knee_point"
+        ],
+        "standIn": true
+      },
+      "shadowSaturation": {
+        "value": 0.85,
+        "override": true,
+        "unit": "gain",
+        "specIds": [],
+        "standIn": true
+      },
+      "highlightSaturation": {
+        "value": 1.1,
+        "override": true,
+        "unit": "gain",
+        "specIds": [],
+        "standIn": true
+      },
+      "detail": {
+        "value": 0.6,
+        "override": true,
+        "unit": "gain",
+        "specIds": [
+          "D.horizontal_detail_peaking",
+          "D.detail_level_bbc_vs_factory"
+        ],
+        "standIn": true
+      },
+      "detailWidth": {
+        "value": 1,
+        "override": true,
+        "unit": "576-line pixels",
+        "specIds": [
+          "D.detail_band_reference_emi_2001"
+        ],
+        "standIn": true
+      },
+      "detailCoring": {
+        "value": 0.02,
+        "override": true,
+        "unit": "fraction of white",
+        "specIds": [],
+        "standIn": true
+      },
+      "detailLimit": {
+        "value": 0.12,
+        "override": true,
+        "unit": "fraction of white",
+        "specIds": [],
+        "standIn": true
+      },
+      "tubeLag": {
+        "value": 0,
+        "override": true,
+        "unit": "feedback (0-1)",
+        "specIds": [
+          "C.tube_lag_biased",
+          "C.tube_decay_lag_no_bias_light_low_key_xq1020"
+        ],
+        "standIn": true
+      },
+      "ccdSmear": {
+        "value": 0,
+        "override": true,
+        "unit": "strength (0-1)",
+        "specIds": [
+          "C.ccd_smear"
+        ],
+        "standIn": true
+      },
+      "signalToNoise": {
+        "value": 60,
+        "override": true,
+        "unit": "dB",
+        "specIds": [
+          "C.ccd_s_n",
+          "C.tube_s_n_late_studio"
+        ],
+        "standIn": true
+      },
+      "fieldRate50": {
+        "value": false,
+        "override": true,
+        "unit": "bool",
+        "specIds": [
+          "conv.video_fields"
+        ],
+        "standIn": false
+      },
+      "filmShoulder": {
+        "value": 0.6,
+        "override": true,
+        "unit": "fraction of white",
+        "specIds": [
+          "E.negative_gamma_characteristic_slope",
+          "F.contrast_compression"
+        ],
+        "standIn": true
+      },
+      "filmWhite": {
+        "value": 0.88,
+        "override": true,
+        "unit": "fraction of white",
+        "specIds": [
+          "F.print_densities_for_tv_print_path"
+        ],
+        "standIn": true
+      },
+      "grain": {
+        "value": 0,
+        "override": true,
+        "unit": "strength (0-1)",
+        "specIds": [
+          "E.grain_7248"
+        ],
+        "standIn": true
+      },
+      "grainSize": {
+        "value": 1.2,
+        "override": true,
+        "unit": "576-line pixels",
+        "specIds": [
+          "E.grain_7248"
+        ],
+        "standIn": true
+      },
+      "gateWeave": {
+        "value": 0,
+        "override": true,
+        "unit": "576-line pixels",
+        "specIds": [
+          "E.gate_weave_small_screens"
+        ],
+        "standIn": true
+      },
+      "halation": {
+        "value": 0,
+        "override": true,
+        "unit": "strength (0-1)",
+        "specIds": [
+          "E.halation"
+        ],
+        "standIn": true
+      },
+      "filmCadence25": {
+        "value": false,
+        "override": true,
+        "unit": "bool",
+        "specIds": [
+          "E.frame_rate_cadence",
+          "conv.film_frames"
+        ],
+        "standIn": false
+      },
+      "transmission": {
+        "value": true,
+        "override": true,
+        "unit": "bool",
+        "specIds": [
+          "H.composite_signal"
+        ],
+        "standIn": false
+      },
+      "lines": {
+        "value": 576,
+        "override": true,
+        "unit": "lines",
+        "specIds": [
+          "H.field_timing"
+        ],
+        "standIn": false
+      },
+      "chromaBandwidth": {
+        "value": 1.3,
+        "override": true,
+        "unit": "MHz",
+        "specIds": [
+          "H.u_v_low_pass"
+        ],
+        "standIn": true
+      },
+      "compositeDecode": {
+        "value": false,
+        "override": true,
+        "unit": "bool",
+        "specIds": [
+          "H.composite_signal",
+          "L.y_c_separation"
+        ],
+        "standIn": false
+      },
+      "combFilter": {
+        "value": true,
+        "override": true,
+        "unit": "bool",
+        "specIds": [
+          "L.comb_filter"
+        ],
+        "standIn": true
+      },
+      "palDelayLine": {
+        "value": true,
+        "override": true,
+        "unit": "bool",
+        "specIds": [
+          "L.pal_decoder"
+        ],
+        "standIn": false
+      },
+      "chromaDelay": {
+        "value": 40,
+        "override": true,
+        "unit": "ns",
+        "specIds": [
+          "H.luma_chroma_timing_error",
+          "L.delay_line_non_delayed_path"
+        ],
+        "standIn": false
+      },
+      "legalise": {
+        "value": true,
+        "override": true,
+        "unit": "bool",
+        "specIds": [
+          "H.legaliser"
+        ],
+        "standIn": true
+      },
+      "rfNoise": {
+        "value": 0,
+        "override": true,
+        "unit": "strength (0-1)",
+        "specIds": [
+          "K.thermal_noise_snow"
+        ],
+        "standIn": true
+      },
+      "systemILimits": {
+        "value": false,
+        "override": false,
+        "unit": "bool",
+        "specIds": [
+          "H.video_bandwidth"
+        ],
+        "standIn": true
+      },
+      "subcarrier25Hz": {
+        "value": false,
+        "override": false,
+        "unit": "bool",
+        "specIds": [
+          "H.subcarrier_fsc"
+        ],
+        "standIn": false
+      },
+      "ycSeparation": {
+        "value": "FromCombTick",
+        "override": false,
+        "unit": "enum",
+        "specIds": [
+          "L.y_c_separation",
+          "L.comb_filter"
+        ],
+        "standIn": true
+      },
+      "notchDepth": {
+        "value": -20,
+        "override": false,
+        "unit": "dB",
+        "specIds": [
+          "L.notch_depth"
+        ],
+        "standIn": false
+      },
+      "notchWidth": {
+        "value": 2.2,
+        "override": false,
+        "unit": "MHz",
+        "specIds": [
+          "L.notch_3_db_width"
+        ],
+        "standIn": false
+      },
+      "phaseError": {
+        "value": 0,
+        "override": false,
+        "unit": "degrees",
+        "specIds": [
+          "L.phase_error_saturation"
+        ],
+        "standIn": false
+      },
+      "receiverPeaking": {
+        "value": 0,
+        "override": false,
+        "unit": "peaking K",
+        "specIds": [
+          "L.tda8362_peaking",
+          "L.luma_peaking"
+        ],
+        "standIn": true
+      },
+      "betterResample": {
+        "value": false,
+        "override": false,
+        "unit": "bool",
+        "specIds": [
+          "G.luma_filter_template"
+        ],
+        "standIn": true
+      },
+      "tape": {
+        "value": false,
+        "override": true,
+        "unit": "bool",
+        "specIds": [],
+        "standIn": true
+      },
+      "tapeJitter": {
+        "value": 0.6,
+        "override": true,
+        "unit": "576-line pixels",
+        "specIds": [
+          "N.timebase_jitter"
+        ],
+        "standIn": true
+      },
+      "headSwitching": {
+        "value": 1,
+        "override": true,
+        "unit": "strength (0-2)",
+        "specIds": [
+          "N.head_switch"
+        ],
+        "standIn": true
+      },
+      "trackingBand": {
+        "value": 0.5,
+        "override": true,
+        "unit": "strength (0-2)",
+        "specIds": [
+          "N.tracking_noise_band"
+        ],
+        "standIn": true
+      },
+      "tapeChromaNoise": {
+        "value": 0.5,
+        "override": true,
+        "unit": "strength (0-2)",
+        "specIds": [
+          "N.chroma_bandwidth"
+        ],
+        "standIn": true
+      },
+      "palVhs": {
+        "value": false,
+        "override": false,
+        "unit": "bool",
+        "specIds": [
+          "N.fm_luma_carrier",
+          "N.pre_de_emphasis"
+        ],
+        "standIn": false
+      },
+      "vhsSpeed": {
+        "value": "SP",
+        "override": false,
+        "unit": "enum",
+        "specIds": [
+          "N.luma_low_pass_colour_mode",
+          "N.luma_bandwidth_lp",
+          "N.tape_speed_writing_speed"
+        ],
+        "standIn": true
+      },
+      "vhsChromaBandwidth": {
+        "value": 0.4,
+        "override": false,
+        "unit": "MHz",
+        "specIds": [
+          "N.chroma_bandwidth"
+        ],
+        "standIn": true
+      },
+      "vhsEmphasisHeadroom": {
+        "value": 2,
+        "override": false,
+        "unit": "x black-to-white",
+        "specIds": [
+          "N.pre_de_emphasis",
+          "N.white_dark_clip_after_emphasis"
+        ],
+        "standIn": true
+      },
+      "vhsSignalToNoise": {
+        "value": 41,
+        "override": false,
+        "unit": "dB",
+        "specIds": [
+          "N.luma_s_n_sp"
+        ],
+        "standIn": true
+      },
+      "vhsChromaDelay": {
+        "value": 280,
+        "override": false,
+        "unit": "ns",
+        "specIds": [
+          "N.chroma_delay"
+        ],
+        "standIn": true
+      },
+      "vhsDropouts": {
+        "value": 4,
+        "override": false,
+        "unit": "per min",
+        "specIds": [
+          "N.dropouts"
+        ],
+        "standIn": true
+      }
+    }
+  },
+  "tolerance": {
+    "basis": "measurement-checks.md v1 default tolerances (stand-ins, 1 Dec 2026; tighten once both sides measure the same test clip)",
+    "metrics": {
+      "pctBelow16": {
+        "abs": 2
+      },
+      "yP05": {
+        "abs": 3
+      },
+      "yP10": {
+        "abs": 3
+      },
+      "yP25": {
+        "abs": 3
+      },
+      "yP50": {
+        "abs": 3
+      },
+      "yP95": {
+        "abs": 3
+      },
+      "labBlackL": {
+        "abs": 1.5
+      },
+      "labMedianL": {
+        "abs": 2
+      },
+      "labWhiteL": {
+        "abs": 2
+      },
+      "chromaDark": {
+        "abs": 2
+      },
+      "chromaMid": {
+        "abs": 2
+      },
+      "chromaBright": {
+        "abs": 2
+      },
+      "castShadowA": {
+        "abs": 1.5
+      },
+      "castShadowB": {
+        "abs": 1.5
+      },
+      "castMidA": {
+        "abs": 1.5
+      },
+      "castMidB": {
+        "abs": 1.5
+      },
+      "castHighA": {
+        "abs": 1.5
+      },
+      "castHighB": {
+        "abs": 1.5
+      },
+      "sharpness576": {
+        "rel": 0.05
+      },
+      "deltaE2000Mean": {
+        "max": 2.0
+      },
+      "deltaE2000P95": {
+        "max": 5.0
+      }
+    }
+  }
+}

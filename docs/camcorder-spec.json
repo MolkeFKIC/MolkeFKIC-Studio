@@ -1,0 +1,899 @@
+{
+ "schema": "molkefkic-camcorder-spec",
+ "version": 1,
+ "updated": "2026-12-03",
+ "about": "Numbers for the CAMCORDER tab (1985-1995 home video cameras). ADDITIVE ONLY: it reads the TV Chain research table (docs/tv-chain-spec.json) and never changes it; the TV Chain's outputs stay exactly as they are (npm run test:golden). Generic camcorder styles only, no brand names in the app.",
+ "precedence": [
+  "owner_period_document: period original documents MolkeFKIC supplies",
+  "claude_research: the research report and Claude's findings",
+  "google_note: leads only, never used as a value alone",
+  "stand_in: no source found; a documented stand-in, labelled in the app and the Run Log"
+ ],
+ "sources": {
+  "sencore-tt189": {
+   "title": "Sencore Tech Tip 189, Comparison of VCR Formats (FM carrier table; NTSC resolution figures)",
+   "url": "https://xdevs.com/doc/Sencore/Sencore_Tech_Tips/TT189p%20-%20Comparison%20Of%20VCR%20Formats.pdf",
+   "route": "claude_research",
+   "year": 1990
+  },
+  "canon-a1": {
+   "title": "Canon Camera Museum: Canon A1 8mm video camcorder (PAL, June 1989), specifications",
+   "url": "https://global.canon/en/c-museum/product/8mmvc323.html",
+   "route": "claude_research",
+   "year": 1989
+  },
+  "pana-pk958": {
+   "title": "Panasonic PK-958 colour video camera service manual (VRD-8403-513, 1984): Newvicon single tube, viewfinder display, titler",
+   "url": "https://archive.org/stream/manual_PK958_SM_PANASONIC/PK958_SM_PANASONIC_djvu.txt",
+   "route": "claude_research",
+   "year": 1984
+  },
+  "sony-tr311-sm": {
+   "title": "Sony CCD-TR311 family service manual (Video8/Hi8 palmcorders; 1999 revision, outside the window: features and lux only as leads)",
+   "url": "https://manualmachine.com/sony/ccdtr311/5057927-service-manual",
+   "route": "claude_research",
+   "year": 1999
+  },
+  "sony-d8mm": {
+   "title": "Sony D8MM-01 training manual, New Camcorder Features (8mm 240 lines, Hi8 400 lines)",
+   "url": "https://www.manualslib.com/manual/2599016/Sony-D8mm-01.html?page=5",
+   "route": "claude_research",
+   "year": 1998
+  },
+  "sony-vx3": {
+   "title": "Sony CCD-VX3 operation manual, p. 93: Hi8 luminance carriers 5.7-7.7 MHz, more than 400 lines",
+   "url": "https://www.manualowl.com/m/Sony/CCD-VX3/Manual/480228?page=93",
+   "route": "claude_research",
+   "year": 1993
+  },
+  "wilt-dv": {
+   "title": "Adam J. Wilt, The DV, DVCAM and DVCPRO formats (technical summary of the IEC 61834 DV format)",
+   "url": "https://www.adamwilt.com/DV-tech.html",
+   "route": "claude_research",
+   "year": 1998
+  },
+  "wiki-hi8": {
+   "title": "Wikipedia, Hi8 / 8 mm video format (carriers, AFM, PAL)",
+   "url": "https://en.wikipedia.org/wiki/Hi8",
+   "route": "google_note",
+   "year": 2025
+  },
+  "wiki-svhs": {
+   "title": "Wikipedia, S-VHS (carriers, 400 lines, chroma limited to 0.4 MHz)",
+   "url": "https://en.wikipedia.org/wiki/S-VHS",
+   "route": "google_note",
+   "year": 2025
+  },
+  "tvchain": {
+   "title": "StudioCG TV Chain research table (docs/tv-chain-spec.json), stage N home VHS rows",
+   "url": "docs/tv-chain-spec.json",
+   "route": "claude_research",
+   "year": 2026
+  },
+  "vm-camsound": {
+   "title": "Videomaker, Camcorder Sounds: Understanding What Your Audio Goes Through (1995): built-in mono or stereo mike, AGC on all consumer camcorders, motor noise, VHS hi-fi on many VHS and all S-VHS camcorders, 8mm AFM",
+   "url": "https://www.videomaker.com/article/f6/1776-camcorder-sounds-understanding-what-your-audio-goes-through/",
+   "route": "claude_research",
+   "year": 1995
+  },
+  "vm-tracks": {
+   "title": "Videomaker, Sound Reasoning: Audio Tracks and Editing (Mike Wilhelm, May 1995): VHS linear 50 Hz to 11 kHz at best, AFM stereo compatible with AFM mono, PCM only on higher Hi8",
+   "url": "https://www.videomaker.com/article/c4/1762-sound-reasoning-audio-tracks-and-editing/",
+   "route": "claude_research",
+   "year": 1995
+  },
+  "wiki-grc1": {
+   "title": "Wikipedia, JVC GR-C1 (March 1984, first VHS-C camcorder, 1/2 inch Saticon tube, 20-minute cassette)",
+   "url": "https://en.wikipedia.org/wiki/JVC_GR-C1",
+   "route": "claude_research",
+   "year": 1984
+  },
+  "rm-nvm5": {
+   "title": "Radiomuseum, Panasonic NV-M5 (1986-88): full-size VHS camcorder, 1/2 inch CCD, 0.9 kg",
+   "url": "https://radiomuseum.org/r/panasonic_nv_m5.html",
+   "route": "claude_research",
+   "year": 1986
+  },
+  "rm-nvs5": {
+   "title": "Radiomuseum, Panasonic NV-S5E palmcorder (1991): VHS-C, 1/3 inch CCD 320,000 pixels, 3 lux, 8x zoom f/1.4 6-48 mm, 2/3 inch viewfinder, titler with 4 styles and 8 colours, 0.7 kg",
+   "url": "https://radiomuseum.org/r/panasonic_palmcorder_vhs_c_movie_camera_nv_s5e.html",
+   "route": "claude_research",
+   "year": 1991
+  },
+  "beeching85": {
+   "title": "Steve Beeching, Domestic Videocassette Recorders: a servicing guide, 2nd edition (Newnes, 1985). p.6 clear leaders and end sensors; p.7 VHS track layout; p.26 the squelch \"blanks the video signal for a few seconds after the play button has been selected\"",
+   "url": "https://worldradiohistory.com/BOOKSHELF-ARH/Servicing/Domestic-Videocassette-Recorders-Steve-Beeching.pdf",
+   "route": "claude_research",
+   "year": 1985
+  },
+  "vcrfaq-trick": {
+   "title": "Sam Goldwasser, Notes on the Troubleshooting and Repair of VCRs (sci.electronics.repair FAQ), sections 12.6-12.7: a 2-head VCR cannot give a noise-free still on SP or LP; special effects show noise bars over about 50 % of the picture on SP; 4-head machines have a V-Lock adjustment set in pause",
+   "url": "https://www.repairfaq.org/REPAIR/F_vcrfaq5.html",
+   "route": "claude_research",
+   "year": 1997
+  },
+  "mbm-servo": {
+   "title": "Magnetbandmuseum, Servo Systems: \"Wherever you cross tracks, you get a Noise Bar in the picture\"; consumer heads can just about stay on a track in still",
+   "url": "http://www.magnetbandmuseum.info/servo-systems.html",
+   "route": "claude_research",
+   "year": null
+  },
+  "goodman83": {
+   "title": "Robert L. Goodman, Maintaining and Repairing Videocassette Recorders (TAB, 1983): picture search at nine times normal speed, forward or reverse (read from a summary of the scan, page unverified)",
+   "url": "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-General/Maintaining-&-Repairing-Videocassete-Recorders-Goodman-1983.pdf",
+   "route": "claude_research",
+   "year": 1983
+  }
+ },
+ "params": [
+  {
+   "id": "CAM.fm_carriers",
+   "stage": "CAM",
+   "parameter": "Luminance FM carriers (sync tip / peak white) by format",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "MHz",
+   "values": {
+    "vhs": [
+     3.8,
+     4.8
+    ],
+    "svhs": [
+     5.4,
+     7.0
+    ],
+    "video8": [
+     4.2,
+     5.4
+    ],
+    "hi8": [
+     5.7,
+     7.7
+    ],
+    "vhs_sencore_ntsc": [
+     3.4,
+     4.4
+    ]
+   },
+   "equation": null,
+   "sources": [
+    "sencore-tt189",
+    "wiki-svhs",
+    "wiki-hi8",
+    "sony-vx3",
+    "tvchain"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "stand_in_reason": null,
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.luma_bandwidth",
+   "stage": "CAM",
+   "parameter": "Playback luminance bandwidth by format (-3 dB of the recorder low-pass)",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "MHz",
+   "values": {
+    "vhs": 3.38,
+    "svhs": 4.8,
+    "video8": 3.74,
+    "hi8": 5.07,
+    "order": 6,
+    "tvl_vhs": 240,
+    "tvl_video8": 240,
+    "tvl_svhs": 400,
+    "tvl_hi8": 400,
+    "tvl_per_mhz_pal": 78
+   },
+   "equation": null,
+   "sources": [
+    "tvchain",
+    "sencore-tt189",
+    "sony-d8mm",
+    "wiki-svhs"
+   ],
+   "confidence": "M",
+   "stand_in": false,
+   "stand_in_reason": null,
+   "derived": true,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.luma_snr",
+   "stage": "CAM",
+   "parameter": "Playback luminance S/N by format",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "dB",
+   "values": {
+    "vhs": 41,
+    "svhs": 45,
+    "video8": 42.6,
+    "hi8": 47
+   },
+   "equation": null,
+   "sources": [
+    "tvchain",
+    "sencore-tt189"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "only VHS has a measured figure (TV Chain N.luma_s_n_sp, 41 dB); the others scale it by 20 log of the FM deviation ratio (1.6, 1.2, 2.0 MHz against VHS 1.0), so the ranking follows the carriers",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.lp_penalty",
+   "stage": "CAM",
+   "parameter": "Long-play (LP) luminance loss",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "snr_db": 3,
+    "bandwidth_factor": 0.79
+   },
+   "equation": null,
+   "sources": [
+    "tvchain"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "TV Chain look e's VHS LP numbers (N.luma_bandwidth_lp / SP) reused for every analogue camcorder format",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.colour_under",
+   "stage": "CAM",
+   "parameter": "Colour-under carrier by format",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "kHz",
+   "values": {
+    "vhs": 626.953,
+    "video8_ntsc": 743,
+    "video8_pal": 732.4
+   },
+   "equation": null,
+   "sources": [
+    "tvchain",
+    "sencore-tt189"
+   ],
+   "confidence": "M",
+   "stand_in": false,
+   "stand_in_reason": null,
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.chroma_bandwidth",
+   "stage": "CAM",
+   "parameter": "Colour-under chroma bandwidth (all analogue camcorder formats)",
+   "value": 0.4,
+   "min": null,
+   "max": null,
+   "unit": "MHz",
+   "values": {},
+   "equation": null,
+   "sources": [
+    "tvchain",
+    "wiki-svhs"
+   ],
+   "confidence": "M",
+   "stand_in": false,
+   "stand_in_reason": null,
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.dv",
+   "stage": "CAM",
+   "parameter": "DV (1995): sampling, rate and compression",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "width": 720,
+    "height": 576,
+    "sampling": "4:2:0",
+    "mbps": 25,
+    "ratio": 5,
+    "block": 8,
+    "bits": 8,
+    "from": 1995
+   },
+   "equation": null,
+   "sources": [
+    "wilt-dv"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "stand_in_reason": null,
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.dv_quantiser",
+   "stage": "CAM",
+   "parameter": "DV picture quantiser (base step and frequency slope of the 8 x 8 DCT)",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "of white",
+   "values": {
+    "step": 0.012,
+    "slope": 0.55
+   },
+   "equation": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "DV's quantiser tables are adaptive per macroblock to hold 25 Mbit/s; a fixed step tuned by eye to a visible but mild loss on fine detail stands in",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.tape",
+   "stage": "CAM",
+   "parameter": "Tape speeds and cassette lengths used for the remaining-tape display",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "video8_sp_mm_s": 20.051,
+    "video8_lp_mm_s": 10.026,
+    "video8_p5_90_sp_min": 90,
+    "vhs_sp_mm_s": 23.39,
+    "vhsc_ec30_sp_min": 30,
+    "dv_mini_sp_min": 60
+   },
+   "equation": null,
+   "sources": [
+    "canon-a1",
+    "tvchain",
+    "wilt-dv"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "stand_in_reason": "VHS-C EC-30 and the 60-minute mini DV cassette are common lengths, not from a period sheet in the sources",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.tube_camera",
+   "stage": "CAM",
+   "parameter": "1984-85 single-tube colour camera (Newvicon, stripe filter)",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "tube_in": 0.667,
+    "tvl": 300,
+    "snr_db": 45,
+    "min_lux": 7,
+    "f_number": 1.4,
+    "zoom": 8,
+    "focal_mm": [
+     11,
+     88
+    ],
+    "evf_in": 1.0,
+    "titler_colours": 4,
+    "titler_pages": 8,
+    "recommended_lux": 900
+   },
+   "equation": null,
+   "sources": [
+    "pana-pk958"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "stand_in_reason": null,
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.ccd_hi8_1989",
+   "stage": "CAM",
+   "parameter": "1989 8mm camcorder (1/2 inch CCD)",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "ccd_in": 0.5,
+    "pixels_total": 420000,
+    "pixels_effective": 400000,
+    "zoom": 10,
+    "focal_mm": [
+     8,
+     80
+    ],
+    "min_lux": 25,
+    "evf_in": 0.7,
+    "sp_mm_s": 20.051
+   },
+   "equation": null,
+   "sources": [
+    "canon-a1"
+   ],
+   "confidence": "H",
+   "stand_in": false,
+   "stand_in_reason": null,
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.ccd_consumer_snr",
+   "stage": "CAM",
+   "parameter": "Consumer camera head S/N (CCD camcorders)",
+   "value": 46,
+   "min": null,
+   "max": null,
+   "unit": "dB",
+   "values": {},
+   "equation": null,
+   "sources": [
+    "pana-pk958"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "no camcorder CCD S/N in the sources; the 1984 tube camera's 45 dB plus 1 dB",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.agc_max",
+   "stage": "CAM",
+   "parameter": "Most gain the camera's AGC adds in low light",
+   "value": 18,
+   "min": null,
+   "max": null,
+   "unit": "dB",
+   "values": {
+    "step_db": 6
+   },
+   "equation": null,
+   "sources": [
+    "tvchain"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "the broadcast camera's +18 dB (C.ccd_gain) used for consumer AGC; camcorder sheets give minimum lux, not the gain",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.full_video_factor",
+   "stage": "CAM",
+   "parameter": "Light for full video with the iris open and no gain, as a multiple of the minimum illumination",
+   "value": 16,
+   "min": null,
+   "max": null,
+   "unit": "x min lux",
+   "values": {},
+   "equation": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "minimum illumination is quoted with full AGC (+18 dB = x8) at about half video: 8 x 2 = 16",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.single_chip",
+   "stage": "CAM",
+   "parameter": "Single-chip colour: chroma resolution against luma (complementary mosaic, 2 x 2 colour cell)",
+   "value": 0.5,
+   "min": null,
+   "max": null,
+   "unit": "of luma",
+   "values": {
+    "false_colour": 0.35
+   },
+   "equation": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "the Cy/Ye/Mg/G cell repeats every 2 photosites, so colour is sampled at half the pitch; the false-colour level on fine detail is a stand-in",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.ae",
+   "stage": "CAM",
+   "parameter": "Auto exposure: servo time constant, target average, backlight compensation",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "tau_s": 0.45,
+    "target": 0.18,
+    "blc_ev": 1.0,
+    "iris_stops": 8
+   },
+   "equation": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "no period servo data; read from home video footage behaviour (settles in about a second)",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.awb",
+   "stage": "CAM",
+   "parameter": "Auto white balance: time constant, share corrected, range",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "tau_s": 1.2,
+    "share": 0.85,
+    "k_min": 2800,
+    "k_max": 7500,
+    "indoor_k": 3200,
+    "outdoor_k": 5600
+   },
+   "equation": null,
+   "sources": [
+    "pana-pk958"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "indoor/outdoor settings are the 1984 camera's two-step switch; speed, share and range are stand-ins",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.af_hunt",
+   "stage": "CAM",
+   "parameter": "Auto focus hunting: length and swing",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "ir_s": 0.6,
+    "ttl_s": 1.4,
+    "cycles": 2.5,
+    "max_blur": 3.5,
+    "lowlight_extra": 1.5
+   },
+   "equation": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "no period AF data; infrared active AF (1980s) settles faster than through-the-lens contrast AF, which hunts most in low light",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.shake",
+   "stage": "CAM",
+   "parameter": "Handheld shake amplitude (fraction of picture height) by body",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "shoulder": 0.006,
+    "compact": 0.012,
+    "palm": 0.016,
+    "eis_keep": 0.2,
+    "eis_zoom": 1.1
+   },
+   "equation": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "no period data; a shoulder camera sways slowly, a palmcorder jitters; electronic stabilisers crop in about 10 % and leave a fifth of the shake",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.osd_dot",
+   "stage": "CAM",
+   "parameter": "Character generator dot size on the 720 x 576 grid at scale 1",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "samples": 2,
+    "lines": 2
+   },
+   "equation": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "consumer titler ROM fonts are about 5 x 7 dots; two samples by two lines keeps each dot in both fields",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.evf",
+   "stage": "CAM",
+   "parameter": "Viewfinder screens",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "mono_crt_tvl": 250,
+    "lcd_colour_tvl": 200,
+    "lcd_from": 1992
+   },
+   "equation": null,
+   "sources": [
+    "canon-a1",
+    "pana-pk958"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "0.5-1 inch monochrome CRT viewfinders were the rule; their resolution and the early colour LCD's are stand-ins",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.sound_track",
+   "stage": "CAM",
+   "parameter": "Sound track each tape format records (the AUDIO tab's tape models are read, never changed)",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "vhs": "linear",
+    "vhsc": "linear",
+    "svhsc": "hifi",
+    "video8": "afm",
+    "hi8": "afm",
+    "dv": "pcm"
+   },
+   "equation": null,
+   "sources": [
+    "vm-camsound",
+    "vm-tracks",
+    "wiki-hi8"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "stand_in_reason": "the formats' tracks are sourced (VHS/VHS-C linear, hi-fi on all S-VHS camcorders, 8 mm AFM, DV PCM); no PAL 8 mm AFM figures found, so AFM uses the AUDIO tab's VHS Hi-Fi model (also FM with a compander)",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.mic",
+   "stage": "CAM",
+   "parameter": "Built-in microphone (small electret on the body): band and noise",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "low_hz": 120,
+    "high_khz": 12,
+    "self_noise_db": -62,
+    "overload_db": 6
+   },
+   "equation": null,
+   "sources": [
+    "vm-camsound"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "Videomaker 1995 says every camcorder had a built-in mono or stereo mike; its band, self-noise and overload point are stand-ins",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.alc",
+   "stage": "CAM",
+   "parameter": "Automatic level control (AGC/ALC) on the built-in mike",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "target_db": -6,
+    "max_gain_db": 30,
+    "attack_ms": 15,
+    "release_s": 0.5
+   },
+   "equation": null,
+   "sources": [
+    "vm-camsound"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "all consumer camcorders had AGC; it 'will crank up any sound it can find' in pauses and is 'somewhat slow to respond', so a sudden noise distorts before it reacts; the times and gains are stand-ins",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.motor_noise",
+   "stage": "CAM",
+   "parameter": "Tape transport and zoom motor noise picked up by the built-in mike",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "drum_hz": 25,
+    "transport_db": -58,
+    "zoom_whine_hz": 900,
+    "zoom_db": -48
+   },
+   "equation": null,
+   "sources": [
+    "vm-camsound"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "motor noise on the built-in mike is sourced (external mikes avoid it); the levels and the zoom whine pitch are stand-ins; drum 1500 rpm = 25 Hz (PAL video heads)",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.handling",
+   "stage": "CAM",
+   "parameter": "Handling bumps and wind on the built-in mike",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "bumps_per_min": 6,
+    "bump_db": -20,
+    "wind_lp_hz": 300,
+    "wind_db": -26,
+    "wind_cut_hz": 200
+   },
+   "equation": null,
+   "sources": [],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "no period figures; bumps follow the hand shake setting, wind is low, gusty noise; a wind-cut switch is a high-pass",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.palm_1991",
+   "stage": "CAM",
+   "parameter": "1991 VHS-C palmcorder (sourced anchor)",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "ccd_inch": 0.333,
+    "pixels": 320000,
+    "min_lux": 3,
+    "zoom": 8,
+    "evf_inch": 0.667,
+    "titler_colours": 8,
+    "weight_kg": 0.7
+   },
+   "equation": null,
+   "sources": [
+    "rm-nvs5"
+   ],
+   "confidence": "M",
+   "stand_in": false,
+   "stand_in_reason": null,
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.play_squelch",
+   "stage": "CAM",
+   "parameter": "Play pressed: the VCR blanks the picture while its servos settle",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "blank_s": 2
+   },
+   "equation": null,
+   "sources": [
+    "beeching85"
+   ],
+   "confidence": "M",
+   "stand_in": true,
+   "stand_in_reason": "Beeching p.26 says the squelch blanks the video \"for a few seconds\" after play; 2 s is a stand-in for \"a few\"",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.play_search",
+   "stage": "CAM",
+   "parameter": "Picture search (cue forward, review back): speeds and noise bars",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "speed_default": 5,
+    "speed_max": 9,
+    "bars_forward_minus": 1,
+    "bars_reverse_plus": 1,
+    "noise_share_2head": 0.5,
+    "noise_share_4head": 0.25
+   },
+   "equation": null,
+   "sources": [
+    "vcrfaq-trick",
+    "mbm-servo",
+    "goodman83"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "a bar wherever the head crosses tracks (mbm-servo): at N x the head crosses N-1 tracks a field going forward and N+1 going back (track geometry, derived); 50 % noise on a 2-head SP machine (vcrfaq-trick); 9 x from Goodman; the 5 x default and the 4-head share are stand-ins",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.play_still",
+   "stage": "CAM",
+   "parameter": "Pause (still picture)",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "bars_2head": 1,
+    "bar_height": 0.12,
+    "bar_y": 0.78,
+    "bounce_lines": 1
+   },
+   "equation": null,
+   "sources": [
+    "vcrfaq-trick",
+    "mbm-servo"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "a 2-head machine cannot give a noise-free still on SP or LP (vcrfaq-trick), so one bar; a 4-head machine with its V-Lock set gives a clean still; a field still (one field shown twice); bar height and place (tracking moves it) and the bounce are stand-ins",
+   "derived": false,
+   "status": "camcorder"
+  },
+  {
+   "id": "CAM.play_ends",
+   "stage": "CAM",
+   "parameter": "Before and after the recording: blank tape and the blue screen",
+   "value": null,
+   "min": null,
+   "max": null,
+   "unit": "",
+   "values": {
+    "snow_db": -6,
+    "blue_from_year": 1988
+   },
+   "equation": null,
+   "sources": [
+    "beeching85"
+   ],
+   "confidence": "L",
+   "stand_in": true,
+   "stand_in_reason": "blank tape plays as snow (no FM carrier); the clear leader stops the tape (Beeching p.6); the VCR's own blue screen on no signal is a later feature, its year a stand-in; the snow level is a stand-in",
+   "derived": false,
+   "status": "camcorder"
+  }
+ ]
+}

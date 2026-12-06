@@ -1,0 +1,91 @@
+# Builds the Windows installer (MolkeFKIC-Studio-Setup.exe) on GitHub's Windows machines.
+# A build on main, or from a version tag, also publishes it as a GitHub Release, so it can be
+# downloaded from the repository's Releases page without anything installed.
+name: Build Windows app
+
+# MolkeFKIC's rule (3 Dec 2026, widened 4 Dec): nothing builds unless MolkeFKIC starts it, in one of two ways:
+#   1. the "Run workflow" button on the repo's Actions page, or
+#   2. pushing a version tag that starts with v (for example v0.1.0-beta).
+# Branch pushes, merges and pull requests never build. Never add a branch push, pull_request, schedule or other
+# trigger here. (Tags the Release step below makes itself never start a build: GitHub doesn't let a workflow's
+# own token start another run.)
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+# Many threads push and merge at once: a newer push to the same branch replaces the build still running for it,
+# so main only builds (and releases) its latest state instead of queueing a pile of builds.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run verify -- --ci
+      - name: Fetch FFmpeg (LGPL build, bundled for the TV Chain's video import and export)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # BtbN renames its files as FFmpeg versions move on: ask the release which LGPL shared builds it has, prefer 8.1 (the settled one; 7.1 is no longer built)
+          names=$(curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/BtbN/FFmpeg-Builds/releases/tags/latest | jq -r '.assets[].name' | grep -E '^ffmpeg-n[0-9.]+-latest-win64-lgpl-shared-[0-9.]+\.zip$' | sort -V)
+          echo "$names"
+          pick=$(echo "$names" | grep -- '-8\.1\.zip$' | tail -1 || true); [ -n "$pick" ] || pick=$(echo "$names" | tail -1)
+          [ -n "$pick" ] || { echo "No LGPL shared Windows FFmpeg build found"; exit 1; }
+          echo "Using $pick"
+          curl -fsSL --retry 4 -o ffmpeg.zip "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/$pick"
+          unzip -q ffmpeg.zip -d ffmpeg-tmp
+          mkdir -p build/ffmpeg
+          cp ffmpeg-tmp/*/bin/*.exe ffmpeg-tmp/*/bin/*.dll build/ffmpeg/
+          rm -f build/ffmpeg/ffplay.exe
+          cp ffmpeg-tmp/*/LICENSE.txt build/ffmpeg/FFMPEG-LICENSE.txt
+          ./build/ffmpeg/ffmpeg.exe -hide_banner -version | head -1
+          ./build/ffmpeg/ffmpeg.exe -hide_banner -encoders | grep -E "prores_ks|ffv1|h264|png|exr| aac" || true
+      - run: npm run dist:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      # Test builds from claude/... branches are kept for 1 day only: GitHub's free plan has 0.5 GB of Actions
+      # storage and each installer is about 130 MB. Builds from main are not uploaded here at all, because the
+      # Release below already holds them (Releases don't count against Actions storage).
+      - uses: actions/upload-artifact@v4
+        if: github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/')
+        # A full storage quota must never fail the build: the tests above already passed.
+        continue-on-error: true
+        with:
+          name: MolkeFKIC-Studio-windows
+          path: release/MolkeFKIC-Studio-Setup.exe
+          retention-days: 1
+          compression-level: 0
+      - name: Publish release (main, or a v tag)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            # A pushed version tag names the release itself
+            TAG="${{ github.ref_name }}"; TITLE="MolkeFKIC Studio ${TAG}"
+          else
+            TAG="v${VERSION}-build.${{ github.run_number }}"; TITLE="MolkeFKIC Studio ${VERSION} (build ${{ github.run_number }})"
+          fi
+          # A hyphen in the version (0.1.0-beta, or the tag v0.1.0-beta) makes it a pre-release; a plain version is the latest release
+          if [ "${{ github.ref_type }}" = "tag" ]; then CHECK="$TAG"; else CHECK="$VERSION"; fi
+          case "$CHECK" in *-*) KIND=(--prerelease) ;; *) KIND=(--latest) ;; esac
+          gh release create "$TAG" release/MolkeFKIC-Studio-Setup.exe \
+            --title "$TITLE" \
+            --notes "Windows installer. Download MolkeFKIC-Studio-Setup.exe and double-click it. Windows may say it protected your PC (the installer is not code-signed yet): click More info, then Run anyway." \
+            --target "${{ github.sha }}" "${KIND[@]}"

@@ -1,0 +1,39 @@
+MolkeFKIC Studio by MolkeFKIC. Free to use and create with. Still in development (beta).
+
+Anything you make with the app is yours. You do not need to credit anyone.
+Reusing or sharing the code needs credit to MolkeFKIC, under the MIT License below.
+
+MIT License
+
+Copyright (c) 2026 MolkeFKIC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+OTHER PEOPLE'S COMPONENTS
+The app includes components made by others, which stay under their own
+licences: Electron and Chromium (MIT and BSD-style licences), FFmpeg (LGPL;
+its licence text is installed in the ffmpeg folder) and the fonts in the
+paint-fonts folder (SIL Open Font License 1.1 and Apache License 2.0; the
+licence texts are installed with the app). Those licences apply to those
+components.
+
+NO AFFILIATION
+The app recreates the look and limits of historic broadcast graphics equipment
+from published specifications. It is not made, endorsed or supported by the
+makers of that equipment, and it uses none of their names or trademarks.

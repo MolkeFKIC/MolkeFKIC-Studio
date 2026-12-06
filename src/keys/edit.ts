@@ -1,0 +1,30 @@
+// EDIT tab keys (src/edit/ui.ts). Change a line here when a key changes.
+import { registerShortcuts } from '../help/shortcuts';
+
+registerShortcuts('edit', [
+  { group: 'Playing', keys: 'Space', does: 'Play / stop' },
+  { group: 'Playing', keys: '← / →', does: 'One frame back / on (Shift: one second)' },
+  { group: 'Playing', keys: 'Home / End', does: 'Go to the start / end of the programme' },
+  { group: 'Source viewer', keys: 'Q', does: 'Switch the monitor between Source and Programme' },
+  { group: 'Source viewer', keys: 'I / O', does: 'Mark the in / out of the part you want', when: 'in Source' },
+  { group: 'Source viewer', keys: ',', does: 'Insert the marked part at the programme playhead (pushes what follows later)' },
+  { group: 'Source viewer', keys: '.', does: 'Overwrite: put the marked part at the programme playhead, over what is there' },
+  { group: 'Tools', keys: 'V', does: 'Select tool' },
+  { group: 'Tools', keys: 'B', does: 'Blade tool (click a clip to cut it there)' },
+  { group: 'Tools', keys: 'N', does: 'Snap on / off' },
+  { group: 'Cutting', keys: 'S', does: 'Cut this layer at the playhead' },
+  { group: 'Cutting', keys: 'Shift + S', does: 'Cut every layer at the playhead' },
+  { group: 'Cutting', keys: 'T', does: 'Put a mix on the cut nearest the playhead' },
+  { group: 'Deleting', keys: 'Delete / Backspace', does: 'Delete the chosen clip (or the chosen transition, or subtitle line)' },
+  { group: 'Deleting', keys: 'Shift + Delete', does: 'Delete the chosen clip and close up the gap' },
+  { group: 'Deleting', keys: 'Ctrl + Delete', does: 'Delete every layer under the playhead (the whole column)' },
+  { group: 'Deleting', keys: 'G', does: 'Close the gap at the playhead on this layer' },
+  { group: 'Deleting', keys: 'Shift + G', does: 'Close the gap at the playhead on every layer' },
+  { group: 'Shape', keys: 'K', does: 'Add a keyframe to the chosen picture at the playhead' },
+  { group: 'Export', keys: 'I / O', does: 'Mark the export in / out at the playhead', when: 'in Programme' },
+  { group: 'Viewing', keys: 'L', does: 'Clean picture / through the TV look' },
+  { group: 'Viewing', keys: '+ / −', does: 'Zoom the timeline in / out' },
+  { group: 'Viewing', keys: 'Esc', does: 'Choose nothing (and stop picking a key colour)' },
+  { group: 'History', keys: 'Ctrl + Z', does: 'Undo' },
+  { group: 'History', keys: 'Ctrl + Y / Ctrl + Shift + Z', does: 'Redo' },
+]);

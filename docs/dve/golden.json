@@ -1,0 +1,262 @@
+{
+ "note": "Recorded DVE engine outputs. Re-record only for a deliberate change to the DVE maths (npm run test:dve -- --record).",
+ "recorded": "2026-12-03T22:45:32.439Z",
+ "cases": {
+  "mix-25 @ 0.4": {
+   "hash": "bde14f508996b8e351220b05bbfe3c37783f8a13c5ddbf1b77f3185a3c5ba14f",
+   "mean": 0.63477
+  },
+  "nam-25 @ 0.5": {
+   "hash": "08620f9cfcd2d2062f501df1de1c78413048b35e475cb571aa49815403605411",
+   "mean": 0.646695
+  },
+  "dip-black-25 @ 0.3": {
+   "hash": "d61492f312800243e2ce50de783ede81764873ccc80c10e47dbc18fb25b1bedf",
+   "mean": 0.40615
+  },
+  "wipe-1 @ 0.5": {
+   "hash": "4baf8c330fdc46f8458f4819836c1b20c008e3b02bc6b6f5e55ae1d67f265e5e",
+   "mean": 0.636371
+  },
+  "wipe-119 @ 0.6": {
+   "hash": "b68149f0ec42c84f48b433770cf2a68faece4b657375f323becb83788791871b",
+   "mean": 0.632949
+  },
+  "wipe-201 @ 0.3": {
+   "hash": "01691287b28215e0f150c9168b5282111936b8f868aeab058f94b6bde641eb0c",
+   "mean": 0.633523
+  },
+  "wipe-310 @ 0.45": {
+   "hash": "b24b4b99fdd4a58bae1466979bd12dea4b896ab5e56b647cb272f1484bffa5cc",
+   "mean": 0.633038
+  },
+  "fw-border-circle @ 0.5": {
+   "hash": "73b7e37e33daa79dab999248b9a24edfaafd2e244bbd81ef16233f69264f1584",
+   "mean": 0.642328
+  },
+  "fw-wavy-bar @ 0.5": {
+   "hash": "011fffc925863cabc0ff684408be8d405996b5c359f23621dfc43b42a35cc68b",
+   "mean": 0.635667
+  },
+  "fw-rep-stars @ 0.5": {
+   "hash": "45a76d533200b487d01c66d9de759dd99c6258507c6a5b7f360117c52c4d6467",
+   "mean": 0.645413
+  },
+  "zoom-out-tl @ 0.6": {
+   "hash": "e82a9c700692a7381d0ce1dd42c165276c56819bb004523031504f315409b223",
+   "mean": 0.634473
+  },
+  "push-r @ 0.5": {
+   "hash": "d9d68f90abacbe2289bedb905d9563a5d8ca299aafec7895e53d63ebe3b66611",
+   "mean": 0.640481
+  },
+  "flip-h @ 0.4": {
+   "hash": "4f5a8c3a5bf4b0977b5342f17ceb76e5c537a8c89c9260e223d9b1b6b5965c88",
+   "mean": 0.34901
+  },
+  "spin-out-2 @ 0.5": {
+   "hash": "2e58a0780da35e638e50b6012218b80e27e19e441f6489c6a45393c4146b71bc",
+   "mean": 0.599372
+  },
+  "door-open-left @ 0.5": {
+   "hash": "ea50b7ab545cd0aef94250c36afb93a6fc4c1d5ab129d68d7cfbdfe646d80aae",
+   "mean": 0.572859
+  },
+  "cube-left @ 0.5": {
+   "hash": "111ff163c98b708151fc67629df68f7e30d417777f73849de118fb675b3ae7c2",
+   "mean": 0.452175
+  },
+  "page-br @ 0.4": {
+   "hash": "69604d26e02a08c88917823546b27add2eb919829cbb46d33a023ee24a76e8f0",
+   "mean": 0.606781
+  },
+  "roll-t @ 0.5": {
+   "hash": "942c6db3ef7210ab7a816c2710ef8f750463f5ca6323e1ec4636a4076cfc1f6e",
+   "mean": 0.614635
+  },
+  "ball-away @ 0.6": {
+   "hash": "95c89cacd15d040e590fadddc8058859ba5b89190195ce44f0623f39b2f8aeb1",
+   "mean": 0.620809
+  },
+  "ring-out @ 0.5": {
+   "hash": "84688e888e568d3b8ee01da38229679ffac08649646de159946285eb3fd70e72",
+   "mean": 0.649879
+  },
+  "barrel-spin @ 0.6": {
+   "hash": "9f05f99e837e43cb552359527b9a0cabd69b283692a66cb8afa2cdbb56ff5828",
+   "mean": 0.598942
+  },
+  "ripple-out @ 0.4": {
+   "hash": "50c7ffe457ef6ca85ab27644fd4cdb4aafe69646a24e6be71b09de58684a6655",
+   "mean": 0.637062
+  },
+  "burst-out @ 0.5": {
+   "hash": "652909a597bd8cc7dab1cba4a52bed3adcb8d67ec6babfe03d025e87edd653df",
+   "mean": 0.633608
+  },
+  "split-4 @ 0.5": {
+   "hash": "0552f7469bca6be20b348aa90d7c0ae0eb4914c72a1c4ba0012e9661411a6ed0",
+   "mean": 0.671873
+  },
+  "tear-v @ 0.6": {
+   "hash": "d012706e59e001103513b2d9a34a3288e369cb198e0e3c4f009d7f14132f2ab5",
+   "mean": 0.660125
+  },
+  "pip-shrink-br @ 0.7": {
+   "hash": "5ce8b8884ae825d1810da6dd1d949982e542b4e42e2edd8c556ffa7a0493f799",
+   "mean": 0.623884
+  },
+  "mosaic-dissolve @ 0.3": {
+   "hash": "7545dec7d4140d36e37f27948fde34348e30b5451b220f870020c1c1f653bc9e",
+   "mean": 0.632442
+  },
+  "defocus-dissolve @ 0.5": {
+   "hash": "f6ef6a5d1b6e80442759cc000ae0569958518e85ee1f85d0bd77b66de4b69c4d",
+   "mean": 0.625329
+  },
+  "posterise-steps @ 0.6": {
+   "hash": "574f6b180b6d11c6d9faa36bfefb253ca51e2aeb44a1aae5ccbe71006e3e1275",
+   "mean": 0.64026
+  },
+  "solarise-sweep @ 0.5": {
+   "hash": "dc70ff86c57d6d1fb100251d43b3e3cf0ddee37a6eb20d76791279c89fae0dae",
+   "mean": 0.326108
+  },
+  "trails-spin @ 0.5": {
+   "hash": "0059ddbb18194edaf5f4ed7df3dcfeef6ce0e6676eceacf586ded001a105f4ad",
+   "mean": 0.565596
+  },
+  "field-freeze-look @ 0.5": {
+   "hash": "d197bfbef089aeeb25fb0aad3b0d3922c97ccaf497f663c7eb82a773193d6955",
+   "mean": 0.630536
+  },
+  "cap-zoom-spin @ 0.3": {
+   "hash": "9790c568ac8dc3bfb81dadbc3d1c8f9b4aab3b4eb4a7040874c1ad6725101a5c",
+   "mean": 0.114292
+  },
+  "cap-roll-tilt @ 0.5": {
+   "hash": "756b47efd6d5befda8c440ee0e94cff85d684295857a255e6378b09fb0ad0548",
+   "mean": 0.01908
+  },
+  "loop-globe @ 0.25": {
+   "hash": "6009dc93f821c687545018ceb624304f516eeefa5420d6c0177a554d31737b1f",
+   "mean": 0.22964
+  },
+  "loop-cube @ 0.4": {
+   "hash": "3126f4e2905ff889b2c98a90b54cb7ef88451e08ef69e150afc9619eccd96834",
+   "mean": 0.29995
+  },
+  "mirror-quad @ 0.5": {
+   "hash": "466af1ce9d4226e39dfc093359cfe3020838027e2be19dc358891dd7610daea0",
+   "mean": 0.629983
+  },
+  "mirror-door @ 0.5": {
+   "hash": "7141808ebf7a37630975a0b12a964c8fd624f9c138e420f1c69e03b5bb6aa3bc",
+   "mean": 0.599126
+  },
+  "multi-3 @ 0.5": {
+   "hash": "b57405229d3bed47ba0051cb037da4d9a56d7be59dbbe88078cc3dce11e80152",
+   "mean": 0.632851
+  },
+  "multi-out @ 0.7": {
+   "hash": "e60eac0edc7a3bd14cc0042f7d1ea9f40fb0d563501e946785f0771c0fe077c9",
+   "mean": 0.607042
+  },
+  "strobe-6-push-l @ 0.37": {
+   "hash": "e5bfb74f7498d7c017a01fa3088d5998f54d7a2f070a2512b30371b21f44e63d",
+   "mean": 0.641838
+  },
+  "strobe-3-cube-left @ 0.52": {
+   "hash": "7829ed7e7d31247c389ed1fa742fa101f62867ecf9989c1e3dc242fbf63dfb45",
+   "mean": 0.453254
+  },
+  "wash-sepia @ 0.8": {
+   "hash": "97fef0ea41dc055ab875e0c2642e98719e2996446c8843316a8d0b7662e3cee5",
+   "mean": 0.629249
+  },
+  "wash-dissolve @ 0.5": {
+   "hash": "a8e40e6c5c797177263a69e4479b2087b83d8a09e2f39928f6ef99e56ccdcbde",
+   "mean": 0.595121
+  },
+  "shadow-flyby @ 0.3": {
+   "hash": "dcaeaff260b7804994dd19c1faffdd2126a4a1718eca2ae75a6f59b470bb75e6",
+   "mean": 0.234164
+  },
+  "light-sweep @ 0.6": {
+   "hash": "135a8fecbe4c5cb2708698d9edc2fcadfdce016e0ee003ebe9c66999d496f73e",
+   "mean": 0.224593
+  },
+  "light-cube @ 0.5": {
+   "hash": "c8c68f8ba64931346e74ef778dc067434a265330cc695ee441b548dd8d314e42",
+   "mean": 0.410525
+  },
+  "wm-iris-zigzag @ 0.5": {
+   "hash": "120f8ae57dddeed51ae930104fb17a6361cd3ac7fc0f0ab1ca5789a8eb00517a",
+   "mean": 0.63988
+  },
+  "wm-star-spin @ 0.6": {
+   "hash": "68a146ec4c0c919c45710e50e1211dbb900b5f8ee79ae1b631a3993e943c5b98",
+   "mean": 0.636501
+  },
+  "strap-flip-on @ 0.2": {
+   "hash": "a5ca299a79a0bb90c07cd6b8ab5b867bad9ab666e864e3b75dc4d047b1949edd",
+   "mean": 0.101245
+  },
+  "strap-page-off @ 0.8": {
+   "hash": "d7b9093a9c6d6c61f73f2fddbc37330bd791af6542ee8ecb68b64629ce29f5e7",
+   "mean": 0.052829
+  },
+  "luma-clouds @ 0.5": {
+   "hash": "23a7b0f78381d733a58ef85072eeb4687cadfac045db68df9c1b7aa904c931c5",
+   "mean": 0.633579
+  },
+  "luma-blocks @ 0.4": {
+   "hash": "cd68c6026e6a42aa10ef2bcd3693204d920c61ecf54a732f6379d9f6ec892eb5",
+   "mean": 0.633969
+  },
+  "luma-hexes @ 0.6": {
+   "hash": "346a27a9385404a19c9ba136194afe03f4920906208d331e92b912afdc7c6c5c",
+   "mean": 0.632453
+  },
+  "luma-spiral @ 0.5": {
+   "hash": "e6e2d69467ccd73c6ab08b13b68b3a3d480b8ad5c013f64cdc6d723d00467dd5",
+   "mean": 0.631606
+  },
+  "luma-heart @ 0.45": {
+   "hash": "6803002a773b510343b8ba101795f1389863d078d8d8f6b34ea507a613091f18",
+   "mean": 0.640099
+  },
+  "push-r frame 6 of 25, interlaced": {
+   "hash": "c2f27d9945b4bb131dceb3ae12ddbf75a8d8cb1820dc9482c3e99c5b6ac9db29",
+   "mean": 0.644851
+  },
+  "cap-fly-in-l alone (key only), 0.2": {
+   "hash": "f055c634f3eb36dd380a0d1f564b6207c2fc2da1efa0d219ff41a0f111c96d33",
+   "mean": 0.233389
+  },
+  "cap-fly-in-l with a bounce, 0.4": {
+   "hash": "560ad7c3cbb0a0665d58f062e2df9d5858a9d2ae164028ad041aa9b1f58c4fe7",
+   "mean": 0.608766
+  },
+  "loop-float with an orbit, 0.3": {
+   "hash": "86a0e96a4ef67cd1e69ef35a9572eb7954bf564590910cf8f11bc555df3cd627",
+   "mean": 0.309991
+  },
+  "own luma picture, 0.5": {
+   "hash": "0bfdb6307a81bc0401e1cba1800244ef0af22f215e9330cd61e7def94240fdab",
+   "mean": 0.633162
+  },
+  "one-picture wipe: iris 119, 4:3": {
+   "hash": "3752a4c148a31044a3d87194594eb86b6ebde5c3171038d363ad427785c48454",
+   "mean": 0.654209
+  },
+  "one-picture wipe: clock 201, 16:9": {
+   "hash": "0e20549e5c411c506cba7bc9339d8f5f2755764690ee0651b69569a16d7bc6ea",
+   "mean": 0.625
+  },
+  "one-picture wipe: moving iris": {
+   "hash": "5e9dc1229376e078023bdac2f7112eca04572cd124071bbfb5fb7ffd4ee19c58",
+   "mean": 0.536468
+  }
+ }
+}
